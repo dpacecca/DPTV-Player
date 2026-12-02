@@ -373,7 +373,7 @@
     <!-- Translators: (DPTV) Movies landing: the heading over the category carousels. -->
     <string name="movies_discover">Discover</string>
     <!-- Translators: (DPTV) Order of a movie category: as the server ranks it (trending, popularity). -->
-    <string name="movies_sort_popular">Popular</string>
+    <string name="movies_sort_popular">Featured</string>
     <!-- Translators: (DPTV) Order of a movie category: newest release first. -->
     <string name="movies_sort_release_date">Release date</string>
     <!-- Translators: (DPTV) Movies menu: carousels of every genre. -->
