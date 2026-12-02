@@ -53,7 +53,10 @@ import tv.own.owntv.ui.theme.StageColors
 import tv.own.owntv.ui.theme.mpx
 import tv.own.owntv.ui.theme.stageText
 
-/** (DPTV v2.9.31) How a movie category's grid is ordered. */
+/**
+ * (DPTV v2.9.31) How a movie category's grid is ordered. [POPULAR] is "Featured": DPTV-Server's own order
+ * (Trending by rank, New releases newest first, a genre by popularity, a decade newest first), the default.
+ */
 internal enum class SmartSort { POPULAR, ALPHA, RATING, RELEASE }
 
 internal fun List<SmartCategoriesRepository.Film>.sortedFor(sort: SmartSort): List<SmartCategoriesRepository.Film> = when (sort) {
