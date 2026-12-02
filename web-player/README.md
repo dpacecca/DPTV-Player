@@ -13,6 +13,11 @@ the now-line, LIVE / RECORDING / CATCH-UP tags), in the app's green look (Barlow
   **Record**; double-click what's on now, or the video, for full screen. Seven days ahead, search,
   favourites (kept in the browser). Only the rows in view are drawn and their guide loaded, so a playlist of
   thousands of channels stays fast.
+- **Movies**: DPTV-Server's categories plus its Discover lists (Trending this week, New releases, genres,
+  decades), one poster per film with its copies (4K, other languages) on the film's page, search, sort by
+  newest / A-Z / rating / year, favourites, Resume and Continue watching (kept in the browser).
+- **Series**: posters, a show's page with its seasons and episodes, Continue on the episode you were on,
+  and the next episode starting by itself at the end.
 - **DVR**: the recordings on DPTV-Recorder - recorded, scheduled, recording now, failed - by date or A-Z.
   Play one in the page (seekable), cancel, stop or delete it.
 - **The player**: the container relays each channel as one continuous MPEG-TS stream and the page plays it
@@ -20,6 +25,16 @@ the now-line, LIVE / RECORDING / CATCH-UP tags), in the app's green look (Barlow
 
 Your login never reaches the browser: it is sealed (AES-GCM) into an HttpOnly cookie that only the
 container can read, and every request to DPTV-Server and the provider is made by the container.
+
+## Playing films and episodes
+
+A film or episode plays as the file itself, relayed by the container with seeking, when the browser can
+decode it (MP4, WebM and most MKV with H.264 and AAC sound). When it can't - an AVI or TS file, an unusual
+container, or **Dolby (AC-3 / E-AC-3) or DTS sound, which Chrome and Firefox don't decode** - the player
+switches by itself to **Compatibility** mode: ffmpeg in the container sends the same picture with stereo AAC
+sound as MP4 (the video is copied, not re-encoded, so it takes little CPU), and seeking restarts it at the new
+time. The **Compatibility** button at the top of the player switches by hand. Several sound tracks: pick one
+there. HEVC (most 4K) still needs a browser that decodes it (see Settings → Playback in this browser).
 
 ## Recording (DVR)
 
@@ -67,7 +82,7 @@ login they all use.
 - **Codecs**: H.264 channels. **HEVC channels (most 4K) don't play** in browsers.
 - **Connections**: a channel playing in the browser uses one connection of the playlist's line, like a
   TV. If the line is busy, the provider refuses it and the player says so.
-- No Movies / TV Shows, live pause/rewind or shared profile yet.
+- No subtitles, live pause/rewind or shared profile (resume points stay in each browser) yet.
 
 ## Install on Unraid
 

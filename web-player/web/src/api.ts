@@ -22,6 +22,37 @@ export type Recording = {
 export type RecorderConfig = { configured: boolean; source: 'user' | 'server' | 'dptv' | null; url: string };
 export type Playback = { url: string; type: 'ts' | 'mkv' | 'mp4'; growing: boolean };
 
+export type VodCategory = { id: string; name: string };
+export type SmartCategory = { id: string; name: string; kind: string; ids: string[] };
+export type Movie = {
+  id: string; name: string; title: string; poster: string | null; categoryId: string | null; ext: string;
+  rating: number | null; year: number | null; release: string | null; added: number | null;
+  copies: { id: string; name: string; ext: string }[];
+};
+export type MovieCatalog = { categories: VodCategory[]; smart: SmartCategory[]; movies: Movie[] };
+export type Show = {
+  id: string; name: string; title: string; poster: string | null; categoryId: string | null;
+  rating: number | null; year: number | null; plot: string; genre: string; added: number | null;
+};
+export type SeriesCatalog = { categories: VodCategory[]; series: Show[] };
+export type TitleInfo = {
+  plot: string; genre: string; cast: string; director: string; release: string; rating: number | null;
+  duration: number | null; backdrop: string | null; poster: string | null; trailer: string | null; image: string | null;
+};
+export type Episode = {
+  id: string; number: number; season: number; title: string; ext: string; plot: string;
+  duration: number | null; image: string | null; rating: number | null; release: string;
+};
+export type Season = { number: number; name: string; overview: string; cover: string | null; episodes: Episode[] };
+export type ShowDetails = { info: TitleInfo; seasons: Season[] };
+export type Probe = {
+  duration: number | null;
+  video: { codec: string; width: number | null; height: number | null } | null;
+  audio: { index: number; codec: string; channels: number | null; language: string | null; title: string | null }[];
+};
+/** A film or an episode, as the player opens it. */
+export type VodItem = { kind: 'movie' | 'series'; id: string; ext: string };
+
 export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message); }
 }
@@ -68,4 +99,13 @@ export const api = {
   removeRecording: (r: Recording) =>
     call<{ ok: boolean }>(`/dvr/recordings/${r.id}${['completed', 'failed', 'cancelled'].includes(r.status) ? `?status=${r.status}` : ''}`, { method: 'DELETE' }),
   playback: (id: number) => call<Playback>(`/dvr/recordings/${id}/play`),
+
+  movies: () => call<MovieCatalog>('/vod/movies'),
+  movieInfo: (id: string) => call<TitleInfo>(`/vod/movies/${encodeURIComponent(id)}/info`),
+  series: () => call<SeriesCatalog>('/vod/series'),
+  show: (id: string) => call<ShowDetails>(`/vod/series/${encodeURIComponent(id)}`),
+  probe: (v: VodItem) => call<Probe>(`/vod/probe/${v.kind}/${encodeURIComponent(v.id)}.${v.ext}`),
+  vodFileUrl: (v: VodItem) => absolute(`/api/vod/file/${v.kind}/${encodeURIComponent(v.id)}.${v.ext}`),
+  vodRemuxUrl: (v: VodItem, t: number, audio = 0, hevc = false) =>
+    absolute(`/api/vod/remux/${v.kind}/${encodeURIComponent(v.id)}.${v.ext}?t=${Math.floor(t)}&a=${audio}${hevc ? '&hevc=1' : ''}`),
 };
