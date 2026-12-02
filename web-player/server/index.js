@@ -8,6 +8,7 @@ import { recorderRouter } from './recorder.js';
 import { apiRouter } from './routes.js';
 import { createSessions } from './session.js';
 import { ssoRouter } from './sso.js';
+import { vodRouter } from './vod.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const webDir = path.join(here, '..', 'web', 'dist');
@@ -20,6 +21,7 @@ export function createApp() {
   app.get('/healthz', (req, res) => res.json({ ok: true }));
   app.use('/api/auth', ssoRouter(sessions, createLinkStore(config.dataDir, sessions)));
   app.use('/api/dvr', recorderRouter(sessions));
+  app.use('/api/vod', vodRouter(sessions));
   app.use('/api', apiRouter(sessions));
   app.use(express.static(webDir, { index: false, maxAge: '1h' }));
   // The single-page app answers every other path.

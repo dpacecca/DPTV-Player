@@ -3,12 +3,14 @@ import { api, ApiError, Category, Channel, Programme, Recording, RecorderConfig 
 import { Dvr } from './Dvr';
 import { LiveTv, localGet, localSet, RecordActions } from './LiveTv';
 import { Settings } from './Settings';
+import { Vod } from './Vod';
 
-type View = 'live' | 'dvr';
+type View = 'live' | 'movies' | 'series' | 'dvr';
+const VIEWS: View[] = ['live', 'movies', 'series', 'dvr'];
 
-/** The signed-in page: Live TV (guide + player) and the DVR, like DPTV-Player's rail on Android. */
+/** The signed-in page: Live TV (guide + player), Movies, Series and the DVR, like DPTV-Player's rail on Android. */
 export function Watch({ user, sso, onSignedOut }: { user: string; sso: boolean; onSignedOut: () => void }) {
-  const [view, setView] = useState<View>(() => (window.location.hash === '#dvr' ? 'dvr' : 'live'));
+  const [view, setView] = useState<View>(() => (VIEWS.find((v) => `#${v}` === window.location.hash) || 'live'));
   const [categories, setCategories] = useState<Category[]>([]);
   const [channels, setChannels] = useState<Channel[]>([]);
   const [loading, setLoading] = useState(true);
@@ -36,7 +38,7 @@ export function Watch({ user, sso, onSignedOut }: { user: string; sso: boolean; 
     api.config().then((c) => setVersion(c.version)).catch(() => undefined);
   }, [signedOutOn401]);
 
-  useEffect(() => { window.history.replaceState(null, '', view === 'dvr' ? '#dvr' : window.location.pathname); }, [view]);
+  useEffect(() => { window.history.replaceState(null, '', view === 'live' ? window.location.pathname : `#${view}`); }, [view]);
 
   const refreshRecordings = useCallback(() => {
     if (!recorder?.configured) { setRecordings(null); return; }
@@ -105,6 +107,8 @@ export function Watch({ user, sso, onSignedOut }: { user: string; sso: boolean; 
         <Brand />
         <nav>
           <button className={view === 'live' ? 'tab on' : 'tab'} onClick={() => setView('live')}>Live TV</button>
+          <button className={view === 'movies' ? 'tab on' : 'tab'} onClick={() => setView('movies')}>Movies</button>
+          <button className={view === 'series' ? 'tab on' : 'tab'} onClick={() => setView('series')}>Series</button>
           <button className={view === 'dvr' ? 'tab on' : 'tab'} onClick={() => setView('dvr')}>
             DVR
             {active > 0 && <span className="badge red" title={`${active} recording now`}>{active}</span>}
@@ -120,9 +124,12 @@ export function Watch({ user, sso, onSignedOut }: { user: string; sso: boolean; 
       </header>
       {error && <div className="banner error">{error}</div>}
       {loading && <div className="loading-bar" />}
-      {view === 'live' ? (
+      {view === 'live' && (
         <LiveTv categories={categories} channels={channels} query={query} onQuery={setQuery} favourites={favourites} toggleFavourite={toggleFavourite} rec={rec} />
-      ) : (
+      )}
+      {view === 'movies' && <Vod key="movie" kind="movie" user={user} onSignedOut={onSignedOut} />}
+      {view === 'series' && <Vod key="series" kind="series" user={user} onSignedOut={onSignedOut} />}
+      {view === 'dvr' && (
         <Dvr
           recordings={recordings}
           error={recError}

@@ -17,7 +17,8 @@ RUN npm ci --omit=dev --no-audit --no-fund || npm install --omit=dev --no-audit 
 COPY server/ ./server/
 COPY --from=web /app/web/dist ./web/dist
 # su-exec: the entrypoint starts as root only to hand /data to the node user, then runs the server as it.
-RUN apk add --no-cache su-exec && mkdir -p /data && chown node:node /data
+# ffmpeg: the compatibility player for films/episodes the browser can't play itself (remux, no video re-encode).
+RUN apk add --no-cache su-exec ffmpeg && mkdir -p /data && chown node:node /data
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 VOLUME /data
 EXPOSE 3000
