@@ -210,7 +210,9 @@ internal fun SmartCategoryGrid(
         if (sort == SmartSort.ALPHA) {
             val map = mutableMapOf<Char, Int>()
             films.forEachIndexed { idx, film ->
-                val firstChar = film.movie.name.firstOrNull()?.uppercaseChar() ?: '#'
+                val firstChar = film.movie.name.firstOrNull()?.let { c ->
+                    if (c.isLetter()) c.uppercaseChar() else '#'
+                } ?: '#'
                 if (!map.containsKey(firstChar)) map[firstChar] = idx
             }
             map
@@ -281,6 +283,26 @@ private fun AlphabetJumpMenu(
         verticalArrangement = Arrangement.spacedBy(2.mpx),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        // # for numbers and non-alpha characters
+        if (letterIndexMap.containsKey('#')) {
+            Text(
+                "#",
+                style = stageText(10, 700),
+                color = StageColors.Text,
+                modifier = Modifier
+                    .width(16.mpx)
+                    .height(10.mpx)
+                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(2.mpx))
+                    .clickable {
+                        val index = letterIndexMap['#'] ?: 0
+                        scope.launch {
+                            gridState.animateScrollToItem(index)
+                        }
+                    },
+                maxLines = 1,
+                overflow = TextOverflow.Clip,
+            )
+        }
         for (letter in ('A'..'Z')) {
             if (letterIndexMap.containsKey(letter)) {
                 Text(
