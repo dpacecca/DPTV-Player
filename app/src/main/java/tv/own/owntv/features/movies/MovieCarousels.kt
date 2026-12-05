@@ -236,21 +236,32 @@ internal fun SmartCategoryGrid(
                 verticalArrangement = Arrangement.spacedBy(30.mpx),
                 contentPadding = PaddingValues(start = start, end = 0.mpx, top = 14.mpx, bottom = 24.mpx),
                 state = gridState,
-                modifier = Modifier
-                    .weight(1f)
-                    .onPreviewKeyEvent { e ->
-                        e.type == KeyEventType.KeyDown && e.key == Key.DirectionUp && gridState.firstVisibleItemIndex < columns.coerceAtLeast(1) &&
-                            run { actions.onLeftEdge(); true }
-                    },
+                modifier = Modifier.weight(1f),
             ) {
                 itemsIndexed(films, key = { _, f -> f.movie.id }) { index, film ->
+                    val scope = rememberCoroutineScope()
                     MovieTile(
                         film = film, width = 196.mpx, height = 294.mpx, actions = actions,
                         modifier = Modifier
                             .then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier)
                             .onPreviewKeyEvent { e ->
-                                index % columns.coerceAtLeast(1) == 0 && e.type == KeyEventType.KeyDown &&
-                                    e.key == Key.DirectionLeft && run { actions.onLeftEdge(); true }
+                                when {
+                                    // Up at top row -> scroll to sort menu
+                                    e.type == KeyEventType.KeyDown && e.key == Key.DirectionUp &&
+                                    index < columns.coerceAtLeast(1) -> {
+                                        scope.launch {
+                                            gridState.animateScrollToItem(0)
+                                        }
+                                        true
+                                    }
+                                    // Left at leftmost -> go back to categories
+                                    index % columns.coerceAtLeast(1) == 0 && e.type == KeyEventType.KeyDown &&
+                                    e.key == Key.DirectionLeft -> {
+                                        actions.onLeftEdge()
+                                        true
+                                    }
+                                    else -> false
+                                }
                             },
                     )
                 }
