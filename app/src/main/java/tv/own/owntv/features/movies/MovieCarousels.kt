@@ -234,7 +234,12 @@ internal fun SmartCategoryGrid(
                 verticalArrangement = Arrangement.spacedBy(30.mpx),
                 contentPadding = PaddingValues(start = start, end = 0.mpx, top = 14.mpx, bottom = 24.mpx),
                 state = gridState,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier
+                    .weight(1f)
+                    .onPreviewKeyEvent { e ->
+                        e.type == KeyEventType.KeyDown && e.key == Key.DirectionUp && gridState.firstVisibleItemIndex < columns.coerceAtLeast(1) &&
+                            run { actions.onLeftEdge(); true }
+                    },
             ) {
                 itemsIndexed(films, key = { _, f -> f.movie.id }) { index, film ->
                     MovieTile(
