@@ -2,6 +2,9 @@
 
 package tv.own.owntv.features.movies
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.clip
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.gestures.BringIntoViewSpec
 import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
@@ -11,17 +14,22 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.draw.clip
 import androidx.tv.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -148,19 +156,7 @@ internal fun MovieCarousels(
                                         .onPreviewKeyEvent { e ->
                                             e.type == KeyEventType.KeyDown && e.key == Key.DirectionLeft && run { actions.onLeftEdge(); true }
                                         },
-                                ) {
-                                    Box(Modifier.fillMaxSize().padding(14.mpx), contentAlignment = Alignment.Center) {
-                                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                            Text(
-                                                category.name, style = stageText(24, 800), color = StageColors.Text,
-                                                maxLines = 3, overflow = TextOverflow.Ellipsis,
-                                                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                                            )
-                                            Spacer(Modifier.height(12.mpx))
-                                            OwnTVIcon(OwnTVIcon.CHEVRON, StageColors.Muted, Modifier.size(34.mpx))
-                                        }
-                                    }
-                                }
+                                ) { CategoryCover(category, category.films.firstOrNull()?.movie?.let(actions.posterOf)) }
                             }
                             itemsIndexed(category.films.take(CarouselFilms), key = { _, f -> f.movie.id }) { _, film ->
                                 MovieTile(film = film, width = 160.mpx, height = 240.mpx, actions = actions)
@@ -212,6 +208,21 @@ internal fun SmartCategoryGrid(
         stringResource(R.string.settings_sort_rating),
         stringResource(R.string.movies_sort_release_date),
     )
+    // For A-Z sorting: build letter -> index map for quick jumps
+    val letterIndexMap = remember(films, sort) {
+        if (sort == SmartSort.ALPHA) {
+            val map = mutableMapOf<Char, Int>()
+            films.forEachIndexed { idx, film ->
+                val firstChar = film.movie.name.firstOrNull()?.let { c ->
+                    if (c.isLetter()) c.uppercaseChar() else '#'
+                } ?: '#'
+                if (!map.containsKey(firstChar)) map[firstChar] = idx
+            }
+            map
+        } else emptyMap()
+    }
+    val gridState = androidx.compose.foundation.lazy.grid.rememberLazyGridState()
+
     Column(modifier) {
         Row(Modifier.padding(start = start, end = end).fillMaxWidth().focusGroup(), verticalAlignment = Alignment.CenterVertically) {
             StageSegmented(
@@ -221,22 +232,109 @@ internal fun SmartCategoryGrid(
             )
         }
         Spacer(Modifier.height(14.mpx))
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(columns.coerceAtLeast(1)),
-            horizontalArrangement = Arrangement.spacedBy(26.mpx),
-            verticalArrangement = Arrangement.spacedBy(30.mpx),
-            contentPadding = PaddingValues(start = start, end = end, top = 14.mpx, bottom = 24.mpx),
-            modifier = Modifier.fillMaxWidth().weight(1f),
-        ) {
-            itemsIndexed(films, key = { _, f -> f.movie.id }) { index, film ->
-                MovieTile(
-                    film = film, width = 196.mpx, height = 294.mpx, actions = actions,
+        Row(Modifier.fillMaxWidth().weight(1f)) {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(columns.coerceAtLeast(1)),
+                horizontalArrangement = Arrangement.spacedBy(26.mpx),
+                verticalArrangement = Arrangement.spacedBy(30.mpx),
+                contentPadding = PaddingValues(start = start, end = 0.mpx, top = 14.mpx, bottom = 24.mpx),
+                state = gridState,
+                modifier = Modifier.weight(1f),
+            ) {
+                itemsIndexed(films, key = { _, f -> f.movie.id }) { index, film ->
+                    val scope = rememberCoroutineScope()
+                    MovieTile(
+                        film = film, width = 196.mpx, height = 294.mpx, actions = actions,
+                        modifier = Modifier
+                            .then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier)
+                            .onPreviewKeyEvent { e ->
+                                when {
+                                    // Up at top row -> scroll to sort menu
+                                    e.type == KeyEventType.KeyDown && e.key == Key.DirectionUp &&
+                                    index < columns.coerceAtLeast(1) -> {
+                                        scope.launch {
+                                            gridState.animateScrollToItem(0)
+                                        }
+                                        true
+                                    }
+                                    // Left at leftmost -> go back to categories
+                                    index % columns.coerceAtLeast(1) == 0 && e.type == KeyEventType.KeyDown &&
+                                    e.key == Key.DirectionLeft -> {
+                                        actions.onLeftEdge()
+                                        true
+                                    }
+                                    else -> false
+                                }
+                            },
+                    )
+                }
+            }
+            // A-Z jump menu when sorting alphabetically
+            if (sort == SmartSort.ALPHA && letterIndexMap.isNotEmpty()) {
+                AlphabetJumpMenu(
+                    letterIndexMap = letterIndexMap,
+                    gridState = gridState,
+                    modifier = Modifier.padding(end = end, top = 14.mpx, bottom = 24.mpx),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun AlphabetJumpMenu(
+    letterIndexMap: Map<Char, Int>,
+    gridState: androidx.compose.foundation.lazy.grid.LazyGridState,
+    modifier: Modifier = Modifier,
+) {
+    val scope = rememberCoroutineScope()
+    Column(
+        modifier = modifier
+            .fillMaxHeight()
+            .width(20.mpx)
+            .background(StageColors.Background.copy(alpha = 0.3f), androidx.compose.foundation.shape.RoundedCornerShape(8.mpx))
+            .padding(4.mpx),
+        verticalArrangement = Arrangement.spacedBy(2.mpx),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        // # for numbers and non-alpha characters
+        if (letterIndexMap.containsKey('#')) {
+            Text(
+                "#",
+                style = stageText(10, 700),
+                color = StageColors.Text,
+                modifier = Modifier
+                    .width(16.mpx)
+                    .height(10.mpx)
+                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(2.mpx))
+                    .clickable {
+                        val index = letterIndexMap['#'] ?: 0
+                        scope.launch {
+                            gridState.animateScrollToItem(index)
+                        }
+                    },
+                maxLines = 1,
+                overflow = TextOverflow.Clip,
+            )
+        }
+        for (letter in ('A'..'Z')) {
+            if (letterIndexMap.containsKey(letter)) {
+                Text(
+                    letter.toString(),
+                    style = stageText(10, 700),
+                    color = StageColors.Text,
                     modifier = Modifier
-                        .then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier)
-                        .onPreviewKeyEvent { e ->
-                            index % columns.coerceAtLeast(1) == 0 && e.type == KeyEventType.KeyDown &&
-                                e.key == Key.DirectionLeft && run { actions.onLeftEdge(); true }
+                        .width(16.mpx)
+                        .height(10.mpx)
+                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(2.mpx))
+                        .clickable {
+                            val index = letterIndexMap[letter] ?: 0
+                            scope.launch {
+                                gridState.animateScrollToItem(index)
+                            }
                         },
+                    maxLines = 1,
+                    overflow = TextOverflow.Clip,
                 )
             }
         }

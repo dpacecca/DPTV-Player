@@ -721,7 +721,7 @@ fun MoviesScreen(
                             start = fx(84), end = fx(64), firstFocus = firstItemFocus,
                             actions = tileActions,
                             onViewMore = { c ->
-                                // Every category opens Featured (DPTV-Server's own order), as on DPTV Web; Sort changes it.
+                                // All categories open with popular-first sorting
                                 smartSort = SmartSort.POPULAR
                                 vm.select(smartKey(c.id))
                                 scope.launch {
