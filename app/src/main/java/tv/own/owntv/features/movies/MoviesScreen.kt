@@ -716,12 +716,8 @@ fun MoviesScreen(
                         )
                     } else {
                         MovieCarousels(
-                            // (DPTV v2.10.1) A genre's or decade's carousel leads with its best-rated films.
-                            categories = remember(smartRows) {
-                                smartRows.map { c ->
-                                    if (c.kind == "genre" || c.kind == "decade") c.copy(films = c.films.sortedFor(SmartSort.RATING)) else c
-                                }
-                            },
+                            // Every carousel in DPTV-Server's own order (Featured), the order its grid opens in.
+                            categories = smartRows,
                             start = fx(84), end = fx(64), firstFocus = firstItemFocus,
                             actions = tileActions,
                             onViewMore = { c ->

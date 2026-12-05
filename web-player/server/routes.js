@@ -5,7 +5,7 @@ import { XcError, decodeShortEpg, liveStreamUrl, normalizeServer, playerApi, sig
 import { inWindow, parseXmltv } from './xmltv.js';
 
 /** Small time-boxed cache, one entry per login and kind. */
-function cache(ttlMs) {
+export function cache(ttlMs) {
   const entries = new Map();
   return async (key, load) => {
     const hit = entries.get(key);
