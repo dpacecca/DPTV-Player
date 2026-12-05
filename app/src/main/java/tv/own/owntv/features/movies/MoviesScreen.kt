@@ -725,8 +725,8 @@ fun MoviesScreen(
                             start = fx(84), end = fx(64), firstFocus = firstItemFocus,
                             actions = tileActions,
                             onViewMore = { c ->
-                                // A genre or decade opens best rated first; Trending and New releases in their own order.
-                                smartSort = if (c.kind == "genre" || c.kind == "decade") SmartSort.RATING else SmartSort.POPULAR
+                                // All categories open with popular-first sorting
+                                smartSort = SmartSort.POPULAR
                                 vm.select(smartKey(c.id))
                                 scope.launch {
                                     repeat(20) {
