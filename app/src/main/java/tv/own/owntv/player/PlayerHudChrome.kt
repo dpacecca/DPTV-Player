@@ -128,7 +128,7 @@ internal fun TopBar(
                     parts.forEachIndexed { i, label ->
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             if (i > 0) Box(Modifier.size(3.dp).clip(CircleShape).background(hudInk.copy(alpha = 0.3f)))
-                            Text(label, style = MaterialTheme.typography.labelMedium, color = hudInk.copy(alpha = 0.5f), maxLines = 1, softWrap = false)
+                            Text(label, style = MaterialTheme.typography.labelMedium, color = hudInk.copy(alpha = 0.5f), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                         }
                     }
                 }
