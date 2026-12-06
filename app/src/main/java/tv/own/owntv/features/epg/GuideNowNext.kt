@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.tv.material3.Text
 import tv.own.owntv.core.database.entity.EpgProgrammeEntity
-import tv.own.owntv.ui.format.SystemTimeFormatter
+import tv.own.owntv.ui.format.rememberSystemTimeFormatter
 import tv.own.owntv.ui.theme.StageColors
 import tv.own.owntv.ui.theme.mpx
 import tv.own.owntv.ui.theme.stageText
@@ -24,9 +24,9 @@ import tv.own.owntv.ui.theme.stageText
 internal fun GuideNowNextCard(
     now: EpgProgrammeEntity?,
     next: EpgProgrammeEntity?,
-    timeFormatter: SystemTimeFormatter,
     modifier: Modifier = Modifier,
 ) {
+    val timeFormatter = rememberSystemTimeFormatter()
     if (now == null) return
 
     Box(
@@ -53,7 +53,7 @@ internal fun GuideNowNextCard(
                 )
                 Spacer(Modifier.width(8.mpx))
                 Text(
-                    timeFormatter.time(now.startMs / 1000),
+                    timeFormatter(now.startMs),
                     style = stageText(11, 500),
                     color = StageColors.Muted,
                 )
@@ -78,7 +78,7 @@ internal fun GuideNowNextCard(
                     )
                     Spacer(Modifier.width(8.mpx))
                     Text(
-                        timeFormatter.time(next.startMs / 1000),
+                        timeFormatter(next.startMs),
                         style = stageText(10, 400),
                         color = StageColors.Muted,
                     )
