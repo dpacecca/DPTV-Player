@@ -58,19 +58,6 @@ data class SportLeague(
     @StringRes val extraChannelRes: Int? = null,
     /** The data source (v2.5.0); every league but the few ESPN lacks stays on ESPN. */
     val source: LeagueSource = LeagueSource.ESPN,
-    /**
-     * The league's id at TheSportsDB (v2.6.0), the fallback for a [LeagueSource.SOFASCORE] league
-     * while SofaScore refuses ([SportsApi]); null where TheSportsDB has no such league (the sevens).
-     */
-    val theSportsDbId: String? = null,
-    /**
-     * (DPTV v2.9.20) The competition's names in World Rugby's feed, without the season ("Six Nations",
-     * "URC"), the preferred source for rugby: fixtures, scores, tables and line-ups come from there, with
-     * ESPN laid over them for crests, broadcasters and ids ([SportsApi]). Empty = not on World Rugby.
-     */
-    val worldRugby: List<String> = emptyList(),
-    /** World Rugby's sport code for [worldRugby]: "mru" men's fifteens, "wru" women's. */
-    val worldRugbySport: String = WorldRugbyMen,
 ) {
     /** Derived from the ESPN sport slug, so a new league lands in its sport's group by itself. */
     val sportGroup: SportGroup
@@ -92,10 +79,6 @@ data class SportLeague(
             else -> SportGroup.OTHER
         }
 }
-
-/** World Rugby's sport codes ([SportLeague.worldRugbySport]). */
-const val WorldRugbyMen = "mru"
-const val WorldRugbyWomen = "wru"
 
 data class SportTeam(
     val id: String,

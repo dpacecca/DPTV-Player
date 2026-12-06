@@ -101,6 +101,8 @@
 1	log	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	totalMs=${android.os.SystemClock.elapsedRealtime() - loadStartedAt}
 1	log	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	window-moved
 1	technical	app/src/main/java/tv/own/owntv/features/epg/GuideCore.kt	·
+1	technical	app/src/main/java/tv/own/owntv/features/epg/GuideNowNext.kt	NEXT
+1	technical	app/src/main/java/tv/own/owntv/features/epg/GuideNowNext.kt	NOW
 1	empty	app/src/main/java/tv/own/owntv/features/epg/GuideStage.kt	\0
 1	locale	app/src/main/java/tv/own/owntv/features/epg/GuideStage.kt	EEE
 1	technical	app/src/main/java/tv/own/owntv/features/epg/GuideStage.kt	EEEdMMM
@@ -1110,6 +1112,43 @@
 1	json	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	winner
 1	technical	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	yyyyMM
 1	technical	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	yyyyMMdd
+1	empty	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	\0
+1	uri	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	/fixtures
+1	uri	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	/standings
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	Standings
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	UNKNOWN
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	away
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	awayTeam
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	broadcaster
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	broadcasts
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	code
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	crest
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	draw
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	fixtures
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	goalDifference
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	home
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	homeTeam
+1	url	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	https://api.highlightly.net/v1/rugby
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	id
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	lost
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	name
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	playedGames
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	points
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	pointsAgainst
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	pointsFor
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	position
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	rows
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	score
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	standings
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	status
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	teamCode
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	teamCrest
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	teamId
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	teamName
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	type
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	utcDate
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	venue
+1	json	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	won
 1	technical	app/src/main/java/tv/own/owntv/features/sport/SofaScoreApi.kt	#
 1	technical	app/src/main/java/tv/own/owntv/features/sport/SofaScoreApi.kt	,
 1	url	app/src/main/java/tv/own/owntv/features/sport/SofaScoreApi.kt	/
@@ -1239,25 +1278,9 @@
 1	regex	app/src/main/java/tv/own/owntv/features/sport/SportNameMatch.kt	\\s+
 1	technical	app/src/main/java/tv/own/owntv/features/sport/SportNameMatch.kt	ss
 1	technical	app/src/main/java/tv/own/owntv/features/sport/SportNameMatch.kt	ß
-1	empty	app/src/main/java/tv/own/owntv/features/sport/SportsApi.kt	\0
-2	log	app/src/main/java/tv/own/owntv/features/sport/SportsApi.kt	:
-1	log	app/src/main/java/tv/own/owntv/features/sport/SportsApi.kt	; TheSportsDB for 6 h
-1	log	app/src/main/java/tv/own/owntv/features/sport/SportsApi.kt	; no fallback, unavailable for 6 h
 1	log	app/src/main/java/tv/own/owntv/features/sport/SportsApi.kt	SportsHub
 1	technical	app/src/main/java/tv/own/owntv/features/sport/SportsApi.kt	cricket
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsApi.kt	national
-2	log	app/src/main/java/tv/own/owntv/features/sport/SportsApi.kt	no source for
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsApi.kt	rugby.164205
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsApi.kt	rugby.17567
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsApi.kt	rugby.180659
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsApi.kt	rugby.244293
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsApi.kt	rugby.289234
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsApi.kt	rugby.289237
-1	log	app/src/main/java/tv/own/owntv/features/sport/SportsApi.kt	sofascore failed
-1	log	app/src/main/java/tv/own/owntv/features/sport/SportsApi.kt	sofascore standings failed
 1	log	app/src/main/java/tv/own/owntv/features/sport/SportsApi.kt	sport:
-1	log	app/src/main/java/tv/own/owntv/features/sport/SportsApi.kt	thesportsdb failed
-1	log	app/src/main/java/tv/own/owntv/features/sport/SportsApi.kt	world rugby failed
 1	technical	app/src/main/java/tv/own/owntv/features/sport/SportsCalendar.kt	@
 6	empty	app/src/main/java/tv/own/owntv/features/sport/SportsCalendarScreen.kt	\0
 1	technical	app/src/main/java/tv/own/owntv/features/sport/SportsCalendarScreen.kt	,
@@ -1320,41 +1343,6 @@
 1	technical	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	5835
 1	technical	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	791
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	8039
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Bunnings Warehouse NPC
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Challenge Cup
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Champions Cup
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Currie Cup
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	EPCR Challenge Cup
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	English Premiership
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Hilux NPC
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Investec Champions Cup
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Japan League One
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	MLR
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Major League Rugby
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Men's International
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	NPC
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Nations Championship
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Nations Cup
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	PWR
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Pacific Nations Cup
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Premiership
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Premiership Rugby Cup
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Premiership Womens Rugby
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Pro D2
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Rugby World Cup
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Six Nations
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Super Rugby
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Super Rugby AU
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Super Rugby Americas
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Super Rugby Aus
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Super Rugby Pacific
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	The Rugby Championship
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Top 14
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	URC
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Women's Rugby World Cup
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Women's Six Nations
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	Womens Six Nations
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	World Rugby Nations Cup
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	afc.asian.cup
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	afc.champions
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	afl
@@ -1445,6 +1433,8 @@
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	golf.lpga
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	golf.pga
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	gre.1
+1	technical	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.mens-sevens
+1	technical	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.womens-sevens
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	hockey
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	hockey.nhl
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	hundred
@@ -1458,6 +1448,7 @@
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	liv
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	lpga
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	mens-college-basketball
+1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	mens-sevens
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	mex.1
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	mlb
 2	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	mma
@@ -1609,6 +1600,7 @@
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	wnba
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	womens-college-basketball
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	womens-college-volleyball
+1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	womens-sevens
 1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	worldrugby.japan-league-one
 1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	worldrugby.nations-cup
 1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	worldrugby.pacific-nations-cup
@@ -1644,14 +1636,12 @@
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	golf
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	hockey
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	mma
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	mru
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	racing
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	rugby
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	rugby-league
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	soccer
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	tennis
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	volleyball
-1	protocol	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	wru
 1	technical	app/src/main/java/tv/own/owntv/features/sport/SportsParts.kt	#
 1	locale	app/src/main/java/tv/own/owntv/features/sport/SportsParts.kt	EEE
 1	locale	app/src/main/java/tv/own/owntv/features/sport/SportsParts.kt	EEEd
