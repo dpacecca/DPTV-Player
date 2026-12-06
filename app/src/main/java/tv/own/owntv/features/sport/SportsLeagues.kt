@@ -984,27 +984,6 @@ val SportsLeagues: List<SportLeague> = listOf(
         defaultActive = false,
         source = LeagueSource.HIGHLIGHTLY,
     ),
-    // World Rugby Sevens Series (SVNS), men and women: not on ESPN, so from SofaScore (v2.5.0).
-    SportLeague(
-        id = "sofascore.10055",
-        espnSport = "rugby",
-        espnLeague = "10055",
-        labelRes = R.string.sport_league_sofascore_10055,
-        region = LeagueRegion.INTERNATIONAL,
-        kind = LeagueKind.TEAMS,
-        defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
-    ),
-    SportLeague(
-        id = "sofascore.11623",
-        espnSport = "rugby",
-        espnLeague = "11623",
-        labelRes = R.string.sport_league_sofascore_11623,
-        region = LeagueRegion.INTERNATIONAL,
-        kind = LeagueKind.TEAMS,
-        defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
-    ),
     // Rugby 7s from Highlightly API
     SportLeague(
         id = "highlightly.mens-sevens",
