@@ -35,10 +35,9 @@
 1	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	#FFEB3B
 2	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	#FFFFFF
 1	app/src/main/java/tv/own/owntv/features/shell/components/MediaDetailsScreen.kt	\0
-1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$BASE$FIXTURES_PATH?competition=${league.espnLeague}
-1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$BASE$STANDINGS_PATH?competition=${league.espnLeague}
+1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$BASE$MATCHES_PATH?leagueId=${league.espnLeague}
+1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$BASE$STANDINGS_PATH?leagueId=${league.espnLeague}&season=2026
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$homeScore - $awayScore
-1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	/fixtures
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	/standings
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	COMPLETED
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	FINISHED
@@ -51,10 +50,8 @@
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	broadcasts
 2	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	code
 2	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	crest
-1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	fixtures
 2	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	home
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	homeTeam
-1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	https://api.highlightly.net/v1/rugby
 3	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	id
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	playedGames
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	points
@@ -63,7 +60,6 @@
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	position
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	rows
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	score
-1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	standings
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	status
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	teamCode
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	teamCrest
