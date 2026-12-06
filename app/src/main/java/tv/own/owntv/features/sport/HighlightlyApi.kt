@@ -31,6 +31,7 @@ class HighlightlyApi(private val client: OkHttpClient, context: Context) {
         const val BASE = "https://api.highlightly.net/v1/rugby"
         const val FIXTURES_PATH = "/fixtures"
         const val STANDINGS_PATH = "/standings"
+        const val API_KEY = "11c80f19-4d37-4f3a-84e3-b8d2f725fb71"
     }
 
     private val fixtureCache = HashMap<String, Pair<Long, List<Fixture>>>()
@@ -66,7 +67,10 @@ class HighlightlyApi(private val client: OkHttpClient, context: Context) {
         }
 
         val url = "$BASE$FIXTURES_PATH?competition=${league.espnLeague}"
-        val request = Request.Builder().url(url).build()
+        val request = Request.Builder()
+            .url(url)
+            .addHeader("X-API-Key", API_KEY)
+            .build()
 
         val response = try {
             client.newCall(request).execute().use { resp ->
@@ -93,7 +97,10 @@ class HighlightlyApi(private val client: OkHttpClient, context: Context) {
         }
 
         val url = "$BASE$STANDINGS_PATH?competition=${league.espnLeague}"
-        val request = Request.Builder().url(url).build()
+        val request = Request.Builder()
+            .url(url)
+            .addHeader("X-API-Key", API_KEY)
+            .build()
 
         val response = try {
             client.newCall(request).execute().use { resp ->
