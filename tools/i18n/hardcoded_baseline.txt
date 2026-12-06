@@ -35,13 +35,6 @@
 1	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	#FFEB3B
 2	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	#FFFFFF
 1	app/src/main/java/tv/own/owntv/features/shell/components/MediaDetailsScreen.kt	\0
-13	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	\0
-1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$BASE$FIXTURES_PATH?competition=${league.espnLeague}
-1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$BASE$STANDINGS_PATH?competition=${league.espnLeague}
-1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	code
-1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	crest
-2	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	id
-2	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	name
 2	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby
 1	app/src/main/java/tv/own/owntv/ui/components/ColorPicker.kt	#%06X
 1	app/src/main/java/tv/own/owntv/ui/components/TextInputDialog.kt	\0
