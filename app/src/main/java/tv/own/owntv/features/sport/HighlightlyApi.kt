@@ -28,8 +28,8 @@ class HighlightlyApi(private val client: OkHttpClient, context: Context) {
     private val venueSeparator: String by lazy { appContext.getString(R.string.sport_venue_separator) }
 
     private companion object {
-        const val BASE = "https://api.highlightly.net/v1/rugby"
-        const val FIXTURES_PATH = "/fixtures"
+        const val BASE = "https://rugby.highlightly.net"
+        const val MATCHES_PATH = "/matches"
         const val STANDINGS_PATH = "/standings"
         const val API_KEY = "11c80f19-4d37-4f3a-84e3-b8d2f725fb71"
     }
@@ -66,7 +66,7 @@ class HighlightlyApi(private val client: OkHttpClient, context: Context) {
             return@withLock cached.second
         }
 
-        val url = "$BASE$FIXTURES_PATH?competition=${league.espnLeague}"
+        val url = "$BASE$MATCHES_PATH?leagueId=${league.espnLeague}"
         val request = Request.Builder()
             .url(url)
             .addHeader("X-API-Key", API_KEY)
@@ -77,7 +77,7 @@ class HighlightlyApi(private val client: OkHttpClient, context: Context) {
                 if (!resp.isSuccessful) return@use emptyList<Fixture>()
                 val body = resp.body?.string() ?: return@use emptyList<Fixture>()
                 val json = JSONObject(body)
-                val fixtures = json.optJSONArray("fixtures") ?: JSONArray()
+                val fixtures = json.optJSONArray("data") ?: JSONArray()
                 (0 until fixtures.length()).mapNotNull { idx ->
                     fixtureFrom(fixtures.getJSONObject(idx), league)
                 }
@@ -96,7 +96,7 @@ class HighlightlyApi(private val client: OkHttpClient, context: Context) {
             return@withLock cached.second
         }
 
-        val url = "$BASE$STANDINGS_PATH?competition=${league.espnLeague}"
+        val url = "$BASE$STANDINGS_PATH?leagueId=${league.espnLeague}&season=2026"
         val request = Request.Builder()
             .url(url)
             .addHeader("X-API-Key", API_KEY)
@@ -107,7 +107,8 @@ class HighlightlyApi(private val client: OkHttpClient, context: Context) {
                 if (!resp.isSuccessful) return@use emptyList<LeagueTable>()
                 val body = resp.body?.string() ?: return@use emptyList<LeagueTable>()
                 val json = JSONObject(body)
-                val groups = json.optJSONArray("standings") ?: JSONArray()
+                val standings = json.optJSONObject("data") ?: return@use emptyList<LeagueTable>()
+                val groups = standings.optJSONArray("groups") ?: JSONArray()
                 (0 until groups.length()).mapNotNull { idx ->
                     tableFrom(groups.getJSONObject(idx), league)
                 }
