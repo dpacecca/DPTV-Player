@@ -25,33 +25,18 @@ class SportsApi(
     private val appContext = context.applicationContext
     private val gate = SofaScoreGate()
 
-    suspend fun scoreboard(league: SportLeague): EspnApi.Scoreboard {
-        if (league.worldRugby.isNotEmpty()) worldRugbyBoard(league, null)?.let { return it }
-        return sourceBoard(league)
-    }
-
-    /** The league's board from its own source, when World Rugby has not served it. */
-    private suspend fun sourceBoard(league: SportLeague): EspnApi.Scoreboard = when (league.source) {
-        LeagueSource.WORLD_RUGBY -> throw SourceUnavailableException(NoSource + league.id)
+    suspend fun scoreboard(league: SportLeague): EspnApi.Scoreboard = when (league.source) {
         LeagueSource.ESPN -> espnBoard(league)
-        LeagueSource.SOFASCORE -> SourceChain.scoreboard(
-            league, gate, ::sportLog,
-            primary = { sofaScore.scoreboard(it) },
-            fallback = { sportsDb.scoreboard(it) },
-        )
         LeagueSource.HIGHLIGHTLY -> highlightly.scoreboard(league)
     }
 
     /**
-     * One month of a league's games (v2.6.2, the calendar). ESPN answers a month at once; cricket (no
-     * month feed) and the SofaScore leagues give what their board holds, which the calendar files by day.
+     * One month of a league's games (v2.6.2, the calendar). ESPN answers a month at once;
+     * other sources return their board's current state.
      */
-    suspend fun month(league: SportLeague, month: java.time.YearMonth): EspnApi.Scoreboard {
-        if (league.worldRugby.isNotEmpty()) worldRugbyBoard(league, month)?.let { return it }
-        return when {
-            league.source == LeagueSource.ESPN && league.espnSport != CricketSport -> espn.scoreboard(league, month = month)
-            else -> sourceBoard(league)
-        }
+    suspend fun month(league: SportLeague, month: java.time.YearMonth): EspnApi.Scoreboard = when {
+        league.source == LeagueSource.ESPN && league.espnSport != CricketSport -> espn.scoreboard(league, month = month)
+        else -> scoreboard(league)
     }
 
     /**

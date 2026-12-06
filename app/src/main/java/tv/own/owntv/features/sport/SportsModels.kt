@@ -28,14 +28,11 @@ enum class SportGroup {
 enum class LeagueKind { TEAMS, EVENT }
 
 /**
- * Where a league's fixtures, live scores and standings come from (v2.5.0). ESPN serves everything it
- * covers; SofaScore fills in only the competitions ESPN lacks (rugby sevens and rugby league events),
- * mapped by [SofaScoreApi] into the same models, so the rest of Sport never asks which one it is.
- * (DPTV v2.9.20) [WORLD_RUGBY]: a rugby competition only World Rugby's feed carries (the Nations Cup).
- * Rugby leagues on ESPN with [SportLeague.worldRugby] names also come from World Rugby first.
- * [HIGHLIGHTLY]: Rugby 7s and rugby league data from Highlightly's rugby-api.
+ * Where a league's fixtures, live scores and standings come from. ESPN serves general sports;
+ * [HIGHLIGHTLY] is the rugby-specific source for all rugby competitions including 7s, league,
+ * and test matches. All sources map to the same models so Sport is source-blind.
  */
-enum class LeagueSource { ESPN, SOFASCORE, WORLD_RUGBY, HIGHLIGHTLY }
+enum class LeagueSource { ESPN, HIGHLIGHTLY }
 
 data class SportLeague(
     /** Stable id, also the follow key (e.g. "soccer.ger.1"). */

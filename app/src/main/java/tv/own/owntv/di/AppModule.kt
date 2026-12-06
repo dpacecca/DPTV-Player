@@ -204,13 +204,7 @@ val appModule = module {
     viewModelOf(::RailCountsViewModel)
     // Sports hub (Lume-style): ESPN fixtures/scores/standings matched to the user's channels.
     singleOf(::EspnApi)
-    // SofaScore for the competitions ESPN lacks, and the per-league router in front of both (v2.5.0).
-    singleOf(::SofaScoreApi)
-    // TheSportsDB, the stand-in for SofaScore's rugby league while it refuses (v2.6.0).
-    singleOf(::TheSportsDbApi)
-    // World Rugby's own feed, the preferred source for rugby (DPTV v2.9.20).
-    singleOf(::WorldRugbyApi)
-    // Highlightly rugby API for rugby 7s (men's and women's) and additional rugby league data.
+    // Highlightly rugby API - single source for all rugby (7s, league, test matches).
     singleOf(::HighlightlyApi)
     singleOf(::SportsApi)
     // Static matcher vocabulary (team aliases/exonyms + stop-words) from res/raw/sports_matching.json.
