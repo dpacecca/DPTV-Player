@@ -144,7 +144,6 @@ internal fun SportsLeagueScreen(
                     games.isEmpty() -> {
                         val unavailable = (board as? SportsViewModel.BoardState.Content)?.board?.unavailable == true || board is SportsViewModel.BoardState.Error
                         val text = when {
-                            unavailable && league.source == LeagueSource.SOFASCORE && league.theSportsDbId == null -> R.string.sport_sevens_unavailable
                             unavailable -> R.string.sport_source_unavailable
                             else -> R.string.sport_no_games
                         }

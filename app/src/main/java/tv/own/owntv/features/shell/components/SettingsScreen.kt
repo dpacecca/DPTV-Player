@@ -1241,7 +1241,6 @@ fun SettingsScreen(
                     )
                     if (group == SettingsGroup.WATCHING) {
                         tv.own.owntv.features.settings.RecordingSettingsRows(pageScroll)
-                        tv.own.owntv.features.settings.ProfileWatchingRows()
                     }
                 }
                 group == SettingsGroup.PROFILE -> tv.own.owntv.features.settings.ProfileSettingsRows()

@@ -838,7 +838,7 @@ class SportsViewModel(
         if (!(quiet && hadContent)) boards.value = boards.value + (league.id to BoardState.Loading)
         val result = runCatching { api.scoreboard(league) }
         // The source chain already logged its line (v2.6.0).
-        result.onFailure { if (league.source == LeagueSource.ESPN && league.worldRugby.isEmpty()) android.util.Log.w("SportsHub", "board failed " + league.id, it) }
+        result.onFailure { if (league.source == LeagueSource.ESPN) android.util.Log.w("SportsHub", "board failed " + league.id, it) }
         result.onSuccess { android.util.Log.d("SportsHub", "board ok " + league.id + " fixtures=" + it.fixtures.size) }
         boardAt[league.id] = now
         if (result.isFailure && quiet && hadContent) return
@@ -873,19 +873,7 @@ class SportsViewModel(
 
     /** (DPTV v2.9.20) The team sheets of [fixture], when World Rugby lists the game. */
     private fun loadLineups(fixture: Fixture?) {
-        if (fixture?.worldRugbyMatchId == null) {
-            _lineups.value = LineupState.None
-            return
-        }
-        _lineups.value = LineupState.Loading
-        viewModelScope.launch {
-            val result = runCatching { api.lineups(fixture) }.getOrNull()
-            if (_selectedFixture.value?.id != fixture.id) return@launch
-            _lineups.value = when {
-                result == null -> LineupState.Failed
-                else -> LineupState.Content(result)
-            }
-        }
+        _lineups.value = LineupState.None
     }
 
     private suspend fun loadStandings(league: SportLeague) {

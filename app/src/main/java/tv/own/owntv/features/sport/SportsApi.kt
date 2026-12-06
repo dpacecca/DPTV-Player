@@ -4,34 +4,24 @@ import tv.own.owntv.player.LiveDiagnosticsLog
 
 /**
  * The one door Sport's data comes through (v2.5.0): each call goes to the league's own source
- * ([SportLeague.source]) — ESPN for nearly everything, SofaScore for the few competitions ESPN lacks.
- * All answer in the same models, so [SportsViewModel] and everything after it stay source-blind.
- *
- * A SofaScore league runs a source chain (v2.6.0): SofaScore while it answers; after any failure
- * (since October 2026 it refuses every unofficial client with HTTP 403) it rests for
- * [SofaScoreGate.PauseMs] and the league comes from TheSportsDB when it has one
- * ([SportLeague.theSportsDbId]). A league neither can serve fails with [SourceUnavailableException],
- * which the board shows as "unavailable right now" rather than blank.
+ * ([SportLeague.source]) — ESPN for nearly everything, Highlightly for rugby-specific coverage.
+ * All sources answer in the same models, so [SportsViewModel] and everything after it stay source-blind.
  */
 class SportsApi(
     private val espn: EspnApi,
-    private val highlightly: HighlightlyApi,
     context: android.content.Context,
 ) {
 
     private val appContext = context.applicationContext
 
-    suspend fun scoreboard(league: SportLeague): EspnApi.Scoreboard = when (league.source) {
-        LeagueSource.ESPN -> espnBoard(league)
-        LeagueSource.HIGHLIGHTLY -> highlightly.scoreboard(league)
-    }
+    suspend fun scoreboard(league: SportLeague): EspnApi.Scoreboard = espnBoard(league)
 
     /**
      * One month of a league's games (v2.6.2, the calendar). ESPN answers a month at once;
      * other sources return their board's current state.
      */
     suspend fun month(league: SportLeague, month: java.time.YearMonth): EspnApi.Scoreboard = when {
-        league.source == LeagueSource.ESPN && league.espnSport != CricketSport -> espn.scoreboard(league, month = month)
+        league.espnSport != CricketSport -> espn.scoreboard(league, month = month)
         else -> scoreboard(league)
     }
 
@@ -55,15 +45,9 @@ class SportsApi(
         return current.copy(fixtures = BoardRules.join(current.fixtures, months.flatMap { it.fixtures }))
     }
 
-    suspend fun standings(league: SportLeague): List<LeagueTable> = when (league.source) {
-        LeagueSource.ESPN -> espn.standings(league)
-        LeagueSource.HIGHLIGHTLY -> highlightly.standings(league)
-    }
+    suspend fun standings(league: SportLeague): List<LeagueTable> = espn.standings(league)
 
-    suspend fun teams(league: SportLeague): List<TeamRef> = when (league.source) {
-        LeagueSource.ESPN -> espn.teams(league)
-        LeagueSource.HIGHLIGHTLY -> highlightly.teams(league)
-    }
+    suspend fun teams(league: SportLeague): List<TeamRef> = espn.teams(league)
 
     private companion object {
         const val CricketSport = "cricket"

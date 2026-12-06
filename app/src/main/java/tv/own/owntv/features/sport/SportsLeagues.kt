@@ -1122,7 +1122,6 @@ val SportsLeagues: List<SportLeague> = listOf(
         kind = LeagueKind.TEAMS,
         defaultActive = false,
         source = LeagueSource.HIGHLIGHTLY,
-        theSportsDbId = "5806",
     ),
     SportLeague(
         id = "sofascore.791",
@@ -1133,7 +1132,6 @@ val SportsLeagues: List<SportLeague> = listOf(
         kind = LeagueKind.TEAMS,
         defaultActive = false,
         source = LeagueSource.HIGHLIGHTLY,
-        theSportsDbId = "5835",
     ),
     SportLeague(
         id = "sofascore.302",
@@ -1144,7 +1142,6 @@ val SportsLeagues: List<SportLeague> = listOf(
         kind = LeagueKind.TEAMS,
         defaultActive = false,
         source = LeagueSource.HIGHLIGHTLY,
-        theSportsDbId = "4415",
     ),
     SportLeague(
         id = "sofascore.1590",
@@ -1155,7 +1152,6 @@ val SportsLeagues: List<SportLeague> = listOf(
         kind = LeagueKind.TEAMS,
         defaultActive = false,
         source = LeagueSource.HIGHLIGHTLY,
-        theSportsDbId = "5834",
     ),
     SportLeague(
         id = "volleyball.womens-college-volleyball",
