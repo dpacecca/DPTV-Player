@@ -9,12 +9,16 @@ import tv.own.owntv.player.LiveDiagnosticsLog
  */
 class SportsApi(
     private val espn: EspnApi,
+    private val highlightly: HighlightlyApi,
     context: android.content.Context,
 ) {
 
     private val appContext = context.applicationContext
 
-    suspend fun scoreboard(league: SportLeague): EspnApi.Scoreboard = espnBoard(league)
+    suspend fun scoreboard(league: SportLeague): EspnApi.Scoreboard = when (league.source) {
+        LeagueSource.ESPN -> espnBoard(league)
+        LeagueSource.HIGHLIGHTLY -> highlightly.scoreboard(league)
+    }
 
     /**
      * One month of a league's games (v2.6.2, the calendar). ESPN answers a month at once;
@@ -45,9 +49,15 @@ class SportsApi(
         return current.copy(fixtures = BoardRules.join(current.fixtures, months.flatMap { it.fixtures }))
     }
 
-    suspend fun standings(league: SportLeague): List<LeagueTable> = espn.standings(league)
+    suspend fun standings(league: SportLeague): List<LeagueTable> = when (league.source) {
+        LeagueSource.ESPN -> espn.standings(league)
+        LeagueSource.HIGHLIGHTLY -> highlightly.standings(league)
+    }
 
-    suspend fun teams(league: SportLeague): List<TeamRef> = espn.teams(league)
+    suspend fun teams(league: SportLeague): List<TeamRef> = when (league.source) {
+        LeagueSource.ESPN -> espn.teams(league)
+        LeagueSource.HIGHLIGHTLY -> highlightly.teams(league)
+    }
 
     private companion object {
         const val CricketSport = "cricket"

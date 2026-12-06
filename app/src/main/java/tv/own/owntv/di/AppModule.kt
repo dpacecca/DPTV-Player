@@ -35,6 +35,7 @@ import tv.own.owntv.features.settings.EpgSourcesViewModel
 import tv.own.owntv.features.settings.HomeSettingsViewModel
 import tv.own.owntv.features.settings.LanguageSettingsViewModel
 import tv.own.owntv.features.sport.EspnApi
+import tv.own.owntv.features.sport.HighlightlyApi
 import tv.own.owntv.features.sport.SportsApi
 import tv.own.owntv.features.sport.LiveSourceIdsProvider
 import tv.own.owntv.features.sport.ProfileLiveSourceIdsProvider
@@ -201,6 +202,8 @@ val appModule = module {
     viewModelOf(::RailCountsViewModel)
     // Sports hub (Lume-style): ESPN fixtures/scores/standings matched to the user's channels.
     singleOf(::EspnApi)
+    // Highlightly for comprehensive rugby coverage (7s, league, etc).
+    singleOf(::HighlightlyApi)
     singleOf(::SportsApi)
     // Static matcher vocabulary (team aliases/exonyms + stop-words) from res/raw/sports_matching.json.
     // Takes a Context, resolved from androidContext().
