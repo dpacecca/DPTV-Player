@@ -382,13 +382,4 @@
     <string name="movies_by_decade">Movies by Decade</string>
     <!-- Translators: (DPTV) Heading over the list of copies of a film to play (4K, HD, another category). -->
     <string name="movies_choose_source">Choose a source</string>
-    <!-- Watch history settings -->
-    <string name="settings_track_watch_history">Track watch history</string>
-    <string name="settings_track_watch_history_description">Remember what you've watched for resuming and recommendations</string>
-    <!-- Skip buttons in player -->
-    <string name="player_skip_intro">Skip intro</string>
-    <string name="player_skip_outro">Skip outro</string>
-    <!-- Rugby 7s from Highlightly -->
-    <string name="sport_league_highlightly_mens_sevens">Rugby 7s Men (Highlightly)</string>
-    <string name="sport_league_highlightly_womens_sevens">Rugby 7s Women (Highlightly)</string>
 </resources>

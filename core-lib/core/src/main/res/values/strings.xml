@@ -307,4 +307,16 @@
     <string name="common_weather_degrees_city"><xliff:g id="temperature">%1$d</xliff:g>° <xliff:g id="city">%2$s</xliff:g></string>
     <!-- Translators: Button that closes a prompt without acting on it, e.g. a programme reminder. -->
     <string name="common_dismiss">Dismiss</string>
+
+    <!-- Watch history tracking setting. -->
+    <string name="settings_track_watch_history">Track watch history</string>
+    <string name="settings_track_watch_history_description">Remember what you\'ve watched for resuming and recommendations</string>
+
+    <!-- Player UI: skip buttons. -->
+    <string name="player_skip_intro">Skip intro</string>
+    <string name="player_skip_outro">Skip outro</string>
+
+    <!-- Sports: Highlightly Rugby leagues. -->
+    <string name="sport_league_highlightly_mens_sevens">Rugby 7s Men (Highlightly)</string>
+    <string name="sport_league_highlightly_womens_sevens">Rugby 7s Women (Highlightly)</string>
 </resources>
