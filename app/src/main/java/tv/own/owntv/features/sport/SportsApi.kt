@@ -18,6 +18,7 @@ class SportsApi(
     private val sofaScore: SofaScoreApi,
     private val sportsDb: TheSportsDbApi,
     private val worldRugby: WorldRugbyApi,
+    private val highlightly: HighlightlyApi,
     context: android.content.Context,
 ) {
 
@@ -38,6 +39,7 @@ class SportsApi(
             primary = { sofaScore.scoreboard(it) },
             fallback = { sportsDb.scoreboard(it) },
         )
+        LeagueSource.HIGHLIGHTLY -> highlightly.scoreboard(league)
     }
 
     /**

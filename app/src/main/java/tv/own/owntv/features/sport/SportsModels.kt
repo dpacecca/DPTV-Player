@@ -33,8 +33,9 @@ enum class LeagueKind { TEAMS, EVENT }
  * mapped by [SofaScoreApi] into the same models, so the rest of Sport never asks which one it is.
  * (DPTV v2.9.20) [WORLD_RUGBY]: a rugby competition only World Rugby's feed carries (the Nations Cup).
  * Rugby leagues on ESPN with [SportLeague.worldRugby] names also come from World Rugby first.
+ * [HIGHLIGHTLY]: Rugby 7s and rugby league data from Highlightly's rugby-api.
  */
-enum class LeagueSource { ESPN, SOFASCORE, WORLD_RUGBY }
+enum class LeagueSource { ESPN, SOFASCORE, WORLD_RUGBY, HIGHLIGHTLY }
 
 data class SportLeague(
     /** Stable id, also the follow key (e.g. "soccer.ger.1"). */

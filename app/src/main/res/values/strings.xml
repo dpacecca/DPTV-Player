@@ -388,4 +388,7 @@
     <!-- Skip buttons in player -->
     <string name="player_skip_intro">Skip intro</string>
     <string name="player_skip_outro">Skip outro</string>
+    <!-- Rugby 7s from Highlightly -->
+    <string name="sport_league_highlightly_mens_sevens">Rugby 7s Men (Highlightly)</string>
+    <string name="sport_league_highlightly_womens_sevens">Rugby 7s Women (Highlightly)</string>
 </resources>

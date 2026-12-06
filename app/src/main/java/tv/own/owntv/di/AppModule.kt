@@ -210,6 +210,8 @@ val appModule = module {
     singleOf(::TheSportsDbApi)
     // World Rugby's own feed, the preferred source for rugby (DPTV v2.9.20).
     singleOf(::WorldRugbyApi)
+    // Highlightly rugby API for rugby 7s (men's and women's) and additional rugby league data.
+    singleOf(::HighlightlyApi)
     singleOf(::SportsApi)
     // Static matcher vocabulary (team aliases/exonyms + stop-words) from res/raw/sports_matching.json.
     // Takes a Context, resolved from androidContext().

@@ -997,6 +997,27 @@ val SportsLeagues: List<SportLeague> = listOf(
         defaultActive = false,
         source = LeagueSource.SOFASCORE,
     ),
+    // Rugby 7s from Highlightly API
+    SportLeague(
+        id = "highlightly.mens-sevens",
+        espnSport = "rugby",
+        espnLeague = "mens-sevens",
+        labelRes = R.string.sport_league_highlightly_mens_sevens,
+        region = LeagueRegion.INTERNATIONAL,
+        kind = LeagueKind.TEAMS,
+        defaultActive = false,
+        source = LeagueSource.HIGHLIGHTLY,
+    ),
+    SportLeague(
+        id = "highlightly.womens-sevens",
+        espnSport = "rugby",
+        espnLeague = "womens-sevens",
+        labelRes = R.string.sport_league_highlightly_womens_sevens,
+        region = LeagueRegion.INTERNATIONAL,
+        kind = LeagueKind.TEAMS,
+        defaultActive = false,
+        source = LeagueSource.HIGHLIGHTLY,
+    ),
     SportLeague(
         id = "rugby.289237",
         espnSport = "rugby",
