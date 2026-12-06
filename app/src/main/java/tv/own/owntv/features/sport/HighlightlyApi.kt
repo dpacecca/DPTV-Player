@@ -73,7 +73,7 @@ class HighlightlyApi(private val client: OkHttpClient, context: Context) {
             val url = "$BASE$MATCHES_PATH?leagueId=${leagueId.trim()}"
             val request = Request.Builder()
                 .url(url)
-                .addHeader("X-API-Key", API_KEY)
+                .addHeader("x-rapidapi-key", API_KEY)
                 .build()
 
             try {
@@ -109,7 +109,7 @@ class HighlightlyApi(private val client: OkHttpClient, context: Context) {
             val url = "$BASE$STANDINGS_PATH?leagueId=${leagueId.trim()}&season=2026"
             val request = Request.Builder()
                 .url(url)
-                .addHeader("X-API-Key", API_KEY)
+                .addHeader("x-rapidapi-key", API_KEY)
                 .build()
 
             try {
