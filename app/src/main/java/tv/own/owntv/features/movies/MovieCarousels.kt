@@ -314,7 +314,7 @@ private fun AlphabetJumpMenu(
                         }
                     },
                 maxLines = 1,
-                overflow = TextOverflow.Clip,
+                overflow = TextOverflow.Ellipsis,
             )
         }
         for (letter in ('A'..'Z')) {
@@ -334,7 +334,7 @@ private fun AlphabetJumpMenu(
                             }
                         },
                     maxLines = 1,
-                    overflow = TextOverflow.Clip,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
