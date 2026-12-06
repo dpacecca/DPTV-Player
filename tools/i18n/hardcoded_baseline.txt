@@ -35,10 +35,10 @@
 1	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	#FFEB3B
 2	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	#FFFFFF
 1	app/src/main/java/tv/own/owntv/features/shell/components/MediaDetailsScreen.kt	\0
-1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$BASE$MATCHES_PATH?leagueId=${leagueId.trim()}
+1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$BASE$MATCHES_PATH?leagueId=$leagueIdParam&countryCode=World&limit=100
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$BASE$STANDINGS_PATH?leagueId=${leagueId.trim()}&season=2026
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$homeScore - $awayScore
-2	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	,
+3	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	,
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	-
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	/standings
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	BREAK TIME
@@ -62,6 +62,7 @@
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	description
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	home
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	homeTeam
+1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	https://sports.highlightly.net/rugby
 3	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	id
 2	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	logo
 2	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	name

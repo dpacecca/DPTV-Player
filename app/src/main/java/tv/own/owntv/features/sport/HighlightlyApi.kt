@@ -28,7 +28,7 @@ class HighlightlyApi(private val client: OkHttpClient, context: Context) {
     private val venueSeparator: String by lazy { appContext.getString(R.string.sport_venue_separator) }
 
     private companion object {
-        const val BASE = "https://rugby.highlightly.net"
+        const val BASE = "https://sports.highlightly.net/rugby"
         const val MATCHES_PATH = "/matches"
         const val STANDINGS_PATH = "/standings"
         const val API_KEY = "11c80f19-4d37-4f3a-84e3-b8d2f725fb71"
@@ -66,34 +66,32 @@ class HighlightlyApi(private val client: OkHttpClient, context: Context) {
             return@withLock cached.second
         }
 
-        val leagueIds = league.espnLeague.split(",")
-        val allFixtures = mutableListOf<Fixture>()
+        val leagueIds = league.espnLeague.split(",").map { it.trim() }
+        val leagueIdParam = leagueIds.joinToString(",")
 
-        for (leagueId in leagueIds) {
-            val url = "$BASE$MATCHES_PATH?leagueId=${leagueId.trim()}"
-            val request = Request.Builder()
-                .url(url)
-                .addHeader("x-rapidapi-key", API_KEY)
-                .build()
+        val url = "$BASE$MATCHES_PATH?leagueId=$leagueIdParam&countryCode=World&limit=100"
+        val request = Request.Builder()
+            .url(url)
+            .addHeader("x-rapidapi-key", API_KEY)
+            .build()
 
-            try {
-                client.newCall(request).execute().use { resp ->
-                    if (!resp.isSuccessful) return@use
-                    val body = resp.body?.string() ?: return@use
-                    val json = JSONObject(body)
-                    val fixtures = json.optJSONArray("data") ?: JSONArray()
-                    for (idx in 0 until fixtures.length()) {
-                        fixtureFrom(fixtures.getJSONObject(idx), league, leagueName)?.let { allFixtures.add(it) }
-                    }
+        val allFixtures = try {
+            client.newCall(request).execute().use { resp ->
+                if (!resp.isSuccessful) return@use emptyList<Fixture>()
+                val body = resp.body?.string() ?: return@use emptyList<Fixture>()
+                val json = JSONObject(body)
+                val fixtures = json.optJSONArray("data") ?: JSONArray()
+                (0 until fixtures.length()).mapNotNull { idx ->
+                    fixtureFrom(fixtures.getJSONObject(idx), league, leagueName)
                 }
-            } catch (e: Exception) {
-                // Continue with next league
             }
+        } catch (e: Exception) {
+            emptyList()
         }
 
         val response = allFixtures.sortedByDescending { it.dateMs }
         fixtureCache[league.espnLeague] = System.currentTimeMillis() to response
-        response
+        return@withLock response
     }
 
     private suspend fun fetchStandings(league: SportLeague): List<LeagueTable> = standingsLock.withLock {
