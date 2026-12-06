@@ -245,6 +245,7 @@
 1	json	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	tv movie
 1	json	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	war
 1	json	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	western
+1	technical	app/src/main/java/tv/own/owntv/features/movies/MovieCarousels.kt	#
 1	protocol	app/src/main/java/tv/own/owntv/features/movies/MovieCarousels.kt	more
 1	json	app/src/main/java/tv/own/owntv/features/movies/MovieCarousels.kt	name
 1	technical	app/src/main/java/tv/own/owntv/features/movies/MovieCarousels.kt	· ${category.films.size}
