@@ -137,10 +137,10 @@ class HighlightlyApi(private val client: OkHttpClient, context: Context) {
             val homeTeam = json.optJSONObject("homeTeam") ?: return null
             val awayTeam = json.optJSONObject("awayTeam") ?: return null
 
-            val utcDate = json.optString("utcDate", "")
-            val dateMs = if (utcDate.isNotEmpty()) {
+            val dateStr = json.optString("date", "")
+            val dateMs = if (dateStr.isNotEmpty()) {
                 try {
-                    Instant.parse(utcDate).toEpochMilli()
+                    Instant.parse(dateStr).toEpochMilli()
                 } catch (e: Exception) {
                     System.currentTimeMillis()
                 }
@@ -148,14 +148,16 @@ class HighlightlyApi(private val client: OkHttpClient, context: Context) {
                 System.currentTimeMillis()
             }
 
-            val score = json.optJSONObject("score")
-            val homeScore = score?.optString("home", "") ?: ""
-            val awayScore = score?.optString("away", "") ?: ""
-            val rawStatus = json.optString("status", "UNKNOWN")
+            val state = json.optJSONObject("state")
+            val scoreStr = state?.optString("score", "") ?: ""
+            val scores = scoreStr.split("-").map { it.trim() }
+            val homeScore = scores.getOrNull(0) ?: ""
+            val awayScore = scores.getOrNull(1) ?: ""
+            val rawStatus = state?.optString("description", "UNKNOWN") ?: "UNKNOWN"
 
             val fixtureState = when (rawStatus.uppercase()) {
                 "LIVE" -> FixtureState.LIVE
-                "FINISHED", "COMPLETED" -> FixtureState.FINISHED
+                "FINISHED" -> FixtureState.FINISHED
                 else -> FixtureState.UPCOMING
             }
 
@@ -178,8 +180,8 @@ class HighlightlyApi(private val client: OkHttpClient, context: Context) {
                 home = SportTeam(
                     id = homeTeam.optString("id", ""),
                     name = homeTeam.optString("name", ""),
-                    abbreviation = homeTeam.optString("code", ""),
-                    logoUrl = homeTeam.optString("crest", ""),
+                    abbreviation = homeTeam.optString("name", "").take(3).uppercase(),
+                    logoUrl = homeTeam.optString("logo", ""),
                     colorHex = null,
                     score = homeScore.ifEmpty { null },
                     winner = false,
@@ -188,8 +190,8 @@ class HighlightlyApi(private val client: OkHttpClient, context: Context) {
                 away = SportTeam(
                     id = awayTeam.optString("id", ""),
                     name = awayTeam.optString("name", ""),
-                    abbreviation = awayTeam.optString("code", ""),
-                    logoUrl = awayTeam.optString("crest", ""),
+                    abbreviation = awayTeam.optString("name", "").take(3).uppercase(),
+                    logoUrl = awayTeam.optString("logo", ""),
                     colorHex = null,
                     score = awayScore.ifEmpty { null },
                     winner = false,
