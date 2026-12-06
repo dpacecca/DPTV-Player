@@ -10,8 +10,7 @@ import tv.own.owntv.R
  * ESPN slugs: scoreboard lives at site.api.espn.com/apis/site/v2/sports/{sport}/{league}.
  * Names are proper nouns and live in `res/values/donottranslate.xml` (not translated).
  * `kind = EVENT` marks sports without home/away competitors (golf/racing/MMA/tennis).
- * `source = SOFASCORE` entries (v2.5.0) come from SofaScore's unique tournaments instead — only
- * competitions ESPN does not carry; see [SofaScoreApi].
+ * Rugby competitions use `source = HIGHLIGHTLY` for comprehensive coverage including 7s.
  */
 val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
@@ -1112,8 +1111,8 @@ val SportsLeagues: List<SportLeague> = listOf(
         kind = LeagueKind.TEAMS,
         defaultActive = false,
     ),
-    // Rugby league beyond the NRL, from SofaScore (v2.5.0). 431 is the league World Cup; 421, the
-    // union one, stays on ESPN (rugby.164205). TheSportsDB stands in while SofaScore refuses (v2.6.0).
+    // Rugby league and union from Highlightly (all competitions). 431 is the league World Cup; 421, the
+    // union one (rugby.164205).
     SportLeague(
         id = "sofascore.431",
         espnSport = "rugby-league",
