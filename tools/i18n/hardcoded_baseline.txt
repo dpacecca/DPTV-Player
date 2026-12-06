@@ -35,7 +35,6 @@
 1	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	#FFEB3B
 2	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	#FFFFFF
 1	app/src/main/java/tv/own/owntv/features/shell/components/MediaDetailsScreen.kt	\0
-16	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	\0
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$BASE$FIXTURES_PATH?competition=${league.espnLeague}
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$BASE$STANDINGS_PATH?competition=${league.espnLeague}
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$homeScore - $awayScore
@@ -57,7 +56,6 @@
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	homeTeam
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	https://api.highlightly.net/v1/rugby
 3	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	id
-2	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	name
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	playedGames
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	points
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	pointsAgainst
