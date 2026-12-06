@@ -382,4 +382,7 @@
     <string name="movies_by_decade">Movies by Decade</string>
     <!-- Translators: (DPTV) Heading over the list of copies of a film to play (4K, HD, another category). -->
     <string name="movies_choose_source">Choose a source</string>
+    <!-- Watch history settings -->
+    <string name="settings_track_watch_history">Track watch history</string>
+    <string name="settings_track_watch_history_description">Remember what you've watched for resuming and recommendations</string>
 </resources>

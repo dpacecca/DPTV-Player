@@ -484,6 +484,7 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         val RECORDING_POST_ROLL_MINUTES = intPreferencesKey("recording_post_roll_minutes")
         val RECORDING_OVER_MOBILE_DATA = booleanPreferencesKey("recording_over_mobile_data")
         val RECORD_WHAT_IM_WATCHING = booleanPreferencesKey("record_what_im_watching")
+        val TRACK_WATCH_HISTORY = booleanPreferencesKey("track_watch_history")
         // A DPTV-Recorder server that records instead of this device (RemoteRecorder). The key is a
         // secret and, like every key not listed in the backup's lists, is never exported.
         val RECORDER_SERVER_URL = stringPreferencesKey("recorder_server_url")
@@ -2752,6 +2753,11 @@ class SettingsRepository(private val context: Context, private val localeStore: 
         context.dataStore.edit {
             it[Keys.RECORDING_POST_ROLL_MINUTES] = minutes.coerceIn(0, RecordingSchedule.MAX_ROLL_MINUTES)
         }
+    }
+
+    val trackWatchHistory: Flow<Boolean> = prefsFlow { it[Keys.TRACK_WATCH_HISTORY] ?: true }
+    suspend fun setTrackWatchHistory(track: Boolean) {
+        context.dataStore.edit { it[Keys.TRACK_WATCH_HISTORY] = track }
     }
 
     /** The DPTV-Recorder server's address, e.g. `http://192.168.1.10:3000`; blank = record on this device. */
