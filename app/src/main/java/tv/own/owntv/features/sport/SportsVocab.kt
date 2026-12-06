@@ -21,6 +21,7 @@ import tv.own.owntv.R
  */
 class SportsVocab private constructor(
     private val aliasesByKey: Map<String, List<String>>,
+    private val tournamentAliasesByKey: Map<String, List<String>>,
     /** Generic club affixes ("fc", "club") dropped from team tokens. */
     val teamStopwords: Set<String>,
     /** Filler words ("sky", "sport", "hd") dropped when probing broadcast names. */
@@ -41,18 +42,29 @@ class SportsVocab private constructor(
         return seen.toList()
     }
 
+    /**
+     * Every tournament alias known for the [tournamentName], deduped in insertion order.
+     * Lookup is accent- and case-insensitive via [foldKey].
+     */
+    fun tournamentAliasesFor(tournamentName: String?): List<String> {
+        if (tournamentName.isNullOrEmpty()) return emptyList()
+        return tournamentAliasesByKey[foldKey(tournamentName)] ?: emptyList()
+    }
+
     companion object {
         /** No aliases, no stop-words — matching still works, just without the expansion. */
-        val EMPTY = SportsVocab(emptyMap(), emptySet(), emptySet(), emptySet())
+        val EMPTY = SportsVocab(emptyMap(), emptyMap(), emptySet(), emptySet(), emptySet())
 
         /** Build a vocabulary directly (unit tests, or callers that already hold the data). */
         fun of(
             aliases: Map<String, List<String>> = emptyMap(),
+            tournamentAliases: Map<String, List<String>> = emptyMap(),
             teamStopwords: Set<String> = emptySet(),
             broadcastStopwords: Set<String> = emptySet(),
             sportWords: Set<String> = emptySet(),
         ): SportsVocab = SportsVocab(
             aliasesByKey = aliases.mapKeys { foldKey(it.key) },
+            tournamentAliasesByKey = tournamentAliases.mapKeys { foldKey(it.key) },
             teamStopwords = teamStopwords,
             broadcastStopwords = broadcastStopwords,
             sportWords = sportWords,
@@ -80,8 +92,20 @@ class SportsVocab private constructor(
                     if (values.isNotEmpty()) aliases[foldKey(key)] = values
                 }
             }
+            val tournaments = LinkedHashMap<String, List<String>>()
+            root.optJSONObject(TournamentsKey)?.let { table ->
+                for (key in table.keys()) {
+                    val array = table.optJSONArray(key) ?: continue
+                    val values = ArrayList<String>(array.length())
+                    for (i in 0 until array.length()) {
+                        array.optString(i).trim().takeIf { it.isNotEmpty() }?.let(values::add)
+                    }
+                    if (values.isNotEmpty()) tournaments[foldKey(key)] = values
+                }
+            }
             return SportsVocab(
                 aliasesByKey = aliases,
+                tournamentAliasesByKey = tournaments,
                 teamStopwords = root.stringSet(TeamStopwordsKey),
                 broadcastStopwords = root.stringSet(BroadcastStopwordsKey),
                 sportWords = root.stringSet(SportWordsKey),
@@ -102,6 +126,7 @@ class SportsVocab private constructor(
 
         private const val LogTag = "SportsHub"
         private const val AliasesKey = "aliases"
+        private const val TournamentsKey = "tournaments"
         private const val TeamStopwordsKey = "teamStopwords"
         private const val BroadcastStopwordsKey = "broadcastStopwords"
         private const val SportWordsKey = "sportWords"

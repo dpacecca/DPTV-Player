@@ -79,5 +79,9 @@
   },
   "teamStopwords": ["afc", "ssc", "club", "calcio", "football", "fussball"],
   "broadcastStopwords": ["sky", "sport", "sports", "tv", "hd", "fhd", "uhd", "4k", "8k", "live", "plus", "extra", "channel", "the", "and", "wow", "dazn", "de", "at"],
-  "sportWords": ["sport", "sports", "football", "soccer", "fussball", "futbol", "futebol", "calcio", "basketball", "basket", "hockey", "eishockey", "baseball", "rugby", "tennis", "motorsport", "racing", "formula", "formel", "mma", "ufc", "boxing", "golf", "cricket"]
+  "sportWords": ["sport", "sports", "football", "soccer", "fussball", "futbol", "futebol", "calcio", "basketball", "basket", "hockey", "eishockey", "baseball", "rugby", "tennis", "motorsport", "racing", "formula", "formel", "mma", "ufc", "boxing", "golf", "cricket"],
+  "tournaments": {
+    "Seven's World Series – Men's": ["HSBC SVNS", "SVNS", "Seven's Series Men"],
+    "Seven's World Series – Women's": ["HSBC SVNS Women", "SVNS Women", "Seven's Series Women"]
+  }
 }

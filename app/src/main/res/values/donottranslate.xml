@@ -125,16 +125,9 @@
     <string name="sport_league_sofascore_791" translatable="false">State of Origin</string>
     <string name="sport_league_sofascore_302" translatable="false">Super League</string>
     <string name="sport_league_sofascore_1590" translatable="false">World Club Challenge</string>
-    <!-- Rugby 7s tournaments by location from Highlightly API -->
-    <string name="sport_league_highlightly_rugby7s_dubai_men" translatable="false">Rugby 7s – Dubai</string>
-    <string name="sport_league_highlightly_rugby7s_south_africa_men" translatable="false">Rugby 7s – South Africa</string>
-    <string name="sport_league_highlightly_rugby7s_hong_kong_men" translatable="false">Rugby 7s – Hong Kong</string>
-    <string name="sport_league_highlightly_rugby7s_france_men" translatable="false">Rugby 7s – France</string>
-    <string name="sport_league_highlightly_rugby7s_spain_men" translatable="false">Rugby 7s – Spain</string>
-    <string name="sport_league_highlightly_rugby7s_dubai_women" translatable="false">Rugby 7s Women – Dubai</string>
-    <string name="sport_league_highlightly_rugby7s_south_africa_women" translatable="false">Rugby 7s Women – South Africa</string>
-    <string name="sport_league_highlightly_rugby7s_france_women" translatable="false">Rugby 7s Women – France</string>
-    <string name="sport_league_highlightly_rugby7s_spain_women" translatable="false">Rugby 7s Women – Spain</string>
+    <!-- Rugby 7s World Series from Highlightly API -->
+    <string name="sport_league_highlightly_rugby7s_mens" translatable="false">Seven\'s World Series – Men\'s</string>
+    <string name="sport_league_highlightly_rugby7s_womens" translatable="false">Seven\'s World Series – Women\'s</string>
     <string name="sport_league_volleyball_womens_college_volleyball" translatable="false">NCAA Women\'s Volleyball</string>
     <string name="sport_league_golf_lpga" translatable="false">LPGA</string>
     <string name="sport_league_golf_liv" translatable="false">LIV Golf</string>

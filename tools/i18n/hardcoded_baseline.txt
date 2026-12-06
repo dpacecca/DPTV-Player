@@ -35,9 +35,10 @@
 1	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	#FFEB3B
 2	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	#FFFFFF
 1	app/src/main/java/tv/own/owntv/features/shell/components/MediaDetailsScreen.kt	\0
-1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$BASE$MATCHES_PATH?leagueId=${league.espnLeague}
-1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$BASE$STANDINGS_PATH?leagueId=${league.espnLeague}&season=2026
+1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$BASE$MATCHES_PATH?leagueId=${leagueId.trim()}
+1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$BASE$STANDINGS_PATH?leagueId=${leagueId.trim()}&season=2026
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$homeScore - $awayScore
+2	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	,
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	/standings
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	COMPLETED
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	FINISHED
@@ -88,16 +89,8 @@
 2	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	68864
 1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	72268
 1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	77374
-1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.103755
-1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.104606
-1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.108861
-1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.109712
-1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.111414
-1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.112265
-1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.95245
-1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.96096
-1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.98649
-7	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.mens
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.womens
 1	app/src/main/java/tv/own/owntv/ui/components/ColorPicker.kt	#%06X
 1	app/src/main/java/tv/own/owntv/ui/components/TextInputDialog.kt	\0
 1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	$trigger visible=${next.visible} source=${next.source} displayH=$displayHeight

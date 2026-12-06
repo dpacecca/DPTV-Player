@@ -42,7 +42,7 @@ class HighlightlyApi(private val client: OkHttpClient, context: Context) {
     suspend fun scoreboard(league: SportLeague): EspnApi.Scoreboard = withContext(Dispatchers.IO) {
         try {
             val leagueName = appContext.getString(league.labelRes)
-            val fixtures = fetchFixtures(league)
+            val fixtures = fetchFixtures(league, leagueName)
             EspnApi.Scoreboard(leagueName, fixtures)
         } catch (e: Exception) {
             throw e
@@ -60,32 +60,38 @@ class HighlightlyApi(private val client: OkHttpClient, context: Context) {
             .sortedBy { it.name.lowercase() }
     }
 
-    private suspend fun fetchFixtures(league: SportLeague): List<Fixture> = fixtureLock.withLock {
+    private suspend fun fetchFixtures(league: SportLeague, leagueName: String = ""): List<Fixture> = fixtureLock.withLock {
         val cached = fixtureCache[league.espnLeague]
         if (cached != null && System.currentTimeMillis() - cached.first < 5 * 60_000) {
             return@withLock cached.second
         }
 
-        val url = "$BASE$MATCHES_PATH?leagueId=${league.espnLeague}"
-        val request = Request.Builder()
-            .url(url)
-            .addHeader("X-API-Key", API_KEY)
-            .build()
+        val leagueIds = league.espnLeague.split(",")
+        val allFixtures = mutableListOf<Fixture>()
 
-        val response = try {
-            client.newCall(request).execute().use { resp ->
-                if (!resp.isSuccessful) return@use emptyList<Fixture>()
-                val body = resp.body?.string() ?: return@use emptyList<Fixture>()
-                val json = JSONObject(body)
-                val fixtures = json.optJSONArray("data") ?: JSONArray()
-                (0 until fixtures.length()).mapNotNull { idx ->
-                    fixtureFrom(fixtures.getJSONObject(idx), league)
+        for (leagueId in leagueIds) {
+            val url = "$BASE$MATCHES_PATH?leagueId=${leagueId.trim()}"
+            val request = Request.Builder()
+                .url(url)
+                .addHeader("X-API-Key", API_KEY)
+                .build()
+
+            try {
+                client.newCall(request).execute().use { resp ->
+                    if (!resp.isSuccessful) return@use
+                    val body = resp.body?.string() ?: return@use
+                    val json = JSONObject(body)
+                    val fixtures = json.optJSONArray("data") ?: JSONArray()
+                    for (idx in 0 until fixtures.length()) {
+                        fixtureFrom(fixtures.getJSONObject(idx), league, leagueName)?.let { allFixtures.add(it) }
+                    }
                 }
+            } catch (e: Exception) {
+                // Continue with next league
             }
-        } catch (e: Exception) {
-            emptyList()
         }
 
+        val response = allFixtures.sortedByDescending { it.dateMs }
         fixtureCache[league.espnLeague] = System.currentTimeMillis() to response
         response
     }
@@ -96,32 +102,37 @@ class HighlightlyApi(private val client: OkHttpClient, context: Context) {
             return@withLock cached.second
         }
 
-        val url = "$BASE$STANDINGS_PATH?leagueId=${league.espnLeague}&season=2026"
-        val request = Request.Builder()
-            .url(url)
-            .addHeader("X-API-Key", API_KEY)
-            .build()
+        val leagueIds = league.espnLeague.split(",")
+        val allTables = mutableListOf<LeagueTable>()
 
-        val response = try {
-            client.newCall(request).execute().use { resp ->
-                if (!resp.isSuccessful) return@use emptyList<LeagueTable>()
-                val body = resp.body?.string() ?: return@use emptyList<LeagueTable>()
-                val json = JSONObject(body)
-                val standings = json.optJSONObject("data") ?: return@use emptyList<LeagueTable>()
-                val groups = standings.optJSONArray("groups") ?: JSONArray()
-                (0 until groups.length()).mapNotNull { idx ->
-                    tableFrom(groups.getJSONObject(idx), league)
+        for (leagueId in leagueIds) {
+            val url = "$BASE$STANDINGS_PATH?leagueId=${leagueId.trim()}&season=2026"
+            val request = Request.Builder()
+                .url(url)
+                .addHeader("X-API-Key", API_KEY)
+                .build()
+
+            try {
+                client.newCall(request).execute().use { resp ->
+                    if (!resp.isSuccessful) return@use
+                    val body = resp.body?.string() ?: return@use
+                    val json = JSONObject(body)
+                    val standings = json.optJSONObject("data") ?: return@use
+                    val groups = standings.optJSONArray("groups") ?: JSONArray()
+                    for (idx in 0 until groups.length()) {
+                        tableFrom(groups.getJSONObject(idx), league)?.let { allTables.add(it) }
+                    }
                 }
+            } catch (e: Exception) {
+                // Continue with next league
             }
-        } catch (e: Exception) {
-            emptyList()
         }
 
-        standingsCache[league.espnLeague] = System.currentTimeMillis() to response
-        response
+        standingsCache[league.espnLeague] = System.currentTimeMillis() to allTables
+        allTables
     }
 
-    private fun fixtureFrom(json: JSONObject, league: SportLeague): Fixture? {
+    private fun fixtureFrom(json: JSONObject, league: SportLeague, leagueName: String = ""): Fixture? {
         return try {
             val homeTeam = json.optJSONObject("homeTeam") ?: return null
             val awayTeam = json.optJSONObject("awayTeam") ?: return null
@@ -194,6 +205,7 @@ class HighlightlyApi(private val client: OkHttpClient, context: Context) {
                 round = null,
                 week = null,
                 note = null,
+                tournament = leagueName.ifEmpty { null },
             )
         } catch (e: Exception) {
             null

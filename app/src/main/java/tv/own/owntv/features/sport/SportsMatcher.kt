@@ -359,7 +359,11 @@ class SportsMatcher(
     private fun Fixture.tournamentTokens(): Set<String> {
         val tournament = tournament?.trim().orEmpty()
         if (tournament.isEmpty()) return emptySet()
-        return SportNameMatch.tokensForName(tournament, vocab.broadcastStopwords)
+        val tokens = SportNameMatch.tokensForName(tournament, vocab.broadcastStopwords).toMutableSet()
+        vocab.tournamentAliasesFor(tournament).forEach { alias ->
+            tokens.addAll(SportNameMatch.tokensForName(alias, vocab.broadcastStopwords))
+        }
+        return tokens
     }
 
     // ---- Pass 2: scoring ------------------------------------------------------------------------
