@@ -36,6 +36,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
@@ -292,7 +293,7 @@ private fun AlphabetJumpMenu(
         modifier = modifier
             .fillMaxHeight()
             .width(20.mpx)
-            .background(StageColors.Background.copy(alpha = 0.3f), androidx.compose.foundation.shape.RoundedCornerShape(8.mpx))
+            .background(Color.Black.copy(alpha = 0.3f), androidx.compose.foundation.shape.RoundedCornerShape(8.mpx))
             .padding(4.mpx),
         verticalArrangement = Arrangement.spacedBy(2.mpx),
         horizontalAlignment = Alignment.CenterHorizontally,
