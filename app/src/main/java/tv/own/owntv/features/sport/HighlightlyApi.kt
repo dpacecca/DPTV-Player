@@ -156,8 +156,9 @@ class HighlightlyApi(private val client: OkHttpClient, context: Context) {
             val rawStatus = state?.optString("description", "UNKNOWN") ?: "UNKNOWN"
 
             val fixtureState = when (rawStatus.uppercase()) {
-                "LIVE" -> FixtureState.LIVE
-                "FINISHED" -> FixtureState.FINISHED
+                "FIRST HALF", "SECOND HALF", "HALF TIME", "EXTRA TIME", "BREAK TIME", "PENALTIES" -> FixtureState.LIVE
+                "FINISHED", "FINISHED AFTER EXTRA TIME" -> FixtureState.FINISHED
+                "NOT STARTED", "TO BE ANNOUNCED", "POSTPONED" -> FixtureState.UPCOMING
                 else -> FixtureState.UPCOMING
             }
 

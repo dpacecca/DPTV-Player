@@ -41,9 +41,18 @@
 2	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	,
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	-
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	/standings
+1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	BREAK TIME
+1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	EXTRA TIME
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	FINISHED
+1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	FINISHED AFTER EXTRA TIME
+1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	FIRST HALF
+1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	HALF TIME
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	HH:mm
-1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	LIVE
+1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	NOT STARTED
+1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	PENALTIES
+1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	POSTPONED
+1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	SECOND HALF
+1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	TO BE ANNOUNCED
 2	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	UNKNOWN
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	away
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	awayTeam
