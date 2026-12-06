@@ -100,30 +100,27 @@ class HighlightlyApi(private val client: OkHttpClient, context: Context) {
             return@withLock cached.second
         }
 
-        val leagueIds = league.espnLeague.split(",")
-        val allTables = mutableListOf<LeagueTable>()
+        val leagueIds = league.espnLeague.split(",").map { it.trim() }
+        val leagueIdParam = leagueIds.joinToString(",")
 
-        for (leagueId in leagueIds) {
-            val url = "$BASE$STANDINGS_PATH?leagueId=${leagueId.trim()}&season=2026"
-            val request = Request.Builder()
-                .url(url)
-                .addHeader("x-rapidapi-key", API_KEY)
-                .build()
+        val url = "$BASE$STANDINGS_PATH?leagueId=$leagueIdParam&countryCode=World&limit=100"
+        val request = Request.Builder()
+            .url(url)
+            .addHeader("x-rapidapi-key", API_KEY)
+            .build()
 
-            try {
-                client.newCall(request).execute().use { resp ->
-                    if (!resp.isSuccessful) return@use
-                    val body = resp.body?.string() ?: return@use
-                    val json = JSONObject(body)
-                    val standings = json.optJSONObject("data") ?: return@use
-                    val groups = standings.optJSONArray("groups") ?: JSONArray()
-                    for (idx in 0 until groups.length()) {
-                        tableFrom(groups.getJSONObject(idx), league)?.let { allTables.add(it) }
-                    }
+        val allTables = try {
+            client.newCall(request).execute().use { resp ->
+                if (!resp.isSuccessful) return@use emptyList<LeagueTable>()
+                val body = resp.body?.string() ?: return@use emptyList<LeagueTable>()
+                val json = JSONObject(body)
+                val standings = json.optJSONArray("data") ?: JSONArray()
+                (0 until standings.length()).mapNotNull { idx ->
+                    tableFrom(standings.getJSONObject(idx), league)
                 }
-            } catch (e: Exception) {
-                // Continue with next league
             }
+        } catch (e: Exception) {
+            emptyList()
         }
 
         standingsCache[league.espnLeague] = System.currentTimeMillis() to allTables
