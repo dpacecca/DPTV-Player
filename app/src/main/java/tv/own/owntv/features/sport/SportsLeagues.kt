@@ -987,7 +987,7 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "highlightly.rugby7s.mens",
         espnSport = "rugby",
-        espnLeague = "95245,96096,98649,103755,111414",
+        espnLeague = "94394,95245,96096,96947,97798,98649,100351,102053,102904,103755,111414,113116,114818",
         labelRes = R.string.sport_league_highlightly_rugby7s_mens,
         region = LeagueRegion.INTERNATIONAL,
         kind = LeagueKind.TEAMS,
@@ -997,7 +997,7 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "highlightly.rugby7s.womens",
         espnSport = "rugby",
-        espnLeague = "104606,109712,108861,112265",
+        espnLeague = "104606,105457,106308,108010,108861,109712,110563,112265,113967,115669",
         labelRes = R.string.sport_league_highlightly_rugby7s_womens,
         region = LeagueRegion.INTERNATIONAL,
         kind = LeagueKind.TEAMS,
