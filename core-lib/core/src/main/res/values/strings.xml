@@ -317,6 +317,6 @@
     <string name="player_skip_outro">Skip outro</string>
 
     <!-- Sports: Highlightly Rugby leagues. -->
-    <string name="sport_league_highlightly_mens_sevens">Rugby 7s Men (Highlightly)</string>
-    <string name="sport_league_highlightly_womens_sevens">Rugby 7s Women (Highlightly)</string>
+    <string name="sport_league_highlightly_mens_sevens">Rugby 7s Men</string>
+    <string name="sport_league_highlightly_womens_sevens">Rugby 7s Women</string>
 </resources>
