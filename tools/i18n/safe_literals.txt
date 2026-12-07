@@ -1350,6 +1350,7 @@
 34	technical	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby
 5	technical	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-league
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-league.3
+1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-union-currie-cup-premier
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-union-european-challenge-cup
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-union-european-champions-cup
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-union-french-top-14
