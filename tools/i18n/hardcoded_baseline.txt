@@ -78,8 +78,6 @@
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	teamCrest
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	teamName
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	type
-1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	13549
-1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	35675
 1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.mens
 1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.womens
 1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	round
