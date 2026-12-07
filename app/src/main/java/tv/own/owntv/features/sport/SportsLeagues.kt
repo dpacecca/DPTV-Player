@@ -757,11 +757,12 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "australian-football.afl",
         espnSport = "australian-football",
-        espnLeague = "afl",
+        espnLeague = "11f5a92d35496c40a99a1f4d79275c943be0d31c",
         labelRes = R.string.sport_league_australian_football_afl,
         region = LeagueRegion.REST,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "rugby.270557",
@@ -771,7 +772,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.EUROPE,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "rugby.268565",
@@ -801,7 +802,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.EUROPE,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "rugby.244293",
@@ -821,7 +822,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.EUROPE,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "rugby.272073",
@@ -831,7 +832,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.EUROPE,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "rugby.267979",
@@ -841,7 +842,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.EUROPE,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "rugby.270559",
@@ -851,7 +852,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.EUROPE,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "rugby.2009",
@@ -861,7 +862,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.AMERICAS,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "rugby.17567",
@@ -871,7 +872,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.INTERNATIONAL,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "rugby.242041",
@@ -881,7 +882,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.REST,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "rugby.289271",
@@ -891,7 +892,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.REST,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "rugby.289272",
@@ -901,7 +902,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.REST,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "rugby.289277",
@@ -921,7 +922,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.AMERICAS,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "rugby.270555",
@@ -931,7 +932,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.REST,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "rugby.270563",
@@ -941,7 +942,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.REST,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "rugby.236461",
@@ -992,7 +993,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.INTERNATIONAL,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "highlightly.rugby7s.womens",
@@ -1002,7 +1003,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.INTERNATIONAL,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "rugby.289237",
@@ -1012,7 +1013,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.INTERNATIONAL,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "rugby.289262",
@@ -1022,7 +1023,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.AMERICAS,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "rugby.289234",
@@ -1032,7 +1033,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.INTERNATIONAL,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     // (DPTV v2.9.20) Rugby competitions only World Rugby's feed carries, the Nations Cup first.
     SportLeague(
@@ -1043,7 +1044,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.INTERNATIONAL,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "worldrugby.pacific-nations-cup",
@@ -1053,7 +1054,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.INTERNATIONAL,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "worldrugby.womens-six-nations",
@@ -1063,7 +1064,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.EUROPE,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "worldrugby.pwr",
@@ -1073,7 +1074,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.EUROPE,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "worldrugby.pro-d2",
@@ -1083,7 +1084,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.EUROPE,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "worldrugby.japan-league-one",
@@ -1093,7 +1094,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.REST,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "worldrugby.super-rugby-americas",
@@ -1103,7 +1104,7 @@ val SportsLeagues: List<SportLeague> = listOf(
         region = LeagueRegion.AMERICAS,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "rugby-league.3",
@@ -1114,47 +1115,46 @@ val SportsLeagues: List<SportLeague> = listOf(
         kind = LeagueKind.TEAMS,
         defaultActive = false,
     ),
-    // Rugby league and union from Highlightly (all competitions). 431 is the league World Cup; 421, the
-    // union one (rugby.164205).
+    // Rugby league from Tribe API
     SportLeague(
         id = "sofascore.431",
         espnSport = "rugby-league",
-        espnLeague = "431",
+        espnLeague = "ac9506651e497384d831f7132ff5119693757bd1",
         labelRes = R.string.sport_league_sofascore_431,
         region = LeagueRegion.INTERNATIONAL,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "sofascore.791",
         espnSport = "rugby-league",
-        espnLeague = "791",
+        espnLeague = "ef0b9cae708b19dd667dea0509870e26993d65fc",
         labelRes = R.string.sport_league_sofascore_791,
         region = LeagueRegion.REST,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "sofascore.302",
         espnSport = "rugby-league",
-        espnLeague = "302",
+        espnLeague = "ef0b9cae708b19dd667dea0509870e26993d65fc",
         labelRes = R.string.sport_league_sofascore_302,
         region = LeagueRegion.EUROPE,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "sofascore.1590",
         espnSport = "rugby-league",
-        espnLeague = "1590",
+        espnLeague = "ac9506651e497384d831f7132ff5119693757bd1",
         labelRes = R.string.sport_league_sofascore_1590,
         region = LeagueRegion.INTERNATIONAL,
         kind = LeagueKind.TEAMS,
         defaultActive = false,
-        source = LeagueSource.HIGHLIGHTLY,
+        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "volleyball.womens-college-volleyball",
