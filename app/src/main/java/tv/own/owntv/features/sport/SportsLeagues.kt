@@ -855,16 +855,6 @@ val SportsLeagues: List<SportLeague> = listOf(
         source = LeagueSource.TRIBE,
     ),
     SportLeague(
-        id = "rugby.2009",
-        espnSport = "rugby",
-        espnLeague = "1635",
-        labelRes = R.string.sport_league_rugby_2009,
-        region = LeagueRegion.AMERICAS,
-        kind = LeagueKind.TEAMS,
-        defaultActive = false,
-        source = LeagueSource.TRIBE,
-    ),
-    SportLeague(
         id = "rugby.17567",
         espnSport = "rugby",
         espnLeague = "rugby-union-nations-championship",
@@ -913,16 +903,6 @@ val SportsLeagues: List<SportLeague> = listOf(
         kind = LeagueKind.TEAMS,
         defaultActive = false,
         source = LeagueSource.ESPN,
-    ),
-    SportLeague(
-        id = "rugby.289279",
-        espnSport = "rugby",
-        espnLeague = "35675",
-        labelRes = R.string.sport_league_rugby_289279,
-        region = LeagueRegion.AMERICAS,
-        kind = LeagueKind.TEAMS,
-        defaultActive = false,
-        source = LeagueSource.TRIBE,
     ),
     SportLeague(
         id = "rugby.270555",
