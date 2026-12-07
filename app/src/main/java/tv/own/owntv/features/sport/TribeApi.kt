@@ -2,44 +2,49 @@ package tv.own.owntv.features.sport
 
 import android.content.Context
 import java.time.Instant
-import java.util.UUID
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import org.json.JSONObject
 import org.json.JSONArray
-import tv.own.owntv.R
+import org.json.JSONObject
 
 /**
- * Tribe Sports API (cdnapi.tribesportsapp.com) for rugby union, rugby league, and AFL fixtures.
- * Scrapes comprehensive tournament data and live match details with current fixture information.
+ * Tribe Sports API (cdnapi.tribesportsapp.com) for rugby union and AFL fixtures.
+ *
+ * [SportLeague.espnLeague] holds one or more comma-separated Tribe channel slugs
+ * (e.g. `rugby-union-french-pro-d2`). Per slug:
+ *  1. `GET /channel/{slug}` → tournament group; its `season` field is the current season year.
+ *  2. `GET /matches/search?customId={slug}&season={year}` → JSON array of every match of that season.
+ *
  * Maps responses into the same [EspnApi.Scoreboard] models as ESPN and SofaScore.
  */
 class TribeApi(private val client: OkHttpClient, context: Context) {
 
     private val appContext = context.applicationContext
-    private val venueSeparator: String by lazy { appContext.getString(R.string.sport_venue_separator) }
 
     private companion object {
         const val BASE = "https://cdnapi.tribesportsapp.com" // technical: API endpoint
-        const val MATCH_PATH = "/match" // technical: API path
-        const val TOURNAMENT_PATH = "/tournaments" // technical: API path
+        const val CHANNEL_PATH = "/channel/" // technical: API path
+        const val SEARCH_PATH = "/matches/search" // technical: API path
+        const val FIXTURE_TTL_MS = 5 * 60_000L
+        const val SEASON_TTL_MS = 12 * 60 * 60_000L
     }
 
     private val fixtureCache = HashMap<String, Pair<Long, List<Fixture>>>()
+    private val seasonCache = HashMap<String, Pair<Long, Int>>()
     private val fixtureLock = Mutex()
+    private val timeFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm") // technical: time pattern
+        .withZone(ZoneId.systemDefault())
 
     suspend fun scoreboard(league: SportLeague): EspnApi.Scoreboard = withContext(Dispatchers.IO) {
-        try {
-            val leagueName = appContext.getString(league.labelRes)
-            val fixtures = fetchFixtures(league, leagueName)
-            EspnApi.Scoreboard(leagueName, fixtures)
-        } catch (e: Exception) {
-            throw e
-        }
+        val leagueName = appContext.getString(league.labelRes)
+        EspnApi.Scoreboard(leagueName, fetchFixtures(league, leagueName))
     }
 
     suspend fun standings(league: SportLeague): List<LeagueTable> = withContext(Dispatchers.IO) {
@@ -53,130 +58,124 @@ class TribeApi(private val client: OkHttpClient, context: Context) {
             .sortedBy { it.name.lowercase() }
     }
 
-    private suspend fun fetchFixtures(league: SportLeague, leagueName: String = ""): List<Fixture> = fixtureLock.withLock {
-        val cached = fixtureCache[league.espnLeague]
-        if (cached != null && System.currentTimeMillis() - cached.first < 5 * 60_000) {
-            return@withLock cached.second
+    private suspend fun fetchFixtures(league: SportLeague, leagueName: String): List<Fixture> = fixtureLock.withLock {
+        val now = System.currentTimeMillis()
+        fixtureCache[league.espnLeague]?.let { (at, list) ->
+            if (now - at < FIXTURE_TTL_MS) return@withLock list
         }
 
-        val leagueIds = league.espnLeague.split(",").map { it.trim() }
-        val allFixtures = mutableListOf<Fixture>()
-
-        for (leagueId in leagueIds) {
-            try {
-                val url = "$BASE$MATCH_PATH/$leagueId"
-                val request = Request.Builder()
-                    .url(url)
-                    .build()
-
-                val fixtures = client.newCall(request).execute().use { resp ->
-                    if (!resp.isSuccessful) return@use emptyList<Fixture>()
-                    val body = resp.body?.string() ?: return@use emptyList<Fixture>()
-
-                    // Handle both single object and array responses
-                    if (body.trim().startsWith("[")) {
-                        val jsonArray = JSONArray(body)
-                        (0 until jsonArray.length()).mapNotNull { idx ->
-                            fixtureFrom(jsonArray.getJSONObject(idx), league, leagueName)
-                        }
-                    } else {
-                        val jsonObj = JSONObject(body)
-                        // If it's a single tournament object with matches
-                        jsonObj.optJSONArray("matches")?.let { matches ->
-                            (0 until matches.length()).mapNotNull { idx ->
-                                fixtureFrom(matches.getJSONObject(idx), league, leagueName)
-                            }
-                        } ?: emptyList()
-                    }
-                }
-                allFixtures.addAll(fixtures)
-            } catch (e: Exception) {
-                // Continue with next league ID on error
+        val slugs = league.espnLeague.split(",").map { it.trim() }.filter { it.isNotEmpty() }
+        val all = mutableListOf<Fixture>()
+        var anySuccess = false
+        for (slug in slugs) {
+            val season = currentSeason(slug) ?: continue
+            val matches = searchMatches(slug, season) ?: continue
+            anySuccess = true
+            for (i in 0 until matches.length()) {
+                matches.optJSONObject(i)?.let { fixtureFrom(it, league, leagueName) }?.let(all::add)
             }
         }
 
-        val response = allFixtures.sortedByDescending { it.dateMs }
-        fixtureCache[league.espnLeague] = System.currentTimeMillis() to response
-        return@withLock response
+        val result = all.distinctBy { it.id }.sortedBy { it.dateMs }
+        // Do not cache a total failure, so the next refresh retries instead of showing nothing for 5 min.
+        if (anySuccess) fixtureCache[league.espnLeague] = now to result
+        result
     }
 
-    private fun fixtureFrom(json: JSONObject, league: SportLeague, leagueName: String = ""): Fixture? {
-        return try {
-            val home = json.optJSONObject("home") ?: return null
-            val away = json.optJSONObject("away") ?: return null
-
-            val scheduled = json.optString("scheduled", "")
-            val dateMs = if (scheduled.isNotEmpty()) {
-                try {
-                    Instant.parse(scheduled).toEpochMilli()
-                } catch (e: Exception) {
-                    System.currentTimeMillis()
-                }
-            } else {
-                System.currentTimeMillis()
-            }
-
-            val status = json.optString("status", "")
-            val ended = json.optBoolean("ended", false)
-
-            val homeScore = json.optString("homeScore", "").ifEmpty { null }
-            val awayScore = json.optString("awayScore", "").ifEmpty { null }
-
-            val fixtureState = when {
-                ended -> FixtureState.FINISHED
-                status.uppercase() in listOf("LIVE", "STARTED") -> FixtureState.LIVE
-                else -> FixtureState.UPCOMING
-            }
-
-            val statusLine = when {
-                fixtureState == FixtureState.UPCOMING -> {
-                    java.time.format.DateTimeFormatter.ofPattern("HH:mm")
-                        .withZone(java.time.ZoneId.systemDefault())
-                        .format(Instant.ofEpochMilli(dateMs))
-                }
-                homeScore != null && awayScore != null -> "$homeScore - $awayScore"
-                else -> status
-            }
-
-            val homeName = home.optString("name", "")
-            val awayName = away.optString("name", "")
-
-            Fixture(
-                id = json.optString("customId", UUID.randomUUID().toString()),
-                leagueId = league.id,
-                dateMs = dateMs,
-                state = fixtureState,
-                statusLine = statusLine,
-                home = SportTeam(
-                    id = home.optString("customId", ""),
-                    name = homeName,
-                    abbreviation = homeName.take(3).uppercase(),
-                    logoUrl = home.optJSONObject("logo")?.optString("url", ""),
-                    colorHex = null,
-                    score = homeScore,
-                    winner = false,
-                    homeAway = "home"
-                ),
-                away = SportTeam(
-                    id = away.optString("customId", ""),
-                    name = awayName,
-                    abbreviation = awayName.take(3).uppercase(),
-                    logoUrl = away.optJSONObject("logo")?.optString("url", ""),
-                    colorHex = null,
-                    score = awayScore,
-                    winner = false,
-                    homeAway = "away"
-                ),
-                broadcasts = emptyList(),
-                channelHints = emptyList(),
-                venue = json.optJSONObject("venue")?.optString("name", "") ?: "",
-                round = json.optInt("round", 0).let { if (it > 0) it.toString() else null },
-                week = null,
-                note = null,
-                tournament = leagueName.ifEmpty { null },
-            )
-        } catch (e: Exception) {
-            null
-        }
+    /** The channel's current season year, e.g. 2026 for the 2026-27 French Pro D2. */
+    private fun currentSeason(slug: String): Int? {
+        val now = System.currentTimeMillis()
+        seasonCache[slug]?.let { (at, year) -> if (now - at < SEASON_TTL_MS) return year }
+        val json = getJson(BASE + CHANNEL_PATH + slug) as? JSONObject ?: return seasonCache[slug]?.second
+        val year = json.optInt("season", 0).takeIf { it > 0 } ?: return null
+        seasonCache[slug] = now to year
+        return year
     }
+
+    private fun searchMatches(slug: String, season: Int): JSONArray? {
+        val url = (BASE + SEARCH_PATH).toHttpUrl().newBuilder()
+            .addQueryParameter("customId", slug) // technical: query key
+            .addQueryParameter("season", season.toString()) // technical: query key
+            .build()
+            .toString()
+        return getJson(url) as? JSONArray
+    }
+
+    private fun getJson(url: String): Any? = try {
+        client.newCall(Request.Builder().url(url).build()).execute().use { resp ->
+            if (!resp.isSuccessful) return@use null
+            val body = resp.body?.string()?.trim().orEmpty()
+            when {
+                body.startsWith("[") -> JSONArray(body)
+                body.startsWith("{") -> JSONObject(body)
+                else -> null
+            }
+        }
+    } catch (e: Exception) {
+        null
+    }
+
+    private fun fixtureFrom(json: JSONObject, league: SportLeague, leagueName: String): Fixture? {
+        val home = json.optJSONObject("home") ?: return null
+        val away = json.optJSONObject("away") ?: return null
+        val id = json.optString("customId").ifEmpty { return null }
+
+        val scheduled = json.optString("adjustedScheduled").ifEmpty { json.optString("scheduled") }
+        val dateMs = runCatching { Instant.parse(scheduled).toEpochMilli() }.getOrNull() ?: return null
+
+        val status = json.optString("status").lowercase()
+        val ended = json.optBoolean("ended", false)
+        val started = json.optBoolean("started", false)
+        val state = when {
+            ended || status == "closed" || status == "complete" || status == "ended" -> FixtureState.FINISHED
+            started || status == "live" || status == "inprogress" || status == "halftime" -> FixtureState.LIVE
+            else -> FixtureState.UPCOMING
+        }
+
+        val homeScore = json.scoreOrNull("homeScore")
+        val awayScore = json.scoreOrNull("awayScore")
+        val hs = homeScore?.toIntOrNull()
+        val aws = awayScore?.toIntOrNull()
+        val finished = state == FixtureState.FINISHED
+
+        val statusLine = when {
+            status == "postponed" || status == "cancelled" || status == "canceled" -> status
+            state == FixtureState.UPCOMING -> timeFormat.format(Instant.ofEpochMilli(dateMs))
+            homeScore != null && awayScore != null -> "$homeScore - $awayScore"
+            else -> status
+        }
+
+        return Fixture(
+            id = id,
+            leagueId = league.id,
+            dateMs = dateMs,
+            state = state,
+            statusLine = statusLine,
+            home = teamFrom(home, homeScore, finished && hs != null && aws != null && hs > aws, "home"),
+            away = teamFrom(away, awayScore, finished && hs != null && aws != null && aws > hs, "away"),
+            broadcasts = emptyList(),
+            channelHints = emptyList(),
+            venue = null,
+            roundNumber = json.optInt("round", 0).takeIf { it > 0 },
+            tournament = json.optJSONObject("tournamentGroup")?.optString("name")?.ifEmpty { null }
+                ?: leagueName.ifEmpty { null },
+        )
+    }
+
+    private fun teamFrom(team: JSONObject, score: String?, winner: Boolean, side: String): SportTeam {
+        val name = team.optString("name")
+        return SportTeam(
+            id = team.optString("customId"),
+            name = name,
+            abbreviation = team.optString("alias").ifEmpty { name.take(3).uppercase() },
+            logoUrl = team.optJSONObject("logo")?.optString("url")?.ifEmpty { null },
+            colorHex = null,
+            score = score,
+            winner = winner,
+            homeAway = side,
+        )
+    }
+
+    private fun JSONObject.scoreOrNull(key: String): String? =
+        if (has(key) && !isNull(key)) optInt(key, -1).takeIf { it >= 0 }?.toString() else null
 }
