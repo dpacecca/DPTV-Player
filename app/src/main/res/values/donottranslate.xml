@@ -95,13 +95,11 @@
     <string name="sport_league_rugby_272073" translatable="false">European Rugby Challenge Cup</string>
     <string name="sport_league_rugby_267979" translatable="false">Gallagher Prem</string>
     <string name="sport_league_rugby_270559" translatable="false">French Top 14</string>
-    <string name="sport_league_rugby_2009" translatable="false">URBA Primera A</string>
     <string name="sport_league_rugby_17567" translatable="false">Nations Championship</string>
     <string name="sport_league_rugby_242041" translatable="false">Super Rugby Pacific</string>
     <string name="sport_league_rugby_289271" translatable="false">Super Rugby Aotearoa</string>
     <string name="sport_league_rugby_289272" translatable="false">Super Rugby AU</string>
     <string name="sport_league_rugby_289277" translatable="false">Super Rugby Trans-Tasman</string>
-    <string name="sport_league_rugby_289279" translatable="false">URBA Top 14</string>
     <string name="sport_league_rugby_270555" translatable="false">Currie Cup</string>
     <string name="sport_league_rugby_270563" translatable="false">Mitre 10 Cup</string>
     <string name="sport_league_rugby_236461" translatable="false">Anglo-Welsh Cup</string>
