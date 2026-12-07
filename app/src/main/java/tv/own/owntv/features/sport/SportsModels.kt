@@ -157,8 +157,8 @@ data class Fixture(
     val roundNumber: Int? = null,
     /** A group letter or name (TheSportsDB, v2.6.0); shown as a translated "Group A" label. */
     val group: String? = null,
-    /** (DPTV v2.9.20) World Rugby's id for the match, where its line-ups come from; null elsewhere. */
-    val worldRugbyMatchId: String? = null,
+    /** The source's match id that its team lists (line-ups) are fetched by (Tribe); null elsewhere. */
+    val lineupMatchId: String? = null,
 )
 
 /** (DPTV v2.9.20) One player on a team sheet. */
