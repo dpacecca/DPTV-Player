@@ -17,6 +17,12 @@ class SportsApi(
 
     private val appContext = context.applicationContext
 
+    /** A match's team sheets, from the source that set [Fixture.lineupMatchId]; null when unavailable. */
+    suspend fun lineups(fixture: Fixture): Lineups? {
+        val id = fixture.lineupMatchId ?: return null
+        return tribe.lineups(id)
+    }
+
     suspend fun scoreboard(league: SportLeague): EspnApi.Scoreboard = when (league.source) {
         LeagueSource.ESPN -> espnBoard(league)
         LeagueSource.HIGHLIGHTLY -> highlightly.scoreboard(league)

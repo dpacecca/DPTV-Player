@@ -32,6 +32,7 @@ class TribeApi(private val client: OkHttpClient, context: Context) {
         const val BASE = "https://cdnapi.tribesportsapp.com" // technical: API endpoint
         const val CHANNEL_PATH = "/channel/" // technical: API path
         const val SEARCH_PATH = "/matches/search" // technical: API path
+        const val MATCH_PATH = "/match/" // technical: API path
         const val FIXTURE_TTL_MS = 5 * 60_000L
         const val SEASON_TTL_MS = 12 * 60 * 60_000L
     }
@@ -156,11 +157,54 @@ class TribeApi(private val client: OkHttpClient, context: Context) {
             broadcasts = emptyList(),
             channelHints = emptyList(),
             venue = null,
+            lineupMatchId = id,
             // Sevens/cup matches carry a stage label ("Pool A", "SF"); league matches a round number.
             round = json.optString("heading").ifEmpty { json.optString("roundName") }.ifEmpty { null },
             roundNumber = json.optInt("round", 0).takeIf { it > 0 },
             tournament = json.optJSONObject("tournamentGroup")?.optString("name")?.ifEmpty { null }
                 ?: leagueName.ifEmpty { null },
+        )
+    }
+
+    /**
+     * Team sheets from `GET /match/{customId}`: `lineups[]` per team (`teamCId`; entries `pid`,
+     * `j` = shirt number, `s` = starter) and `players[]` for names. Empty sheets until announced;
+     * null when the request fails.
+     */
+    suspend fun lineups(matchId: String): Lineups? = withContext(Dispatchers.IO) {
+        val json = getJson(BASE + MATCH_PATH + matchId) as? JSONObject ?: return@withContext null
+        val names = HashMap<String, String>()
+        json.optJSONArray("players")?.let { arr ->
+            for (i in 0 until arr.length()) {
+                val p = arr.optJSONObject(i) ?: continue
+                val name = listOf(p.optString("firstName"), p.optString("lastName"))
+                    .filter { it.isNotBlank() }.joinToString(" ")
+                if (name.isNotEmpty()) names[p.optString("customId")] = name
+            }
+        }
+        val sheets = HashMap<String, TeamLineup>()
+        json.optJSONArray("lineups")?.let { arr ->
+            for (i in 0 until arr.length()) {
+                val team = arr.optJSONObject(i) ?: continue
+                val entries = team.optJSONArray("lineup") ?: continue
+                val starters = mutableListOf<LineupPlayer>()
+                val bench = mutableListOf<LineupPlayer>()
+                for (k in 0 until entries.length()) {
+                    val e = entries.optJSONObject(k) ?: continue
+                    val name = names[e.optString("pid")] ?: continue
+                    val player = LineupPlayer(number = e.optInt("j", 0).takeIf { it > 0 }, name = name, position = null)
+                    if (e.optBoolean("s", false)) starters += player else bench += player
+                }
+                sheets[team.optString("teamCId")] = TeamLineup(
+                    starters.sortedBy { it.number ?: Int.MAX_VALUE },
+                    bench.sortedBy { it.number ?: Int.MAX_VALUE },
+                )
+            }
+        }
+        val empty = TeamLineup(emptyList(), emptyList())
+        Lineups(
+            home = sheets[json.optString("homeCId")] ?: empty,
+            away = sheets[json.optString("awayCId")] ?: empty,
         )
     }
 

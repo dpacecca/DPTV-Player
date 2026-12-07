@@ -871,9 +871,18 @@ class SportsViewModel(
         if (found.isNotEmpty()) runCatching { prefs.putTeamNames(found) }
     }
 
-    /** (DPTV v2.9.20) The team sheets of [fixture], when World Rugby lists the game. */
+    /** The team sheets of [fixture], when its source lists them (Tribe). */
     private fun loadLineups(fixture: Fixture?) {
-        _lineups.value = LineupState.None
+        if (fixture?.lineupMatchId == null) {
+            _lineups.value = LineupState.None
+            return
+        }
+        _lineups.value = LineupState.Loading
+        viewModelScope.launch {
+            val result = runCatching { api.lineups(fixture) }.getOrNull()
+            if (_selectedFixture.value?.id != fixture.id) return@launch
+            _lineups.value = if (result == null) LineupState.Failed else LineupState.Content(result)
+        }
     }
 
     private suspend fun loadStandings(league: SportLeague) {
