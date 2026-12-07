@@ -964,11 +964,11 @@ val SportsLeagues: List<SportLeague> = listOf(
         defaultActive = false,
         source = LeagueSource.ESPN,
     ),
-    // Rugby 7s tournaments from Highlightly API - organized by tournament location
+    // Rugby 7s: HSBC SVNS series from Tribe
     SportLeague(
         id = "highlightly.rugby7s.mens",
         espnSport = "rugby",
-        espnLeague = "94394,95245,96096,96947,97798,98649,100351,102053,102904,103755,111414,113116,114818",
+        espnLeague = "rugby-union-svns-men",
         labelRes = R.string.sport_league_highlightly_rugby7s_mens,
         region = LeagueRegion.INTERNATIONAL,
         kind = LeagueKind.TEAMS,
@@ -978,7 +978,7 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "highlightly.rugby7s.womens",
         espnSport = "rugby",
-        espnLeague = "104606,105457,106308,108010,108861,109712,110563,112265,113967,115669",
+        espnLeague = "rugby-union-svns-women",
         labelRes = R.string.sport_league_highlightly_rugby7s_womens,
         region = LeagueRegion.INTERNATIONAL,
         kind = LeagueKind.TEAMS,
@@ -988,7 +988,7 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "rugby.289237",
         espnSport = "rugby",
-        espnLeague = "120775",
+        espnLeague = "rugby-union-womens-rugby-world-cup",
         labelRes = R.string.sport_league_rugby_289237,
         region = LeagueRegion.INTERNATIONAL,
         kind = LeagueKind.TEAMS,
@@ -998,7 +998,7 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "rugby.289262",
         espnSport = "rugby",
-        espnLeague = "38228",
+        espnLeague = "rugby-union-major-league-rugby",
         labelRes = R.string.sport_league_rugby_289262,
         region = LeagueRegion.AMERICAS,
         kind = LeagueKind.TEAMS,
@@ -1029,7 +1029,7 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "worldrugby.pacific-nations-cup",
         espnSport = "rugby",
-        espnLeague = "77374",
+        espnLeague = "rugby-union-pacific-nations-cup",
         labelRes = R.string.sport_league_worldrugby_pacific_nations_cup,
         region = LeagueRegion.INTERNATIONAL,
         kind = LeagueKind.TEAMS,
@@ -1039,7 +1039,7 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "worldrugby.womens-six-nations",
         espnSport = "rugby",
-        espnLeague = "47589",
+        espnLeague = "rugby-union-womens-six-nations",
         labelRes = R.string.sport_league_worldrugby_womens_six_nations,
         region = LeagueRegion.EUROPE,
         kind = LeagueKind.TEAMS,
@@ -1059,7 +1059,7 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "worldrugby.pro-d2",
         espnSport = "rugby",
-        espnLeague = "15251",
+        espnLeague = "rugby-union-french-pro-d2",
         labelRes = R.string.sport_league_worldrugby_pro_d2,
         region = LeagueRegion.EUROPE,
         kind = LeagueKind.TEAMS,
@@ -1069,7 +1069,7 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "worldrugby.japan-league-one",
         espnSport = "rugby",
-        espnLeague = "23761",
+        espnLeague = "rugby-union-japan-rugby-league-one",
         labelRes = R.string.sport_league_worldrugby_japan_league_one,
         region = LeagueRegion.REST,
         kind = LeagueKind.TEAMS,
@@ -1099,7 +1099,7 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "sofascore.431",
         espnSport = "rugby-league",
-        espnLeague = "ac9506651e497384d831f7132ff5119693757bd1",
+        espnLeague = "rugby-league-rugby-league-world-cup",
         labelRes = R.string.sport_league_sofascore_431,
         region = LeagueRegion.INTERNATIONAL,
         kind = LeagueKind.TEAMS,
@@ -1109,7 +1109,7 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "sofascore.791",
         espnSport = "rugby-league",
-        espnLeague = "ef0b9cae708b19dd667dea0509870e26993d65fc",
+        espnLeague = "rugby-league-state-of-origin",
         labelRes = R.string.sport_league_sofascore_791,
         region = LeagueRegion.REST,
         kind = LeagueKind.TEAMS,
@@ -1119,7 +1119,7 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "sofascore.302",
         espnSport = "rugby-league",
-        espnLeague = "ef0b9cae708b19dd667dea0509870e26993d65fc",
+        espnLeague = "rugby-league-super-league",
         labelRes = R.string.sport_league_sofascore_302,
         region = LeagueRegion.EUROPE,
         kind = LeagueKind.TEAMS,
@@ -1129,7 +1129,7 @@ val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(
         id = "sofascore.1590",
         espnSport = "rugby-league",
-        espnLeague = "ac9506651e497384d831f7132ff5119693757bd1",
+        espnLeague = "rugby-league-world-club-challenge",
         labelRes = R.string.sport_league_sofascore_1590,
         region = LeagueRegion.INTERNATIONAL,
         kind = LeagueKind.TEAMS,
