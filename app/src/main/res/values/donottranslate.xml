@@ -87,15 +87,10 @@
     <string name="sport_league_baseball_college_baseball" translatable="false">NCAA Baseball</string>
     <string name="sport_league_australian_football_afl" translatable="false">AFL</string>
     <string name="sport_league_rugby_270557" translatable="false">United Rugby Championship</string>
-    <string name="sport_league_rugby_268565" translatable="false">British and Irish Lions Tour</string>
-    <string name="sport_league_rugby_164205" translatable="false">Rugby World Cup</string>
-    <string name="sport_league_rugby_180659" translatable="false">Six Nations</string>
-    <string name="sport_league_rugby_244293" translatable="false">The Rugby Championship</string>
     <string name="sport_league_rugby_271937" translatable="false">European Rugby Champions Cup</string>
     <string name="sport_league_rugby_272073" translatable="false">European Rugby Challenge Cup</string>
     <string name="sport_league_rugby_267979" translatable="false">Gallagher Prem</string>
     <string name="sport_league_rugby_270559" translatable="false">French Top 14</string>
-    <string name="sport_league_rugby_17567" translatable="false">Nations Championship</string>
     <string name="sport_league_rugby_242041" translatable="false">Super Rugby Pacific</string>
     <string name="sport_league_rugby_289271" translatable="false">Super Rugby Aotearoa</string>
     <string name="sport_league_rugby_289272" translatable="false">Super Rugby AU</string>
@@ -103,19 +98,14 @@
     <string name="sport_league_rugby_270555" translatable="false">Currie Cup</string>
     <string name="sport_league_rugby_270563" translatable="false">Mitre 10 Cup</string>
     <string name="sport_league_rugby_236461" translatable="false">Anglo-Welsh Cup</string>
-    <string name="sport_league_rugby_289274" translatable="false">2020 Tri Nations</string>
     <string name="sport_league_rugby_282" translatable="false">Olympic Men\'s 7s</string>
     <string name="sport_league_rugby_283" translatable="false">Olympic Women\'s Rugby Sevens</string>
     <string name="sport_league_rugby_289237" translatable="false">Women\'s Rugby World Cup</string>
     <string name="sport_league_rugby_289262" translatable="false">Major League Rugby</string>
     <string name="sport_league_rugby_289234" translatable="false">International Test Match</string>
-    <string name="sport_league_worldrugby_nations_cup" translatable="false">World Rugby Nations Cup</string>
-    <string name="sport_league_worldrugby_pacific_nations_cup" translatable="false">Pacific Nations Cup</string>
     <string name="sport_league_worldrugby_womens_six_nations" translatable="false">Women\'s Six Nations</string>
-    <string name="sport_league_worldrugby_pwr" translatable="false">Premiership Women\'s Rugby</string>
     <string name="sport_league_worldrugby_pro_d2" translatable="false">Pro D2</string>
     <string name="sport_league_worldrugby_japan_league_one" translatable="false">Japan Rugby League One</string>
-    <string name="sport_league_worldrugby_super_rugby_americas" translatable="false">Super Rugby Americas</string>
     <string name="sport_league_rugby_league_3" translatable="false">NRL</string>
     <string name="sport_league_sofascore_10055" translatable="false">World Rugby Sevens Series</string>
     <string name="sport_league_sofascore_11623" translatable="false">World Rugby Sevens Series, Women</string>

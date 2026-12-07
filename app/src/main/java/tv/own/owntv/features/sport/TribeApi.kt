@@ -156,6 +156,8 @@ class TribeApi(private val client: OkHttpClient, context: Context) {
             broadcasts = emptyList(),
             channelHints = emptyList(),
             venue = null,
+            // Sevens/cup matches carry a stage label ("Pool A", "SF"); league matches a round number.
+            round = json.optString("heading").ifEmpty { json.optString("roundName") }.ifEmpty { null },
             roundNumber = json.optInt("round", 0).takeIf { it > 0 },
             tournament = json.optJSONObject("tournamentGroup")?.optString("name")?.ifEmpty { null }
                 ?: leagueName.ifEmpty { null },
