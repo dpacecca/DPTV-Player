@@ -81,6 +81,8 @@
 1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.mens
 1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.womens
 1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	\0
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	${tribeLeague.source.name.lowercase()}://replay/${fixture.id}
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	${tribeLeague.source.name.lowercase()}_${fixture.id}
 1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	formula
 1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	ice_hockey
 1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	,

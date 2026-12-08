@@ -1564,6 +1564,8 @@
 1	technical	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	1
 1	technical	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	2
 2	technical	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	720p
+1	technical	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	7s
+1	technical	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	ESPN
 1	technical	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	Tribe Sports
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	american-football-nfl
 2	uri	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	american_football
@@ -1599,14 +1601,15 @@
 2	uri	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	nfl
 2	uri	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	nhl
 3	uri	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	rugby
+1	technical	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	rugby-7s
 2	uri	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	rugby-league
 2	uri	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	rugby-union
+1	technical	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	rugby7s
+1	technical	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	rugby_7s
 2	uri	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	rugby_league
 2	uri	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	rugby_union
 2	uri	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	soccer
 2	technical	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	stream
-1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	tribe://replay/${fixture.id}
-1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	tribe_${fixture.id}
 3	uri	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	ufc
 3	uri	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	wwe
 4	empty	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	\0
@@ -1624,6 +1627,7 @@
 2	json	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	{}
 2	json	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	||
 2	json	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	}
+1	preference-key	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysRefreshWorker.kt	sports-replays-refresh
 3	empty	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	\0
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	${replay.duration} min • ${replay.quality}
 1	uri	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	${replay.homeTeam} vs ${replay.awayTeam}
