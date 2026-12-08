@@ -365,7 +365,7 @@ private fun TabButton(
             .focusRequester(focusRequester)
             .onFocusChanged { if (it.hasFocus) onClick() }
             .background(
-                color = if (selected) StageColors.Primary else StageColors.Surface,
+                color = if (selected) StageColors.ControlFill else StageColors.Muted.copy(alpha = 0.1f),
                 shape = RoundedCornerShape(4.mpx)
             )
             .padding(12.mpx, 8.mpx),
