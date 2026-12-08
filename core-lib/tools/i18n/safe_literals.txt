@@ -6403,3 +6403,4 @@
 '-' technical
 'b' technical
 'rc' technical
+1	technical	core-lib/core/src/main/java/tv/own/owntv/core/update/UpdateManager.kt	prerelease
