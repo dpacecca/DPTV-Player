@@ -111,6 +111,16 @@ class UpdateManager(
                     val o = runCatching { JSONObject(body) }.getOrElse { throw InvalidReleaseResponseException() }
                     val version = o.optString("tag_name").removePrefix("v").takeIf { it.isNotBlank() }
                         ?: throw InvalidReleaseResponseException()
+                    val isPrerelease = o.optBoolean("prerelease", false)
+                    val currentIsPrerelease = currentVersion.contains("-") || currentVersion.contains("b") || currentVersion.contains("rc")
+
+                    // Skip prerelease updates unless current version is also prerelease
+                    if (isPrerelease && !currentIsPrerelease) {
+                        settings.recordUpdateCheck(System.currentTimeMillis())
+                        _state.value = State.UpToDate
+                        return@runCatching
+                    }
+
                     val notes = o.optString("body").take(16_000)
                     val assets = o.optJSONArray("assets") ?: throw InvalidReleaseResponseException()
                     // Releases carry one APK per ABI flavor (arm = generic, x86_64 suffixed). Never
