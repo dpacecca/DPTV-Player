@@ -107,7 +107,7 @@ app/src/main/java/tv/own/owntv/
 
 ## 📥 Installing (Fire TV / Android TV)
 
-Grab the signed APK from the [**latest release**](https://github.com/dpacecca/DPTV-Player/releases/latest)
+Grab the signed APK from the [**latest stable release**](https://github.com/dpacecca/DPTV-Player/releases) (v2.13.3)
 and sideload it with *Send files to TV*, a USB drive, or `adb install DPTV-Player-vX.Y.Z.apk`.
 
 > Install only from this repository's Releases. Each release ships one APK, named with its version:
