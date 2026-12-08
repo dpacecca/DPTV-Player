@@ -227,7 +227,7 @@
     <string name="sport_record_scheduled">Aufnahme geplant · %1$s</string>
     <string name="sport_record_no_channel">Kein Sender zum Aufnehmen gefunden</string>
     <string name="sport_record_try_again">Erneut versuchen</string>
-    <string name="sport_scores_credit">Ergebnisse: ESPN, Highlightly</string>
+    <string name="sport_scores_credit">Ergebnisse: ESPN, Tribe Sports</string>
     <string name="sport_empty_nothing_followed">Noch keine Sportarten oder Ligen ausgewählt</string>
     <string name="sport_empty_choose_in">Wähle sie unter Einstellungen → App → Sport → Sportarten und Ligen aus.</string>
     <string name="sport_empty_nothing">Heute und demnächst keine Spiele in dem, was du verfolgst</string>
@@ -282,8 +282,8 @@
     <string name="sport_rebuild_now_description">Ergebnisse neu laden und die Sender des offenen Spiels neu suchen</string>
     <string name="sport_rebuild_action">Aktualisieren</string>
     <string name="sport_about">Über die Sportdaten</string>
-    <string name="sport_about_summary">Ergebnisse: ESPN, Highlightly · Sender: deine Playlists und dein Programm</string>
-    <string name="sport_about_body">Alles Rugby (Union, League, Sevens) kommt von Highlightly für umfassende Abdeckung aller Wettbewerbe weltweit.</string>
+    <string name="sport_about_summary">Ergebnisse: ESPN, Tribe Sports · Sender: deine Playlists und dein Programm</string>
+    <string name="sport_about_body">Sportdaten decken über 100 Ligen mit Live-Spiele, Ergebnisse, Tabellen und umfassende Ligenpaarungen über deine Playlists.</string>
     <plurals name="sport_hub_live">
         <item quantity="one">%1$d live</item>
         <item quantity="other">%1$d live</item>

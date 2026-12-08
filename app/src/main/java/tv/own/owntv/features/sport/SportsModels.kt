@@ -28,12 +28,11 @@ enum class SportGroup {
 enum class LeagueKind { TEAMS, EVENT }
 
 /**
- * Where a league's fixtures, live scores and standings come from. ESPN serves general sports;
- * [HIGHLIGHTLY] is the rugby-specific source for all rugby competitions including 7s, league,
- * and test matches. [TRIBE] provides rugby union, rugby league, and AFL coverage.
+ * Where a league's fixtures, live scores and standings come from.
+ * ESPN serves general sports; Tribe provides rugby union, rugby league, and AFL coverage.
  * All sources map to the same models so Sport is source-blind.
  */
-enum class LeagueSource { ESPN, HIGHLIGHTLY, TRIBE }
+enum class LeagueSource { ESPN, TRIBE }
 
 data class SportLeague(
     /** Stable id, also the follow key (e.g. "soccer.ger.1"). */

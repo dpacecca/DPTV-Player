@@ -227,7 +227,7 @@
     <string name="sport_record_scheduled">Recording set · %1$s</string>
     <string name="sport_record_no_channel">No channel found to record</string>
     <string name="sport_record_try_again">Try again</string>
-    <string name="sport_scores_credit">Scores: ESPN, Highlightly</string>
+    <string name="sport_scores_credit">Scores: ESPN, Tribe Sports</string>
     <string name="sport_empty_nothing_followed">No sports or leagues chosen yet</string>
     <string name="sport_empty_choose_in">Choose them in Settings → App → Sport → Sports and leagues.</string>
     <string name="sport_empty_nothing">No games today or soon in what you follow</string>
@@ -282,8 +282,8 @@
     <string name="sport_rebuild_now_description">Fetch scores again and match the open game’s channels again</string>
     <string name="sport_rebuild_action">Refresh</string>
     <string name="sport_about">About sports data</string>
-    <string name="sport_about_summary">Scores: ESPN, Highlightly · channels: your playlists and guide</string>
-    <string name="sport_about_body">All rugby (union, league, sevens) comes from Highlightly for comprehensive coverage of all competitions worldwide.</string>
+    <string name="sport_about_summary">Scores: ESPN, Tribe Sports · channels: your playlists and guide</string>
+    <string name="sport_about_body">Sports data covers 100+ leagues with live fixtures, scores, standings, and comprehensive fixture-to-channel matching across your playlists.</string>
     <plurals name="sport_hub_live">
         <item quantity="one">%1$d live</item>
         <item quantity="other">%1$d live</item>

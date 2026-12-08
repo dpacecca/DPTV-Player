@@ -10,7 +10,7 @@ import tv.own.owntv.R
  * ESPN slugs: scoreboard lives at site.api.espn.com/apis/site/v2/sports/{sport}/{league}.
  * Names are proper nouns and live in `res/values/donottranslate.xml` (not translated).
  * `kind = EVENT` marks sports without home/away competitors (golf/racing/MMA/tennis).
- * Rugby competitions use `source = HIGHLIGHTLY` for comprehensive coverage including 7s.
+ * Most sports are sourced via ESPN or Tribe APIs; see [LeagueSource] for details.
  */
 val SportsLeagues: List<SportLeague> = listOf(
     SportLeague(

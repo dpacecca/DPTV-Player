@@ -35,7 +35,6 @@ import tv.own.owntv.features.settings.EpgSourcesViewModel
 import tv.own.owntv.features.settings.HomeSettingsViewModel
 import tv.own.owntv.features.settings.LanguageSettingsViewModel
 import tv.own.owntv.features.sport.EspnApi
-import tv.own.owntv.features.sport.HighlightlyApi
 import tv.own.owntv.features.sport.TribeApi
 import tv.own.owntv.features.sport.SportsApi
 import tv.own.owntv.features.sport.SportsReplaysApi
@@ -205,8 +204,6 @@ val appModule = module {
     viewModelOf(::RailCountsViewModel)
     // Sports hub (Lume-style): ESPN fixtures/scores/standings matched to the user's channels.
     singleOf(::EspnApi)
-    // Highlightly for comprehensive rugby coverage (7s, league, etc).
-    singleOf(::HighlightlyApi)
     // Tribe API for rugby union, rugby league, and AFL coverage.
     singleOf(::TribeApi)
     singleOf(::SportsApi)

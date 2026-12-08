@@ -4,13 +4,11 @@ import tv.own.owntv.player.LiveDiagnosticsLog
 
 /**
  * The one door Sport's data comes through (v2.5.0): each call goes to the league's own source
- * ([SportLeague.source]) — ESPN for nearly everything, Highlightly for rugby-specific coverage,
- * and Tribe for rugby union, rugby league, and AFL.
+ * ([SportLeague.source]) — ESPN for most sports, and Tribe for rugby union, rugby league, and AFL.
  * All sources answer in the same models, so [SportsViewModel] and everything after it stay source-blind.
  */
 class SportsApi(
     private val espn: EspnApi,
-    private val highlightly: HighlightlyApi,
     private val tribe: TribeApi,
     context: android.content.Context,
 ) {
@@ -25,7 +23,6 @@ class SportsApi(
 
     suspend fun scoreboard(league: SportLeague): EspnApi.Scoreboard = when (league.source) {
         LeagueSource.ESPN -> espnBoard(league)
-        LeagueSource.HIGHLIGHTLY -> highlightly.scoreboard(league)
         LeagueSource.TRIBE -> tribe.scoreboard(league)
     }
 
@@ -60,13 +57,11 @@ class SportsApi(
 
     suspend fun standings(league: SportLeague): List<LeagueTable> = when (league.source) {
         LeagueSource.ESPN -> espn.standings(league)
-        LeagueSource.HIGHLIGHTLY -> highlightly.standings(league)
         LeagueSource.TRIBE -> tribe.standings(league)
     }
 
     suspend fun teams(league: SportLeague): List<TeamRef> = when (league.source) {
         LeagueSource.ESPN -> espn.teams(league)
-        LeagueSource.HIGHLIGHTLY -> highlightly.teams(league)
         LeagueSource.TRIBE -> tribe.teams(league)
     }
 
