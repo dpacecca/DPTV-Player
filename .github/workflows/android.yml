@@ -356,8 +356,8 @@ jobs:
           files: |
             dist/${{ env.APK_OUT }}
           body_path: dist/RELEASE_NOTES.md
-          # Mark v3 versions as pre-release beta
-          prerelease: ${{ startsWith(env.RELEASE_TAG, 'v3') }}
+          # Releases are stable starting from v3.1.1
+          prerelease: false
           # Must stay false: it appends GitHub's auto commit/PR list under the body, which buries the
           # short in-app notes the updater dialog shows.
           generate_release_notes: false
@@ -390,8 +390,8 @@ jobs:
           files: |
             dist/${{ env.APK_OUT }}
           body_path: dist/RELEASE_NOTES.md
-          # Mark v3 versions as pre-release beta
-          prerelease: ${{ startsWith(env.RELEASE_TAG, 'v3') }}
+          # Releases are stable starting from v3.1.1
+          prerelease: false
           generate_release_notes: false
 
       - name: Note the release for the web player image
