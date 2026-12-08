@@ -93,7 +93,7 @@ class SportsReplaysApi(
                                     title = "${fixture.home?.name} vs ${fixture.away?.name}",
                                     description = fixture.round ?: fixture.tournament ?: "",
                                     sport = sport,
-                                    league = tribeLeague.name,
+                                    league = tribeLeague.espnLeague,
                                     homeTeam = fixture.home?.name,
                                     awayTeam = fixture.away?.name,
                                     date = fixture.dateMs,
