@@ -6399,3 +6399,7 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/VolumeBoost.kt	volume boost unavailable: ${it.javaClass.simpleName}
 1	log	player-core/src/main/java/tv/own/owntv/player/ZapTiming.kt	(zap key press to first frame ${it}ms)
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	track_watch_history
+'prerelease' technical
+'-' technical
+'b' technical
+'rc' technical
