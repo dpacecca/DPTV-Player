@@ -341,7 +341,7 @@ class SportsReplaysViewModel(
     fun loadRecommendations(allReplays: List<SportsReplaysApi.ReplayMatch>) {
         viewModelScope.launch {
             val recommendations = recommendationEngine.getRecommendations(
-                watchHistory = watchHistory,
+                watchHistory = _watchHistoryMutable,
                 allReplays = allReplays,
                 limit = 10,
             )
