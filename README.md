@@ -210,3 +210,4 @@ Released under the **GNU General Public License v3.0 (GPLv3)** — see [LICENSE]
 ---
 
 <sub>DPTV-Player — live TV and sports for Android TV. Open source, GPLv3.</sub>
+
