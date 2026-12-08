@@ -7,6 +7,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.flow.first
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
@@ -21,7 +22,7 @@ class SportsReplaysRefreshWorker(context: Context, params: WorkerParameters) : C
 
     override suspend fun doWork(): Result {
         return try {
-            val sportOrder = prefs.sportOrder.value
+            val sportOrder = prefs.sportOrder.first()
             // Pre-fetch replays for all configured sports to refresh cache
             sportOrder.forEach { sport ->
                 runCatching {
