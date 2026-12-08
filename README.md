@@ -28,7 +28,7 @@
 </p>
 
 ---
-DPTV-Player is a native **Android TV** app for **live TV and sports**, built with Kotlin and Jetpack Compose for TV. It provides a complete entertainment platform with **live TV streaming**, an **ESPN-powered Sports Hub** showing fixtures, scores and standings for 100+ leagues, and an on-demand **Sports Replays** section with 15+ sports from Tribe API and ESPN sources. Features include **real-time fixture-to-channel matching**, **TV guide with catch-up**, **DRM support** (Widevine), and **24/7 replay browsing** with watch history and favorites. It runs **two playback engines** — libmpv (FFmpeg) for maximum codec/HDR support and ExoPlayer (Media3) for instant-start Live TV — and is a *player-only app*: you bring your own **Xtream**, **M3U** playlist (URL or local file), or **Stalker/Ministra** portal.
+DPTV-Player is a native **Android TV** app for **live TV and sports**, built with Kotlin and Jetpack Compose for TV. It provides a complete entertainment platform with **live TV streaming**, an **ESPN-powered Sports Hub** showing fixtures, scores and standings for 100+ leagues, **TV guide with catch-up**, and **DRM support** (Widevine). Features include **real-time fixture-to-channel matching** between events and your channels, **movie and series browsing** via TMDB and Jellyfin integration, and **recording scheduling**. It runs **two playback engines** — libmpv (FFmpeg) for maximum codec/HDR support and ExoPlayer (Media3) for instant-start Live TV — and is a *player-only app*: you bring your own **Xtream**, **M3U** playlist (URL or local file), or **Stalker/Ministra** portal.
 
 > ⚠️ DPTV-Player ships **no** channels, playlists, subscriptions or streams. You are responsible for the sources you add.
 
@@ -38,22 +38,19 @@ Open source, GPLv3. **Android TV only** — leanback launcher, D-pad optimized.
 
 ## ✨ Features
 
-### 🏟️ Sports Replays
-- **15+ sports** (Tribe API + ESPN fallback) — Soccer, NFL, NBA, MLB, Cricket, Rugby Union/League, Hockey, UFC, WWE, F1, F2, MotoGP
-- **Watch history & progress resume** — continue from where you stopped
-- **Favorites system** — mark replays to watch later
-- **Smart recommendations** — based on your viewing history
-- **Sport & league filtering** — browse by competition
-- **Search functionality** — find replays by team or player names
-- **Reorderable sports carousel** — customize your preferred sport order
-- **24-hour intelligent caching** — faster browsing, minimal API calls
-
-### 🏟️ Live Sports Hub
+### 🏟️ Sports Hub
 - **100+ ESPN leagues** with an Add-leagues picker
 - **Live / Upcoming / Past tabs** and a Favourites rail (active leagues, followed teams and athletes)
 - **Fixture → channel matching** across channel names and guide text, with a language filter
   (exact event channels always pass); single-sport views for tennis, Formula 1 and more
 - **Manage leagues, teams and athletes from a phone** (QR companion page over Wi-Fi)
+
+### 🏠 Home & Discovery
+- **Recommended movies and shows** picked from your watch history
+- **Trending and New content** rows with cover art and progress tracking
+- **Continue watching** shows from VOD, Jellyfin, and your playlists
+- **Favorite movies and series** rows for quick access
+- **Trakt integration** for watchlist and watched history sync
 
 ### 📡 Live TV
 - **Two engines** — mpv for compatibility, ExoPlayer for instant start, with automatic fallback
