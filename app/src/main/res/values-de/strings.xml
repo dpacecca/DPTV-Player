@@ -375,4 +375,9 @@
     <string name="movies_by_genre">Filme nach Genre</string>
     <string name="movies_by_decade">Filme nach Jahrzehnt</string>
     <string name="movies_choose_source">Quelle wählen</string>
+    <string name="sport_live_tab">Live</string>
+    <string name="sport_replays_tab">Wiederholungen</string>
+    <string name="sport_watch_replay">Wiederholung ansehen</string>
+    <string name="sport_replays_title">Sport-Wiederholungen</string>
+    <string name="sport_replays_loading">Wiederholungen werden geladen…</string>
 </resources>

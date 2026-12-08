@@ -197,6 +197,9 @@ internal fun SportsMatchScreen(
                                 SportsChip(label, on = plan != null && plan.status != RecordPlan.Status.NO_CHANNEL, icon = OwnTVIcon.LIVE_DOT) { vm.toggleRecord(fixture) }
                             }
                             FollowChips(fixture, followedTeams, followedPlayers, vm)
+                            if (fixture.state == FixtureState.FINISHED) {
+                                SportsChip(stringResource(R.string.sport_watch_replay), on = false, icon = OwnTVIcon.PLAY) { }
+                            }
                         }
                     }
                     when (shownTab) {

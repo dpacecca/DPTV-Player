@@ -382,6 +382,12 @@
     <string name="movies_by_decade">Movies by Decade</string>
     <!-- Translators: (DPTV) Heading over the list of copies of a film to play (4K, HD, another category). -->
     <string name="movies_choose_source">Choose a source</string>
+    <!-- Translators: (DPTV v3.0) Sports Hub tab for live sports. -->
+    <string name="sport_live_tab">Live</string>
+    <!-- Translators: (DPTV v3.0) Sports Hub tab for replays. -->
+    <string name="sport_replays_tab">Replays</string>
+    <!-- Translators: (DPTV v3.0) Button to watch replay of a finished match. -->
+    <string name="sport_watch_replay">Watch Replay</string>
     <!-- Translators: (DPTV v3.0) Sports Replays hub section heading. -->
     <string name="sport_replays_title">Sports Replays</string>
     <!-- Translators: (DPTV v3.0) Loading state text for replays. -->
