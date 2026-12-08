@@ -126,34 +126,92 @@ class SportsReplaysApi(
     }
 
     /**
-     * Map all sports to Tribe API leagues/channels.
-     * Currently configured for rugby; other sports need Tribe API slugs from user.
+     * Map all sports to Tribe API leagues/channels or ESPN as fallback.
+     * Tribe API: Rugby, Soccer, NFL, NBA, MLB, Cricket
+     * ESPN: Hockey, UFC, WWE, Formula 1, Formula 2, MotoGP (not on Tribe)
      */
     private fun getTribeLeaguesForSport(sport: String): List<SportLeague> {
         return SportsLeagues.filter { league ->
-            league.source == LeagueSource.TRIBE && when (sport.lowercase()) {
-                // Rugby sports (working via Tribe)
+            when (sport.lowercase()) {
+                // Rugby sports (Tribe API)
                 "rugby", "rugby_union", "rugby-union" -> {
+                    league.source == LeagueSource.TRIBE &&
                     league.id.contains("rugby", ignoreCase = true) &&
                     !league.id.contains("league", ignoreCase = true)
                 }
                 "rugby_league", "rugby-league" -> {
+                    league.source == LeagueSource.TRIBE &&
                     league.id.contains("league", ignoreCase = true)
                 }
 
-                // TODO: Add Tribe API slugs for these sports
-                // Need to provide: Tribe channel slugs / league identifiers
-                "soccer", "football" -> false
-                "nfl", "american_football" -> false
-                "nba", "basketball" -> false
-                "mlb", "baseball" -> false
-                "cricket" -> false
-                "hockey", "nhl", "ice_hockey" -> false
-                "ufc" -> false
-                "wwe" -> false
-                "formula1", "f1" -> false
-                "formula2", "f2" -> false
-                "motogp", "moto_gp" -> false
+                // Soccer / Football (Tribe API)
+                "soccer", "football" -> {
+                    league.source == LeagueSource.TRIBE &&
+                    league.espnLeague in listOf(
+                        "football-english-premier-league",
+                        "football-spanish-la-liga",
+                        "football-italian-serie-a",
+                        "football-german-bundesliga",
+                        "football-french-ligue-1",
+                        "football-uefa-champions-league",
+                    )
+                }
+
+                // American Football / NFL (Tribe API)
+                "nfl", "american_football" -> {
+                    league.source == LeagueSource.TRIBE &&
+                    league.espnLeague == "american-football-nfl"
+                }
+
+                // Basketball / NBA (Tribe API)
+                "nba", "basketball" -> {
+                    league.source == LeagueSource.TRIBE &&
+                    league.espnLeague == "basketball-nba"
+                }
+
+                // Baseball / MLB (Tribe API)
+                "mlb", "baseball" -> {
+                    league.source == LeagueSource.TRIBE &&
+                    league.espnLeague == "baseball-mlb"
+                }
+
+                // Cricket (Tribe API)
+                "cricket" -> {
+                    league.source == LeagueSource.TRIBE &&
+                    league.espnLeague in listOf(
+                        "cricket-international-mens-cricket",
+                        "cricket-australian-big-bash",
+                        "cricket-indian-premier-league",
+                    )
+                }
+
+                // ESPN-sourced sports (not on Tribe API)
+                "hockey", "nhl", "ice_hockey" -> {
+                    league.source == LeagueSource.ESPN &&
+                    league.espnLeague.contains("hockey", ignoreCase = true)
+                }
+                "ufc" -> {
+                    league.source == LeagueSource.ESPN &&
+                    league.espnLeague.contains("ufc", ignoreCase = true)
+                }
+                "wwe" -> {
+                    league.source == LeagueSource.ESPN &&
+                    league.espnLeague.contains("wwe", ignoreCase = true)
+                }
+                "formula1", "f1" -> {
+                    league.source == LeagueSource.ESPN &&
+                    league.espnLeague.contains("formula", ignoreCase = true) &&
+                    league.espnLeague.contains("1", ignoreCase = true)
+                }
+                "formula2", "f2" -> {
+                    league.source == LeagueSource.ESPN &&
+                    league.espnLeague.contains("formula", ignoreCase = true) &&
+                    league.espnLeague.contains("2", ignoreCase = true)
+                }
+                "motogp", "moto_gp" -> {
+                    league.source == LeagueSource.ESPN &&
+                    league.espnLeague.contains("motogp", ignoreCase = true)
+                }
 
                 else -> false
             }

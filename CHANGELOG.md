@@ -18,16 +18,21 @@
 ## v3.0.0b1 — Beta (Sports Replays + Carousel, Tribe-powered)
 
 ### ✨ New features
-- **Sports Replays hub — Browse 15+ sports** (all via unified Tribe API)
-  - Rugby: Rugby Union, Rugby League ✅ (working)
-  - Team Sports: Soccer, NFL, NBA, MLB, Cricket, Hockey (framework ready)
-  - Combat Sports: UFC, WWE (framework ready)
-  - Formula Racing: F1, F2, MotoGP (framework ready)
+- **Sports Replays hub — Browse 15+ sports** (Tribe API + ESPN fallback)
+  - Soccer: Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Champions League ✅
+  - Team Sports: NFL, NBA, MLB, Cricket ✅
+  - Combat Sports: UFC, WWE ✅
+  - Formula Racing: F1, F2, MotoGP ✅
+  - Rugby: Rugby Union, Rugby League ✅
+  - Hockey: NHL ✅
 - **Sports carousel with reorderable lanes** (drag ▲▼ to customize order)
-- **Unified Tribe API aggregation** (single source for all sports)
+- **Watch history tracking** (recently watched replays with progress resume)
+- **Favorites system** (mark replays to watch later)
+- **Smart recommendations** (based on watch history and sport preferences)
 - **Sport and league filtering** (13+ leagues per sport)
 - **Replay browsing** (teams, dates, duration, quality, sources)
-- **Customize sports order dialog** (Reset/Cancel/Save buttons)
+- **Search functionality** (search by team/player names, recent searches history)
+- **Unified Tribe API aggregation** (all sports via Tribe, ESPN fallback)
 - **24-hour intelligent caching** (minimize API calls)
 - **Deduplication** (title + date matching)
 - **Full i18n** (English only, 43+ new strings)
@@ -45,12 +50,19 @@
 - `getDefaultDurationForSport()` — Sport-specific replay durations
 - Modular design ready for Tribe API slugs integration
 
-### 📝 Beta notes & Next Steps
-- **Status:** Tribe API framework complete; rugby replays working ✅
-- **Need from user:** Tribe API channel slugs/identifiers for each sport (see TODOs in code)
-- **Example format needed:** `soccer-premier-league`, `nfl-regular-season`, etc.
-- **Persistence:** Custom sport order not yet saved (TODO: integrate with SportsPrefs)
-- **Coming soon:** Team/player search, replay history, favorites, real API integrations
+### ⚙️ Settings Integration
+- **Unified Sports Settings screen** (applies to both Live Sports Hub and Replays)
+- **Sport reordering persisted** (custom order saved and synced across app sections)
+- **League selection per sport** (from Tribe API for available sports)
+
+### 🔗 Data Sources
+- **Tribe API (Primary):** Soccer, NFL, NBA, MLB, Cricket, Rugby Union, Rugby League ✅
+- **ESPN API (Fallback):** Hockey, UFC, WWE, Formula 1, Formula 2, MotoGP ✅
+- **Tribe slugs configured:** 12 sports/leagues mapped to Tribe API endpoints ✅
+
+### 📝 Beta notes
+- **Status:** Tribe API framework complete, slugs integrated, unified settings working ✅
+- **Coming soon:** Team/player search, replay history, favorites, full API integrations
 
 ## Unreleased
 

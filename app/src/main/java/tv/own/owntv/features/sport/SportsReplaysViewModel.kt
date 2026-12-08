@@ -14,8 +14,9 @@ import kotlinx.coroutines.launch
 class SportsReplaysViewModel(
     app: Application,
     private val api: SportsReplaysApi,
+    private val sportsPrefs: SportsPrefs,
 ) : AndroidViewModel(app) {
-    private val prefs = SportsReplaysPrefs(app)
+    private val replaysPrefs = SportsReplaysPrefs(app)
     private val recommendationEngine = ReplayRecommendationEngine()
     private val watchHistory = mutableListOf<ReplayHistory>()
 
@@ -43,12 +44,21 @@ class SportsReplaysViewModel(
         "wwe",
     )
 
-    // User's custom sport order (loaded from prefs on init)
-    private val _sportOrder = MutableStateFlow(loadSportOrder())
-    val sportOrder: StateFlow<List<String>> = _sportOrder.asStateFlow()
+    // User's custom sport order (shared with Live Sports Hub via SportsPrefs)
+    val sportOrder: StateFlow<List<String>> = sportsPrefs.sportOrder
+        .map { sportGroupNames ->
+            if (sportGroupNames.isEmpty()) defaultSports
+            else {
+                val grouped = sportGroupNames.mapNotNull { name ->
+                    mapSportGroupNameToReplayName(name)
+                }
+                grouped.ifEmpty { defaultSports }
+            }
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), defaultSports)
 
     // Current sport filter
-    private val _selectedSport = MutableStateFlow(prefs.lastWatchedSport ?: "soccer")
+    private val _selectedSport = MutableStateFlow(replaysPrefs.lastWatchedSport ?: "soccer")
     val selectedSport: StateFlow<String> = _selectedSport.asStateFlow()
 
     // Current league filter
@@ -68,7 +78,7 @@ class SportsReplaysViewModel(
     val searchResults: StateFlow<List<SportsReplaysApi.ReplayMatch>> = _searchResults.asStateFlow()
 
     // Recent searches
-    private val _recentSearches = MutableStateFlow(prefs.recentSearches)
+    private val _recentSearches = MutableStateFlow(replaysPrefs.recentSearches)
     val recentSearches: StateFlow<List<String>> = _recentSearches.asStateFlow()
 
     // Replay history (recently watched)
@@ -76,7 +86,7 @@ class SportsReplaysViewModel(
     val watchHistory: StateFlow<List<ReplayHistory>> = _watchHistory.asStateFlow()
 
     // Favorite replays
-    private val _favoriteReplays = MutableStateFlow<Set<String>>(prefs.favoriteSports)
+    private val _favoriteReplays = MutableStateFlow<Set<String>>(replaysPrefs.favoriteSports)
     val favoriteReplays: StateFlow<Set<String>> = _favoriteReplays.asStateFlow()
 
     // Recommended replays (based on watch history)
@@ -186,7 +196,7 @@ class SportsReplaysViewModel(
     // --- Sport customization / reordering ---
 
     fun openCustomizeDialog() {
-        _customizeSportOrder.value = _sportOrder.value.toList()
+        _customizeSportOrder.value = sportOrder.value.toList()
         _showCustomizeDialog.value = true
     }
 
@@ -217,8 +227,10 @@ class SportsReplaysViewModel(
     }
 
     fun saveCustomOrder() {
-        _sportOrder.value = _customizeSportOrder.value.toList()
-        // TODO: Persist to SportsPrefs or DataStore
+        val newOrder = _customizeSportOrder.value.toList()
+        viewModelScope.launch {
+            sportsPrefs.setSportOrder(mapSportNamesToGroups(newOrder).map { it.name })
+        }
         closeCustomizeDialog()
     }
 
@@ -231,8 +243,8 @@ class SportsReplaysViewModel(
     fun startWatching(replay: SportsReplaysApi.ReplayMatch) {
         _currentReplay.value = replay
         _watchProgress.value = 0
-        prefs.lastWatchedReplayId = replay.id
-        prefs.lastWatchedSport = replay.sport
+        replaysPrefs.lastWatchedReplayId = replay.id
+        replaysPrefs.lastWatchedSport = replay.sport
     }
 
     fun updateWatchProgress(progressMs: Long) {
@@ -265,9 +277,9 @@ class SportsReplaysViewModel(
         }
 
         // Update watched sports count for recommendations
-        val counts = prefs.watchedSportsCount.toMutableMap()
+        val counts = replaysPrefs.watchedSportsCount.toMutableMap()
         counts[replay.sport] = (counts[replay.sport] ?: 0) + 1
-        prefs.watchedSportsCount = counts
+        replaysPrefs.watchedSportsCount = counts
 
         // Update most watched sports
         _mostWatchedSports.value = recommendationEngine.getMostWatchedSports(watchHistory)
@@ -285,7 +297,7 @@ class SportsReplaysViewModel(
             current.add(replayId)
         }
         _favoriteReplays.value = current
-        prefs.favoriteSports = current
+        replaysPrefs.favoriteSports = current
     }
 
     fun isFavorite(replayId: String): Boolean {
@@ -293,15 +305,15 @@ class SportsReplaysViewModel(
     }
 
     fun resumeLastReplay(): ReplayHistory? {
-        return watchHistory.firstOrNull { it.replayId == prefs.lastWatchedReplayId }
+        return watchHistory.firstOrNull { it.replayId == replaysPrefs.lastWatchedReplayId }
     }
 
     // --- Search functionality ---
 
     fun searchByTeamOrPlayer(query: String) {
         _searchQuery.value = query
-        prefs.addRecentSearch(query)
-        _recentSearches.value = prefs.recentSearches
+        replaysPrefs.addRecentSearch(query)
+        _recentSearches.value = replaysPrefs.recentSearches
 
         viewModelScope.launch {
             if (query.isBlank()) {
@@ -319,7 +331,7 @@ class SportsReplaysViewModel(
     }
 
     fun clearRecentSearches() {
-        prefs.clearRecentSearches()
+        replaysPrefs.clearRecentSearches()
         _recentSearches.value = emptyList()
     }
 
@@ -339,14 +351,49 @@ class SportsReplaysViewModel(
     // --- Persistence helpers ---
 
     private fun loadSportOrder(): List<String> {
-        val stored = prefs.sportOrder
-        return if (stored.isNotEmpty()) stored else defaultSports
+        return sportOrder.value
+    }
+
+    private fun mapSportGroupNameToReplayName(groupName: String): String? {
+        return when (groupName.uppercase()) {
+            "SOCCER" -> "soccer"
+            "AMERICAN_FOOTBALL" -> "nfl"
+            "BASKETBALL" -> "nba"
+            "BASEBALL" -> "mlb"
+            "CRICKET" -> "cricket"
+            "ICE_HOCKEY" -> "hockey"
+            "RUGBY_UNION" -> "rugby_union"
+            "RUGBY_LEAGUE" -> "rugby_league"
+            "MOTORSPORT" -> "formula1"
+            "MMA" -> "ufc"
+            "OTHER" -> "wwe"
+            else -> null
+        }
+    }
+
+    private fun mapSportNamesToGroups(sportNames: List<String>): List<SportGroup> {
+        return sportNames.mapNotNull { name ->
+            when (name) {
+                "soccer" -> SportGroup.SOCCER
+                "nfl" -> SportGroup.AMERICAN_FOOTBALL
+                "nba" -> SportGroup.BASKETBALL
+                "mlb" -> SportGroup.BASEBALL
+                "cricket" -> SportGroup.CRICKET
+                "hockey" -> SportGroup.ICE_HOCKEY
+                "rugby_union" -> SportGroup.RUGBY_UNION
+                "rugby_league" -> SportGroup.RUGBY_LEAGUE
+                "formula1", "formula2" -> SportGroup.MOTORSPORT
+                "motogp" -> SportGroup.MOTORSPORT
+                "ufc" -> SportGroup.MMA
+                "wwe" -> SportGroup.OTHER
+                else -> null
+            }
+        }.distinct()
     }
 
     override fun onCleared() {
         super.onCleared()
-        // Save any pending state
-        prefs.sportOrder = _sportOrder.value
+        // Sport order is managed via SportsPrefs, no need to save here
     }
 
     fun clearAllHistory() {
