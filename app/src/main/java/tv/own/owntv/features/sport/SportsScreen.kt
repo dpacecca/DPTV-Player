@@ -235,6 +235,7 @@ fun SportsScreen(
                     )
                 }
             }
+            }
         }
         if (showLanguage) {
             SportLanguageDialog(
