@@ -38,36 +38,64 @@ Open source, GPLv3. **Android TV only** — leanback launcher, D-pad optimized.
 
 ## ✨ Features
 
+### 📺 Live TV
+- **Two playback engines** — libmpv (FFmpeg) for compatibility, ExoPlayer (Media3) for instant start with automatic fallback
+- **4K HDR** direct rendering, auto frame rate, surround with stereo safety net, 150% volume boost
+- **TV Guide (XMLTV)** with live Now marker, catch-up up to 7 days, live rewind
+- **Protected (DRM) channels** — Widevine and ClearKey support
+- **Recording scheduling** — pick day, start and end times, with stop recording from channel menu
+- **Stream interruption recovery** — automatic reconnection while catching up
+- **Subtitles & captions** — with OpenSubtitles search and download
+- **Resume & mini-player** — continue where you left off, audio-only mode
+- **Custom DNS, latency settings** — per-playlist player configuration
+- **Error log** — exportable for troubleshooting streams
+
 ### 🏟️ Sports Hub
-- **100+ ESPN leagues** with an Add-leagues picker
-- **Live / Upcoming / Past tabs** and a Favourites rail (active leagues, followed teams and athletes)
-- **Fixture → channel matching** across channel names and guide text, with a language filter
-  (exact event channels always pass); single-sport views for tennis, Formula 1 and more
-- **Manage leagues, teams and athletes from a phone** (QR companion page over Wi-Fi)
+- **100+ ESPN leagues** with an Add-leagues picker and Tribe API integration
+- **Live / Upcoming / Past tabs** and Favourites rail (active leagues, followed teams and athletes)
+- **Fixture → channel matching** across channel names and guide text with language filter
+- **Team lists from Tribe** on match pages (v2.13+)
+- **Single-sport views** for tennis, Formula 1, and more
+- **Manage sports** from a phone (QR companion page over Wi-Fi)
 
 ### 🏠 Home & Discovery
-- **Recommended movies and shows** picked from your watch history
-- **Trending and New content** rows with cover art and progress tracking
-- **Continue watching** shows from VOD, Jellyfin, and your playlists
-- **Favorite movies and series** rows for quick access
-- **Trakt integration** for watchlist and watched history sync
+- **Recommended movies and shows** based on watch history
+- **Trending banner** with cover art and title art
+- **New content rows** for latest releases
+- **Favourite movies and series** rows for quick access
+- **Continue watching** from VOD, Jellyfin, and playlists
+- **Progress bars** on film and series posters
+- **Trakt integration** for watchlist and watched history sync with Jellyfin
+- **Search functionality** for TV programs by title
+- **Customizable rows** — show, hide, and reorder home sections
 
-### 📡 Live TV
-- **Two engines** — mpv for compatibility, ExoPlayer for instant start, with automatic fallback
-- **4K HDR** direct rendering, auto frame rate, surround with stereo safety net, 150% volume boost
-- Subtitles, closed captions and OpenSubtitles search; resume, mini-player, audio-only mode
-- **TV Guide** (XMLTV) with live Now marker, catch-up up to 7 days, live rewind
-- **Protected (DRM) channels** — Widevine and ClearKey, read from the playlist
-- Custom **DNS**, per-playlist player and latency settings
-- An **error log you can export** for any stream that misbehaves
+### 🎬 Movies & Series
+- **Metadata from TMDB** with trailers
+- **Jellyfin integration** for personal media
+- **Progress tracking** and watched indicators
+- **Cover art display** with responsive layouts
+- **Multi-language support** with RTL awareness
 
-### 🎨 Look & robustness
-- DPTV-Player green theme, app icon and wordmark; **Dark and Light themes** across app and player
-- Interface and popup font sizing, glass effect, your own accent colour
-- **25 interface languages**, RTL-aware, chosen on the fresh-install welcome screen
-- **Backup & Restore** to a single `.own` file, optionally encrypted, locally or over Wi-Fi
-- Profiles with PIN locks, per-profile startup, favourites and history
-- In-app updates; memory-safe lists, auto-reconnect and offline detection throughout
+### 🎨 Appearance & Settings
+- **Dark and Light themes** with System preference detection
+- **DPTV-Player green theme** with custom accent color options
+- **Interface and popup font sizing** for accessibility
+- **Glass effect UI** with visual polish
+- **25+ interface languages**, RTL-aware, chosen on fresh-install
+
+### 👤 Profiles & Organization
+- **Multiple profiles** with PIN locks for parental control
+- **Per-profile startup** preferences and favorites
+- **Watch history** and resume tracking per profile
+- **Customizable categories** in player and home sections
+- **Manage favorites** across live TV, movies, and series
+
+### 💾 Backup, Restore & Sync
+- **Backup & Restore** to a single `.own` file, optionally encrypted
+- **Local or Wi-Fi restore** with security options
+- **Restored playlists** download immediately
+- **In-app updates** without leaving the app
+- **Auto-reconnect** and offline detection throughout
 
 > The full feature reference lives in [docs/](docs/INDEX.md); end-user docs are in
 > [extras/USER_GUIDE.md](extras/USER_GUIDE.md).
