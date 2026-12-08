@@ -326,11 +326,6 @@ class SportsReplaysViewModel(
         }
     }
 
-    fun clearSearch() {
-        _searchQuery.value = ""
-        _searchResults.value = emptyList()
-    }
-
     fun clearRecentSearches() {
         replaysPrefs.clearRecentSearches()
         _recentSearches.value = emptyList()
