@@ -352,4 +352,10 @@ private fun formatTime(epochMillis: Long): String {
     return instant.atZone(java.time.ZoneId.systemDefault()).format(formatter)
 }
 
-private fun String.capitalize(): String = replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }
+private fun String.capitalize(): String {
+    return this.replace("_", " ")
+        .split(" ")
+        .joinToString(" ") { word ->
+            word.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }
+        }
+}

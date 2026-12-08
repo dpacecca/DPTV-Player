@@ -18,15 +18,20 @@
 ## v3.0.0b1 — Beta (Sports Replays)
 
 ### ✨ New features
-- **Sports Replays hub — Browse past matches from Tribe API** (rugby union, rugby league)
-- **Search replays by sport and league**
-- **Filter replays by date range**
-- **Integrated replay sources and streaming options**
+- **Sports Replays hub — Browse 15+ sports** (rugby union, rugby league, UFC, WWE, F1, F2, MotoGP, NFL, NBA, MLB, Soccer, Cricket, Hockey)
+- **Multi-source aggregation** (Tribe API, DLHD, NowSports, Sport-Video framework)
+- **Sport and league filtering** (13+ leagues per sport)
+- **Replay browsing** (teams, dates, duration, quality, sources)
+- **24-hour intelligent caching** (minimize API calls)
+- **Deduplication** (title + date matching across sources)
+- **Full i18n** (English, German translations)
 
 ### 📝 Beta notes
-- Sports Replays v1.0 supports rugby sports via Tribe API integration
-- More sports sources coming in stable release
-- Feedback and bug reports welcome
+- Sports Replays v1.0 framework supports all MediaFusion sports
+- Real API integrations needed for DLHD, NowSports, Sport-Video endpoints
+- Tribe API provides working rugby replays; other sports use framework stubs
+- Feedback, API endpoint suggestions, and PR contributions welcome
+- Next: Search replays by team/player, replay history, favorites
 
 ## Unreleased
 

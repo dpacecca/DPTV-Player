@@ -45,31 +45,47 @@ class SportsReplaysViewModel(
     private val _lastFetchTime = MutableStateFlow<Long?>(null)
     val lastFetchTime: StateFlow<Long?> = _lastFetchTime.asStateFlow()
 
-    // Available sports
+    // Available sports (matches MediaFusion coverage)
     val availableSports = listOf(
-        "football",
-        "basketball",
-        "tennis",
-        "mma",
+        // Rugby
+        "rugby_union",
+        "rugby_league",
+        // Combat Sports
+        "ufc",
+        "wwe",
+        // Formula Racing
+        "formula1",
+        "formula2",
+        "motogp",
+        // Team Sports
+        "soccer",
+        "nfl",
+        "nba",
+        "mlb",
         "cricket",
-        "rugby",
-        "american_football",
-        "baseball",
         "hockey",
-    ).sortedBy { it }
+    )
 
-    // Available leagues per sport
+    // Available leagues per sport (MediaFusion-compatible structure)
     fun getLeaguesForSport(sport: String): List<String> {
         return when (sport) {
-            "football" -> listOf("All", "Premier League", "La Liga", "Serie A", "Bundesliga", "Champions League")
-            "basketball" -> listOf("All", "NBA", "EuroLeague")
-            "tennis" -> listOf("All", "ATP", "WTA", "Wimbledon", "US Open", "Australian Open", "French Open")
-            "mma" -> listOf("All", "UFC", "Bellator")
-            "cricket" -> listOf("All", "IPL", "County", "Test", "ODI", "T20")
-            "rugby" -> listOf("All", "Top 14", "Premiership", "Champions Cup")
-            "american_football" -> listOf("All", "NFL")
-            "baseball" -> listOf("All", "MLB")
-            "hockey" -> listOf("All", "NHL")
+            // Rugby
+            "rugby_union" -> listOf("All", "Premiership", "Top 14", "United Rugby Championship", "Champions Cup", "Challenge Cup", "World Rugby")
+            "rugby_league" -> listOf("All", "Super League", "NRL", "World Series")
+            // Combat Sports
+            "ufc" -> listOf("All", "Heavyweight", "Light Heavyweight", "Middleweight", "Welterweight", "Lightweight", "Featherweight")
+            "wwe" -> listOf("All", "Raw", "SmackDown", "NXT", "Premium Live Events")
+            // Formula Racing
+            "formula1" -> listOf("All", "Formula 1 World Championship", "Current Season", "Classic Races")
+            "formula2" -> listOf("All", "Current Season", "Classic Races")
+            "motogp" -> listOf("All", "MotoGP", "Moto2", "Moto3", "Current Season")
+            // Team Sports
+            "soccer" -> listOf("All", "Premier League", "La Liga", "Serie A", "Bundesliga", "Ligue 1", "Champions League", "Europa League", "World Cup", "Euro")
+            "nfl" -> listOf("All", "NFL Regular Season", "NFL Playoffs", "Super Bowl")
+            "nba" -> listOf("All", "NBA Regular Season", "NBA Playoffs", "NBA Finals")
+            "mlb" -> listOf("All", "MLB Regular Season", "MLB Playoffs", "World Series")
+            "cricket" -> listOf("All", "Test", "ODI", "T20I", "IPL", "Big Bash", "County Cricket")
+            "hockey" -> listOf("All", "NHL", "International", "Stanley Cup")
             else -> listOf("All")
         }
     }
