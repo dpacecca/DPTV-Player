@@ -425,4 +425,13 @@
     <string name="sport_replays_league_mlb_playoffs">MLB Playoffs</string>
     <string name="sport_replays_league_ipl">IPL</string>
     <string name="sport_replays_league_nhl">NHL</string>
+    <!-- Sports Replays carousel & customization -->
+    <string name="sport_replays_my_sports">My Sports</string>
+    <string name="sport_replays_customize_title">Customize Sports Order</string>
+    <string name="sport_replays_customize_reset">Reset</string>
+    <string name="sport_replays_customize_cancel">Cancel</string>
+    <string name="sport_replays_customize_save">Save</string>
+    <string name="sport_replays_move_up">Move Up</string>
+    <string name="sport_replays_move_down">Move Down</string>
+    <string name="sport_replays_customize_order">Customize Order</string>
 </resources>

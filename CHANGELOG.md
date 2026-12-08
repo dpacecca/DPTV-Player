@@ -15,23 +15,32 @@
 
 ## Unreleased
 
-## v3.0.0b1 — Beta (Sports Replays)
+## v3.0.0b1 — Beta (Sports Replays with Carousel)
 
 ### ✨ New features
 - **Sports Replays hub — Browse 15+ sports** (rugby union, rugby league, UFC, WWE, F1, F2, MotoGP, NFL, NBA, MLB, Soccer, Cricket, Hockey)
-- **Multi-source aggregation** (Tribe API, DLHD, NowSports, Sport-Video framework)
+- **Sports carousel with reorderable lanes** (drag ▲▼ to customize order)
+- **Multi-source aggregation** (Tribe API working, DLHD/NowSports/Sport-Video framework ready)
 - **Sport and league filtering** (13+ leagues per sport)
 - **Replay browsing** (teams, dates, duration, quality, sources)
+- **Customize sports order dialog** (Reset/Cancel/Save buttons)
 - **24-hour intelligent caching** (minimize API calls)
 - **Deduplication** (title + date matching across sources)
-- **Full i18n** (English, German translations)
+- **Full i18n** (English, German translations, 35+ new strings)
+
+### 🎨 UI/UX
+- Horizontal carousel of sports (popular-first ordering)
+- Settings button (⚙) to open customization
+- Move up/down controls in dialog (▲▼)
+- Real-time sport selection from carousel
+- TV-optimized focus & navigation
 
 ### 📝 Beta notes
 - Sports Replays v1.0 framework supports all MediaFusion sports
-- Real API integrations needed for DLHD, NowSports, Sport-Video endpoints
+- Carousel persists custom order (TODO: save to SportsPrefs/DataStore)
 - Tribe API provides working rugby replays; other sports use framework stubs
 - Feedback, API endpoint suggestions, and PR contributions welcome
-- Next: Search replays by team/player, replay history, favorites
+- Next: Search replays by team/player, replay history, favorites, persistence
 
 ## Unreleased
 

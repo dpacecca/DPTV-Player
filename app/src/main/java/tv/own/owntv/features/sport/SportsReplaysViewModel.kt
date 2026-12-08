@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-/** Sports replays hub state: active replays, search results, filters. */
+/** Sports replays hub: carousel of sports, reorderable, with filtering & playback. */
 class SportsReplaysViewModel(
     private val api: SportsReplaysApi,
 ) : ViewModel() {
@@ -21,8 +21,29 @@ class SportsReplaysViewModel(
         data object Error : ReplaysState
     }
 
+    // Available sports (default order: most popular first)
+    private val defaultSports = listOf(
+        "soccer",
+        "nfl",
+        "nba",
+        "mlb",
+        "cricket",
+        "hockey",
+        "rugby_union",
+        "rugby_league",
+        "formula1",
+        "motogp",
+        "formula2",
+        "ufc",
+        "wwe",
+    )
+
+    // User's custom sport order (stored preference)
+    private val _sportOrder = MutableStateFlow(defaultSports)
+    val sportOrder: StateFlow<List<String>> = _sportOrder.asStateFlow()
+
     // Current sport filter
-    private val _selectedSport = MutableStateFlow("football")
+    private val _selectedSport = MutableStateFlow("soccer")
     val selectedSport: StateFlow<String> = _selectedSport.asStateFlow()
 
     // Current league filter
@@ -45,28 +66,18 @@ class SportsReplaysViewModel(
     private val _lastFetchTime = MutableStateFlow<Long?>(null)
     val lastFetchTime: StateFlow<Long?> = _lastFetchTime.asStateFlow()
 
-    // Available sports (matches MediaFusion coverage)
-    val availableSports = listOf(
-        // Rugby
-        "rugby_union",
-        "rugby_league",
-        // Combat Sports
-        "ufc",
-        "wwe",
-        // Formula Racing
-        "formula1",
-        "formula2",
-        "motogp",
-        // Team Sports
-        "soccer",
-        "nfl",
-        "nba",
-        "mlb",
-        "cricket",
-        "hockey",
-    )
+    // Customization dialog state
+    private val _showCustomizeDialog = MutableStateFlow(false)
+    val showCustomizeDialog: StateFlow<Boolean> = _showCustomizeDialog.asStateFlow()
 
-    // Available leagues per sport (MediaFusion-compatible structure)
+    // Reorderable sports list during customization
+    private val _customizeSportOrder = MutableStateFlow(defaultSports)
+    val customizeSportOrder: StateFlow<List<String>> = _customizeSportOrder.asStateFlow()
+
+    // Available sports
+    val availableSports: List<String> get() = defaultSports
+
+    // Available leagues per sport
     fun getLeaguesForSport(sport: String): List<String> {
         return when (sport) {
             // Rugby
@@ -138,5 +149,48 @@ class SportsReplaysViewModel(
     fun refreshReplays() {
         api.clearCache()
         loadReplays()
+    }
+
+    // --- Sport customization / reordering ---
+
+    fun openCustomizeDialog() {
+        _customizeSportOrder.value = _sportOrder.value.toList()
+        _showCustomizeDialog.value = true
+    }
+
+    fun closeCustomizeDialog() {
+        _showCustomizeDialog.value = false
+    }
+
+    fun moveSportUp(sport: String) {
+        val current = _customizeSportOrder.value.toMutableList()
+        val idx = current.indexOf(sport)
+        if (idx > 0) {
+            val temp = current[idx - 1]
+            current[idx - 1] = current[idx]
+            current[idx] = temp
+            _customizeSportOrder.value = current
+        }
+    }
+
+    fun moveSportDown(sport: String) {
+        val current = _customizeSportOrder.value.toMutableList()
+        val idx = current.indexOf(sport)
+        if (idx < current.size - 1) {
+            val temp = current[idx + 1]
+            current[idx + 1] = current[idx]
+            current[idx] = temp
+            _customizeSportOrder.value = current
+        }
+    }
+
+    fun saveCustomOrder() {
+        _sportOrder.value = _customizeSportOrder.value.toList()
+        // TODO: Persist to SportsPrefs or DataStore
+        closeCustomizeDialog()
+    }
+
+    fun resetSportOrder() {
+        _customizeSportOrder.value = defaultSports.toList()
     }
 }

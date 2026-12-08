@@ -10,13 +10,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -50,13 +49,19 @@ fun SportsReplaysScreen(
     viewModel: SportsReplaysViewModel,
     onReplaySelected: (SportsReplaysApi.ReplayMatch) -> Unit,
 ) {
+    val sportOrder by viewModel.sportOrder.collectAsState()
     val selectedSport by viewModel.selectedSport.collectAsState()
     val selectedLeague by viewModel.selectedLeague.collectAsState()
     val replaysState by viewModel.replaysState.collectAsState()
     val lastFetchTime by viewModel.lastFetchTime.collectAsState()
+    val showCustomizeDialog by viewModel.showCustomizeDialog.collectAsState()
 
     LaunchedEffect(Unit) {
         viewModel.loadReplays()
+    }
+
+    if (showCustomizeDialog) {
+        SportsCustomizeDialog(viewModel)
     }
 
     Column(
@@ -65,7 +70,7 @@ fun SportsReplaysScreen(
             .background(Color(0xFF0F0F0F))
             .padding(24.dp),
     ) {
-        // Header: Title + Refresh button
+        // Header: Title + Refresh + Customize buttons
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -106,24 +111,43 @@ fun SportsReplaysScreen(
                         tint = Color(0xFF00D084),
                     )
                 }
+
+                IconButton(
+                    onClick = { viewModel.openCustomizeDialog() },
+                    modifier = Modifier.focusable(),
+                ) {
+                    Icon(
+                        Icons.Default.Settings,
+                        contentDescription = "Customize Sports Order",
+                        tint = Color(0xFF00D084),
+                    )
+                }
             }
         }
 
-        // Sport selector
-        Row(
+        // Sports Carousel (Horizontal scrolling)
+        Text(
+            "My Sports",
+            style = TextStyle(
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = Color.White,
+            ),
+            modifier = Modifier.padding(bottom = 8.dp),
+        )
+
+        LazyRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(bottom = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                .padding(bottom = 24.dp),
         ) {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(viewModel.availableSports) { sport ->
-                    SportButton(
-                        label = sport.capitalize(),
-                        selected = sport == selectedSport,
-                        onClick = { viewModel.setSport(sport) },
-                    )
-                }
+            items(sportOrder) { sport ->
+                SportCarouselItem(
+                    sport = sport,
+                    selected = sport == selectedSport,
+                    onClick = { viewModel.setSport(sport) },
+                )
             }
         }
 
@@ -209,6 +233,39 @@ fun SportsReplaysScreen(
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
+fun SportCarouselItem(
+    sport: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    var focused by remember { mutableStateOf(false) }
+
+    Surface(
+        onClick = onClick,
+        modifier = Modifier
+            .focusable()
+            .onFocusChanged { focused = it.isFocused }
+            .border(
+                2.dp,
+                when {
+                    selected -> Color(0xFF00D084)
+                    focused -> Color(0xFF666666)
+                    else -> Color(0xFF333333)
+                },
+            ),
+    ) {
+        Text(
+            sport.capitalize(),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+            color = if (selected) Color(0xFF00D084) else Color.White,
+            fontSize = 13.sp,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+        )
+    }
+}
+
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
 fun SportButton(
     label: String,
     selected: Boolean,
@@ -241,13 +298,11 @@ fun ReplayCard(
     onClick: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
-    val focusRequester = remember { FocusRequester() }
 
     Surface(
         onClick = onClick,
         modifier = Modifier
             .fillMaxWidth()
-            .focusRequester(focusRequester)
             .focusable()
             .onFocusChanged { focused = it.isFocused }
             .background(if (focused) Color(0xFF2A2A2A) else Color(0xFF1A1A1A))
@@ -334,6 +389,138 @@ fun ReplayCard(
                             .background(Color(0xFF0F2A1F))
                             .padding(horizontal = 8.dp, vertical = 4.dp),
                     )
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+fun SportsCustomizeDialog(viewModel: SportsReplaysViewModel) {
+    val customOrder by viewModel.customizeSportOrder.collectAsState()
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.8f)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth(0.8f)
+                .background(Color(0xFF1A1A1A))
+                .border(2.dp, Color(0xFF00D084)),
+        ) {
+            Column(
+                modifier = Modifier.padding(24.dp),
+            ) {
+                Text(
+                    "Customize Sports Order",
+                    style = TextStyle(
+                        fontSize = 24.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF00D084),
+                    ),
+                    modifier = Modifier.padding(bottom = 16.dp),
+                )
+
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    items(customOrder) { sport ->
+                        SportOrderItem(
+                            sport = sport,
+                            onMoveUp = { viewModel.moveSportUp(sport) },
+                            onMoveDown = { viewModel.moveSportDown(sport) },
+                        )
+                    }
+                }
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Button(
+                        onClick = { viewModel.resetSportOrder() },
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Text("Reset")
+                    }
+
+                    Button(
+                        onClick = { viewModel.closeCustomizeDialog() },
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Text("Cancel")
+                    }
+
+                    Button(
+                        onClick = { viewModel.saveCustomOrder() },
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Text("Save")
+                    }
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+fun SportOrderItem(
+    sport: String,
+    onMoveUp: () -> Unit,
+    onMoveDown: () -> Unit,
+) {
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color(0xFF2A2A2A))
+            .border(1.dp, Color(0xFF333333)),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                sport.capitalize(),
+                style = TextStyle(
+                    fontSize = 14.sp,
+                    color = Color.White,
+                ),
+                modifier = Modifier.weight(1f),
+            )
+
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Button(
+                    onClick = onMoveUp,
+                    modifier = Modifier
+                        .background(Color(0xFF0F2A1F))
+                        .border(1.dp, Color(0xFF00D084)),
+                ) {
+                    Text("▲", color = Color(0xFF00D084), fontSize = 10.sp)
+                }
+
+                Button(
+                    onClick = onMoveDown,
+                    modifier = Modifier
+                        .background(Color(0xFF0F2A1F))
+                        .border(1.dp, Color(0xFF00D084)),
+                ) {
+                    Text("▼", color = Color(0xFF00D084), fontSize = 10.sp)
                 }
             }
         }
