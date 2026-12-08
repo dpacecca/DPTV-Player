@@ -1600,7 +1600,7 @@ fun OwnTVShell(
 
                         selectedSection == MainSection.SPORT_REPLAYS -> SportsReplaysScreen(
                             viewModel = koinViewModel(),
-                            onReplaySelected = { replay -> scope.launch { if (liveVm.ensurePlayingByIdAsync(replay.id, false)) openFullscreen(MainSection.LIVE_TV) } },
+                            onReplaySelected = { replay -> /* TODO: Handle replay selection - open player with replay sources */ },
                         )
 
                         selectedSection == MainSection.MOVIES -> MoviesScreen(
