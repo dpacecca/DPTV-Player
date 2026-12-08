@@ -370,7 +370,7 @@ private fun TabButton(
                 shape = RoundedCornerShape(4.mpx)
             )
             .padding(12.mpx, 8.mpx),
-        contentAlignment = Alignment.Center
+        contentAlignment = androidx.compose.foundation.layout.Alignment.Center
     ) {
         androidx.tv.material3.Text(
             text = text,
