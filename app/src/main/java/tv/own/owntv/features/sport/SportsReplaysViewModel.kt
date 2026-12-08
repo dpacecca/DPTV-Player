@@ -18,7 +18,7 @@ class SportsReplaysViewModel(
 ) : AndroidViewModel(app) {
     private val replaysPrefs = SportsReplaysPrefs(app)
     private val recommendationEngine = ReplayRecommendationEngine()
-    private val watchHistory = mutableListOf<ReplayHistory>()
+    private val _watchHistoryMutable = mutableListOf<ReplayHistory>()
 
     sealed interface ReplaysState {
         data object Idle : ReplaysState
@@ -82,7 +82,7 @@ class SportsReplaysViewModel(
     val recentSearches: StateFlow<List<String>> = _recentSearches.asStateFlow()
 
     // Replay history (recently watched)
-    private val _watchHistory = MutableStateFlow<List<ReplayHistory>>(watchHistory)
+    private val _watchHistory = MutableStateFlow<List<ReplayHistory>>(_watchHistoryMutable.toList())
     val watchHistory: StateFlow<List<ReplayHistory>> = _watchHistory.asStateFlow()
 
     // Favorite replays
@@ -256,16 +256,16 @@ class SportsReplaysViewModel(
         val duration = (replay.duration * 60 * 1000).toLong()
 
         // Add to watch history
-        val existing = watchHistory.find { it.replayId == replay.id }
+        val existing = _watchHistoryMutable.find { it.replayId == replay.id }
         if (existing != null) {
-            watchHistory.remove(existing)
-            watchHistory.add(0, existing.copy(
+            _watchHistoryMutable.remove(existing)
+            _watchHistoryMutable.add(0, existing.copy(
                 lastWatchedAt = System.currentTimeMillis(),
                 watchCount = existing.watchCount + 1,
                 progressMs = _watchProgress.value,
             ))
         } else {
-            watchHistory.add(0, ReplayHistory(
+            _watchHistoryMutable.add(0, ReplayHistory(
                 replayId = replay.id,
                 sport = replay.sport,
                 title = replay.title,
@@ -282,8 +282,8 @@ class SportsReplaysViewModel(
         replaysPrefs.watchedSportsCount = counts
 
         // Update most watched sports
-        _mostWatchedSports.value = recommendationEngine.getMostWatchedSports(watchHistory)
-        _watchHistory.value = watchHistory.toList()
+        _mostWatchedSports.value = recommendationEngine.getMostWatchedSports(_watchHistoryMutable)
+        _watchHistory.value = _watchHistoryMutable.toList()
 
         _currentReplay.value = null
         _watchProgress.value = 0
@@ -305,7 +305,7 @@ class SportsReplaysViewModel(
     }
 
     fun resumeLastReplay(): ReplayHistory? {
-        return watchHistory.firstOrNull { it.replayId == replaysPrefs.lastWatchedReplayId }
+        return _watchHistoryMutable.firstOrNull { it.replayId == replaysPrefs.lastWatchedReplayId }
     }
 
     // --- Search functionality ---
