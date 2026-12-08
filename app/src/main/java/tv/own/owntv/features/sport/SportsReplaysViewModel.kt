@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -397,9 +398,9 @@ class SportsReplaysViewModel(
     }
 
     fun clearAllHistory() {
-        watchHistory.clear()
+        _watchHistoryMutable.clear()
         _watchHistory.value = emptyList()
         _recommendedReplays.value = emptyList()
-        prefs.clearReplaysHistory()
+        replaysPrefs.clearReplaysHistory()
     }
 }
