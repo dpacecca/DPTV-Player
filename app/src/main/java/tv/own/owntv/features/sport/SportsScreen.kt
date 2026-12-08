@@ -50,10 +50,10 @@ import tv.own.owntv.ui.theme.StageColors
 import tv.own.owntv.ui.theme.mpx
 
 /**
- * The Sport section (v2.6.0, OwnTV's Sports Hub): the hub, the match page opened from it (Back
+ * Sports Hub v3 with Replays: the hub, the match page opened from it (Back
  * returns to the hub, on the card it came from) and a league's page. Playback stays in
  * `LiveViewModel` — a channel is played through the shared zap path. Every setting is in
- * Settings › Sport; the hub's ⚙ chip opens it ([onOpenSettings]).
+ * Settings › Sport; the hub's ⚙ chip opens it ([onOpenSettings]). v3.0.0b2.
  */
 @Composable
 fun SportsScreen(
