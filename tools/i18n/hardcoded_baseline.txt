@@ -106,7 +106,7 @@
 1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	_
 1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	▲
 1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	▼
-3	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	\0
+2	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	\0
 1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	AMERICAN_FOOTBALL
 15	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	All
 1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	BASEBALL
