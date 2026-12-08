@@ -434,7 +434,6 @@
     <string name="sport_replays_move_up">Move Up</string>
     <string name="sport_replays_move_down">Move Down</string>
     <string name="sport_replays_customize_order">Customize Order</string>
-    <string name="sport_replays_title">Sports Replays</string>
     <string name="sport_replays_all">All</string>
     <string name="sport_replays_loading">Loading replays…</string>
     <string name="sport_replays_error">Failed to load replays</string>
