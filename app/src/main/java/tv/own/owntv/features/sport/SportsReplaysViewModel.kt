@@ -1,6 +1,7 @@
 package tv.own.owntv.features.sport
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -9,10 +10,14 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-/** Sports replays hub: carousel of sports, reorderable, with filtering & playback. */
+/** Sports replays hub: carousel, search, history, favorites, recommendations. */
 class SportsReplaysViewModel(
+    app: Application,
     private val api: SportsReplaysApi,
-) : ViewModel() {
+) : AndroidViewModel(app) {
+    private val prefs = SportsReplaysPrefs(app)
+    private val recommendationEngine = ReplayRecommendationEngine()
+    private val watchHistory = mutableListOf<ReplayHistory>()
 
     sealed interface ReplaysState {
         data object Idle : ReplaysState
@@ -38,12 +43,12 @@ class SportsReplaysViewModel(
         "wwe",
     )
 
-    // User's custom sport order (stored preference)
-    private val _sportOrder = MutableStateFlow(defaultSports)
+    // User's custom sport order (loaded from prefs on init)
+    private val _sportOrder = MutableStateFlow(loadSportOrder())
     val sportOrder: StateFlow<List<String>> = _sportOrder.asStateFlow()
 
     // Current sport filter
-    private val _selectedSport = MutableStateFlow("soccer")
+    private val _selectedSport = MutableStateFlow(prefs.lastWatchedSport ?: "soccer")
     val selectedSport: StateFlow<String> = _selectedSport.asStateFlow()
 
     // Current league filter
@@ -58,9 +63,29 @@ class SportsReplaysViewModel(
     private val _searchQuery = MutableStateFlow("")
     val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
 
-    // Search results
+    // Search results (filtered by team/player name)
     private val _searchResults = MutableStateFlow<List<SportsReplaysApi.ReplayMatch>>(emptyList())
     val searchResults: StateFlow<List<SportsReplaysApi.ReplayMatch>> = _searchResults.asStateFlow()
+
+    // Recent searches
+    private val _recentSearches = MutableStateFlow(prefs.recentSearches)
+    val recentSearches: StateFlow<List<String>> = _recentSearches.asStateFlow()
+
+    // Replay history (recently watched)
+    private val _watchHistory = MutableStateFlow<List<ReplayHistory>>(watchHistory)
+    val watchHistory: StateFlow<List<ReplayHistory>> = _watchHistory.asStateFlow()
+
+    // Favorite replays
+    private val _favoriteReplays = MutableStateFlow<Set<String>>(prefs.favoriteSports)
+    val favoriteReplays: StateFlow<Set<String>> = _favoriteReplays.asStateFlow()
+
+    // Recommended replays (based on watch history)
+    private val _recommendedReplays = MutableStateFlow<List<SportsReplaysApi.ReplayMatch>>(emptyList())
+    val recommendedReplays: StateFlow<List<SportsReplaysApi.ReplayMatch>> = _recommendedReplays.asStateFlow()
+
+    // Most watched sports (for carousel ranking)
+    private val _mostWatchedSports = MutableStateFlow<List<String>>(emptyList())
+    val mostWatchedSports: StateFlow<List<String>> = _mostWatchedSports.asStateFlow()
 
     // Last fetch timestamp (for refresh indication)
     private val _lastFetchTime = MutableStateFlow<Long?>(null)
@@ -73,6 +98,13 @@ class SportsReplaysViewModel(
     // Reorderable sports list during customization
     private val _customizeSportOrder = MutableStateFlow(defaultSports)
     val customizeSportOrder: StateFlow<List<String>> = _customizeSportOrder.asStateFlow()
+
+    // Current replay being watched (for progress tracking)
+    private val _currentReplay = MutableStateFlow<SportsReplaysApi.ReplayMatch?>(null)
+    val currentReplay: StateFlow<SportsReplaysApi.ReplayMatch?> = _currentReplay.asStateFlow()
+
+    private val _watchProgress = MutableStateFlow(0L) // in milliseconds
+    val watchProgress: StateFlow<Long> = _watchProgress.asStateFlow()
 
     // Available sports
     val availableSports: List<String> get() = defaultSports
@@ -192,5 +224,135 @@ class SportsReplaysViewModel(
 
     fun resetSportOrder() {
         _customizeSportOrder.value = defaultSports.toList()
+    }
+
+    // --- Watch history & progress tracking ---
+
+    fun startWatching(replay: SportsReplaysApi.ReplayMatch) {
+        _currentReplay.value = replay
+        _watchProgress.value = 0
+        prefs.lastWatchedReplayId = replay.id
+        prefs.lastWatchedSport = replay.sport
+    }
+
+    fun updateWatchProgress(progressMs: Long) {
+        _watchProgress.value = progressMs
+    }
+
+    fun finishWatching() {
+        val replay = _currentReplay.value ?: return
+        val duration = (replay.duration * 60 * 1000).toLong()
+
+        // Add to watch history
+        val existing = watchHistory.find { it.replayId == replay.id }
+        if (existing != null) {
+            watchHistory.remove(existing)
+            watchHistory.add(0, existing.copy(
+                lastWatchedAt = System.currentTimeMillis(),
+                watchCount = existing.watchCount + 1,
+                progressMs = _watchProgress.value,
+            ))
+        } else {
+            watchHistory.add(0, ReplayHistory(
+                replayId = replay.id,
+                sport = replay.sport,
+                title = replay.title,
+                lastWatchedAt = System.currentTimeMillis(),
+                progressMs = _watchProgress.value,
+                durationMs = duration,
+                watchCount = 1,
+            ))
+        }
+
+        // Update watched sports count for recommendations
+        val counts = prefs.watchedSportsCount.toMutableMap()
+        counts[replay.sport] = (counts[replay.sport] ?: 0) + 1
+        prefs.watchedSportsCount = counts
+
+        // Update most watched sports
+        _mostWatchedSports.value = recommendationEngine.getMostWatchedSports(watchHistory)
+        _watchHistory.value = watchHistory.toList()
+
+        _currentReplay.value = null
+        _watchProgress.value = 0
+    }
+
+    fun toggleFavorite(replayId: String) {
+        val current = _favoriteReplays.value.toMutableSet()
+        if (current.contains(replayId)) {
+            current.remove(replayId)
+        } else {
+            current.add(replayId)
+        }
+        _favoriteReplays.value = current
+        prefs.favoriteSports = current
+    }
+
+    fun isFavorite(replayId: String): Boolean {
+        return _favoriteReplays.value.contains(replayId)
+    }
+
+    fun resumeLastReplay(): ReplayHistory? {
+        return watchHistory.firstOrNull { it.replayId == prefs.lastWatchedReplayId }
+    }
+
+    // --- Search functionality ---
+
+    fun searchByTeamOrPlayer(query: String) {
+        _searchQuery.value = query
+        prefs.addRecentSearch(query)
+        _recentSearches.value = prefs.recentSearches
+
+        viewModelScope.launch {
+            if (query.isBlank()) {
+                _searchResults.value = emptyList()
+            } else {
+                val results = api.searchReplays(query)
+                _searchResults.value = results
+            }
+        }
+    }
+
+    fun clearSearch() {
+        _searchQuery.value = ""
+        _searchResults.value = emptyList()
+    }
+
+    fun clearRecentSearches() {
+        prefs.clearRecentSearches()
+        _recentSearches.value = emptyList()
+    }
+
+    // --- Recommendations ---
+
+    fun loadRecommendations(allReplays: List<SportsReplaysApi.ReplayMatch>) {
+        viewModelScope.launch {
+            val recommendations = recommendationEngine.getRecommendations(
+                watchHistory = watchHistory,
+                allReplays = allReplays,
+                limit = 10,
+            )
+            _recommendedReplays.value = recommendations
+        }
+    }
+
+    // --- Persistence helpers ---
+
+    private fun loadSportOrder(): List<String> {
+        val stored = prefs.sportOrder
+        return if (stored.isNotEmpty()) stored else defaultSports
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        // Save any pending state
+        prefs.sportOrder = _sportOrder.value
+    }
+
+    fun clearAllHistory() {
+        watchHistory.clear()
+        _watchHistory.value = emptyList()
+        _recommendedReplays.value = emptyList()
+        prefs.clearReplaysHistory()
     }
 }
