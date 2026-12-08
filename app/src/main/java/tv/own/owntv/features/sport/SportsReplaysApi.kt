@@ -25,6 +25,7 @@ import tv.own.owntv.R
 class SportsReplaysApi(
     private val client: OkHttpClient,
     private val tribeApi: TribeApi,
+    private val highlightlyApi: HighlightlyApi,
     context: Context,
 ) {
     private val appContext = context.applicationContext
@@ -84,10 +85,19 @@ class SportsReplaysApi(
 
             for (tribeLeague in tribeLeagues) {
                 try {
-                    val scoreboard = tribeApi.scoreboard(tribeLeague)
+                    val scoreboard = when (tribeLeague.source) {
+                        LeagueSource.TRIBE -> tribeApi.scoreboard(tribeLeague)
+                        LeagueSource.HIGHLIGHTLY -> highlightlyApi.scoreboard(tribeLeague)
+                        LeagueSource.ESPN -> tribeApi.scoreboard(tribeLeague) // Fallback to Tribe
+                    }
 
                     for (fixture in scoreboard.fixtures) {
                         if (fixture.state == FixtureState.FINISHED) {
+                            val sourceName = when (tribeLeague.source) {
+                                LeagueSource.TRIBE -> "Tribe Sports"
+                                LeagueSource.HIGHLIGHTLY -> "Highlightly"
+                                LeagueSource.ESPN -> "ESPN"
+                            }
                             replays.add(
                                 ReplayMatch(
                                     title = "${fixture.home?.name} vs ${fixture.away?.name}",
@@ -100,9 +110,9 @@ class SportsReplaysApi(
                                     duration = getDefaultDurationForSport(sport),
                                     sources = listOf(
                                         ReplaySource(
-                                            id = "tribe_${fixture.id}",
-                                            name = "Tribe Sports",
-                                            url = "tribe://replay/${fixture.id}",
+                                            id = "${tribeLeague.source.name.lowercase()}_${fixture.id}",
+                                            name = sourceName,
+                                            url = "${tribeLeague.source.name.lowercase()}://replay/${fixture.id}",
                                             type = "stream",
                                             availability = "available",
                                         ),
@@ -142,6 +152,12 @@ class SportsReplaysApi(
                 "rugby_league", "rugby-league" -> {
                     league.source == LeagueSource.TRIBE &&
                     league.id.contains("league", ignoreCase = true)
+                }
+
+                // Rugby 7s (Highlightly API)
+                "rugby7s", "rugby_7s", "rugby-7s" -> {
+                    league.source == LeagueSource.HIGHLIGHTLY &&
+                    league.id.contains("7s", ignoreCase = true)
                 }
 
                 // Soccer / Football (Tribe API)
