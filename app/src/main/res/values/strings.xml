@@ -382,4 +382,20 @@
     <string name="movies_by_decade">Movies by Decade</string>
     <!-- Translators: (DPTV) Heading over the list of copies of a film to play (4K, HD, another category). -->
     <string name="movies_choose_source">Choose a source</string>
+    <!-- Translators: (DPTV v3.0) Sports Replays hub section heading. -->
+    <string name="sport_replays_title">Sports Replays</string>
+    <!-- Translators: (DPTV v3.0) Loading state text for replays. -->
+    <string name="sport_replays_loading">Loading replays…</string>
+    <!-- Translators: (DPTV v3.0) Empty state when no replays are found. -->
+    <string name="sport_replays_empty">No replays available</string>
+    <!-- Translators: (DPTV v3.0) Error state when replays fail to load. -->
+    <string name="sport_replays_error">Failed to load replays</string>
+    <!-- Translators: (DPTV v3.0) Refresh button tooltip for replays. -->
+    <string name="sport_replays_refresh">Refresh replays</string>
+    <!-- Translators: (DPTV v3.0) Last updated time label. -->
+    <string name="sport_replays_updated">Updated</string>
+    <!-- Translators: (DPTV v3.0) Minutes duration suffix. -->
+    <string name="sport_replays_duration_minutes">%d min</string>
+    <!-- Translators: (DPTV v3.0) Video quality label. -->
+    <string name="sport_replays_quality">%s quality</string>
 </resources>

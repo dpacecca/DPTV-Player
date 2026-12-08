@@ -15,6 +15,21 @@
 
 ## Unreleased
 
+## v3.0.0b1 — Beta (Sports Replays)
+
+### ✨ New features
+- **Sports Replays hub — Browse past matches from Tribe API** (rugby union, rugby league)
+- **Search replays by sport and league**
+- **Filter replays by date range**
+- **Integrated replay sources and streaming options**
+
+### 📝 Beta notes
+- Sports Replays v1.0 supports rugby sports via Tribe API integration
+- More sports sources coming in stable release
+- Feedback and bug reports welcome
+
+## Unreleased
+
 ### ✨ New features
 - **↩️ Restore a category, or the playlists shown, to the playlist default** (community PR #235 by @tvdev-android)
 - **🔄 "Stream interrupted. Reconnecting…" while a live channel recovers** (community PR #237 by @tvdev-android)

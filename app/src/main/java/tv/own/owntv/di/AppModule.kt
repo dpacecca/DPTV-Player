@@ -38,6 +38,8 @@ import tv.own.owntv.features.sport.EspnApi
 import tv.own.owntv.features.sport.HighlightlyApi
 import tv.own.owntv.features.sport.TribeApi
 import tv.own.owntv.features.sport.SportsApi
+import tv.own.owntv.features.sport.SportsReplaysApi
+import tv.own.owntv.features.sport.SportsReplaysViewModel
 import tv.own.owntv.features.sport.LiveSourceIdsProvider
 import tv.own.owntv.features.sport.ProfileLiveSourceIdsProvider
 import tv.own.owntv.features.sport.ProfileSportChannelSources
@@ -224,6 +226,9 @@ val appModule = module {
     singleOf(::SportsCalendarRepository)
     singleOf(::SportRecordingPlanner)
     viewModelOf(::SportsViewModel)
+    // Sports replays aggregation via Tribe API (v3.0.0).
+    single { SportsReplaysApi(get(), get(), androidContext()) }
+    viewModelOf(::SportsReplaysViewModel)
     // Settings › Remote shortcuts › Player buttons (OwnTV #287).
     viewModelOf(::PlayerButtonsSettingsViewModel)
 }
