@@ -289,6 +289,7 @@ private val MainSection.stageIcon: OwnTVIcon
         MainSection.EPG -> OwnTVIcon.EPG
         MainSection.DVR -> OwnTVIcon.REC
         MainSection.SPORT -> OwnTVIcon.SPORT
+        MainSection.SPORT_REPLAYS -> OwnTVIcon.SPORT
         MainSection.MOVIES -> OwnTVIcon.MOVIES
         MainSection.SERIES -> OwnTVIcon.SERIES
         MainSection.JELLYFIN -> OwnTVIcon.LAYERS

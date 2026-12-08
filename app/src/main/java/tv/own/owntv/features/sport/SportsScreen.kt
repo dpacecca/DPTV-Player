@@ -3,8 +3,6 @@ package tv.own.owntv.features.sport
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
-import androidx.compose.foundation.layout.Alignment
-import androidx.compose.foundation.layout.Alignment as ComposeAlignment
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,6 +14,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -85,7 +84,6 @@ fun SportsScreen(
     val livePreviewSetting by liveVm.livePreviewEnabled.collectAsStateWithLifecycle()
     val effectivePreview = previewEnabled && livePreviewSetting
     var showLanguage by remember { mutableStateOf(false) }
-    var showReplays by remember { mutableStateOf(false) }
     // The league page's way back: to the match it was opened from, or the hub.
     var leagueFromMatch by remember { mutableStateOf<Fixture?>(null) }
     // (v2.6.1) The match page's way back: to the league it was opened from, or the hub.
@@ -137,29 +135,7 @@ fun SportsScreen(
     // (v2.6.1) Focus anywhere in Sport (the hub or a page) is the content's, never the menu's: a page that
     // did not say so left the shell thinking the menu had it, so Back asked to leave the app.
     Box(modifier.fillMaxSize().onFocusChanged { if (it.hasFocus) onChildFocused() }) {
-        Column(Modifier.fillMaxSize()) {
-            // Tab switcher: Live Sports / Replays
-            if (!showReplays && openLeague == null && current == null && !calendarOpen) {
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(16.mpx)
-                        .focusGroup(),
-                    horizontalArrangement = Arrangement.spacedBy(8.mpx)
-                ) {
-                    TabButton(
-                        text = stringResource(R.string.sport_live_tab),
-                        selected = !showReplays,
-                        onClick = { showReplays = false },
-                    )
-                    TabButton(
-                        text = stringResource(R.string.sport_replays_tab),
-                        selected = showReplays,
-                        onClick = { showReplays = true },
-                    )
-                }
-            }
-            Box(Modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxSize()) {
                 when {
                     openLeague != null -> SportsLeagueScreen(
                 vm = vm,
@@ -215,30 +191,21 @@ fun SportsScreen(
                 contentStart = contentStart,
                 active = pageActive,
             )
-            else -> if (showReplays) {
-                val replaysVm: SportsReplaysViewModel = koinViewModel()
-                SportsReplaysScreen(
-                    viewModel = replaysVm,
-                    onReplaySelected = { },
+            else -> hubState.SaveableStateProvider(HubStateKey) {
+                SportsHubScreen(
+                    vm = vm,
+                    onOpenMatch = { f -> vm.hubReturnKey = f.id; leagueFromMatch = null; matchFromLeague = null; vm.openFixture(f) },
+                    onOpenLeague = { id, fromKey -> vm.hubReturnKey = fromKey; leagueFromMatch = null; vm.openLeague(id) },
+                    onOpenSettings = { vm.hubReturnKey = HubSettingsKey; onOpenSettings() },
+                    onOpenCalendar = { vm.hubReturnKey = HubCalendarKey; leagueFromMatch = null; matchFromLeague = null; vm.openCalendar(true) },
+                    onChildFocused = onChildFocused,
+                    onEntryHook = onEntryHook,
+                    contentStart = contentStart,
+                    restoreKey = vm.hubReturnKey,
+                    restoreAsk = hubFocusAsk,
                 )
-            } else {
-                hubState.SaveableStateProvider(HubStateKey) {
-                    SportsHubScreen(
-                        vm = vm,
-                        onOpenMatch = { f -> vm.hubReturnKey = f.id; leagueFromMatch = null; matchFromLeague = null; vm.openFixture(f) },
-                        onOpenLeague = { id, fromKey -> vm.hubReturnKey = fromKey; leagueFromMatch = null; vm.openLeague(id) },
-                        onOpenSettings = { vm.hubReturnKey = HubSettingsKey; onOpenSettings() },
-                        onOpenCalendar = { vm.hubReturnKey = HubCalendarKey; leagueFromMatch = null; matchFromLeague = null; vm.openCalendar(true) },
-                        onChildFocused = onChildFocused,
-                        onEntryHook = onEntryHook,
-                        contentStart = contentStart,
-                        restoreKey = vm.hubReturnKey,
-                        restoreAsk = hubFocusAsk,
-                    )
-                }
             }
-                }
-            }
+        }
         }
         if (showLanguage) {
             SportLanguageDialog(
@@ -352,32 +319,6 @@ internal fun sportDayLabel(dateMs: Long, tomorrow: String, yesterday: String): S
         now.plusDays(1) -> tomorrow
         now.minusDays(1) -> yesterday
         else -> date.format(DateTimeFormatter.ofPattern(DayPattern))
-    }
-}
-
-@Composable
-private fun TabButton(
-    text: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-) {
-    val focusRequester = remember { FocusRequester() }
-    Box(
-        modifier = Modifier
-            .focusRequester(focusRequester)
-            .onFocusChanged { if (it.hasFocus) onClick() }
-            .background(
-                color = if (selected) StageColors.Primary else StageColors.Surface,
-                shape = RoundedCornerShape(4.mpx)
-            )
-            .padding(12.mpx, 8.mpx),
-        contentAlignment = androidx.compose.foundation.layout.Alignment.Center
-    ) {
-        androidx.tv.material3.Text(
-            text = text,
-            style = androidx.tv.material3.MaterialTheme.typography.labelMedium,
-            color = if (selected) Color.White else Color.Gray,
-        )
     }
 }
 

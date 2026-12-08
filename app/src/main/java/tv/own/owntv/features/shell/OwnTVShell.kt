@@ -77,6 +77,7 @@ import tv.own.owntv.core.home.TrendingHomeItem
 import tv.own.owntv.features.series.SeriesScreen
 import tv.own.owntv.features.series.SeriesViewModel
 import tv.own.owntv.features.sport.SportsScreen
+import tv.own.owntv.features.sport.SportsReplaysScreen
 import tv.own.owntv.core.settings.RemoteShortcutAction
 import tv.own.owntv.core.settings.RemoteShortcutBindings
 import tv.own.owntv.player.MiniPlayer
@@ -1596,6 +1597,11 @@ fun OwnTVShell(
                                 .onFocusChanged { if (it.hasFocus) focusedLayer = ShellLayer.CONTENT },
                         )
 
+                        selectedSection == MainSection.SPORT_REPLAYS -> SportsReplaysScreen(
+                            viewModel = koinViewModel(),
+                            onReplaySelected = { replay -> scope.launch { if (liveVm.ensurePlayingByIdAsync(replay.id, false)) openFullscreen(MainSection.LIVE_TV) } },
+                        )
+
                         selectedSection == MainSection.MOVIES -> MoviesScreen(
                             onFullscreen = { openFullscreen() },
                             onChildFocused = { focusedLayer = ShellLayer.CONTENT },
@@ -2395,7 +2401,7 @@ fun OwnTVShell(
 private const val EPG_MATCH_TOAST_MS = 6_000L
 
 /** Sections already redrawn for Stage: they own the whole canvas and paint the Stage page. */
-private val StageSections = setOf(MainSection.SEARCH, MainSection.HOME, MainSection.LIVE_TV, MainSection.DVR, MainSection.EPG, MainSection.SPORT, MainSection.MOVIES, MainSection.SERIES, MainSection.JELLYFIN, MainSection.DOWNLOADS, MainSection.MORE, MainSection.SETTINGS)
+private val StageSections = setOf(MainSection.SEARCH, MainSection.HOME, MainSection.LIVE_TV, MainSection.DVR, MainSection.EPG, MainSection.SPORT, MainSection.SPORT_REPLAYS, MainSection.MOVIES, MainSection.SERIES, MainSection.JELLYFIN, MainSection.DOWNLOADS, MainSection.MORE, MainSection.SETTINGS)
 
 private val MainSection.emptyIcon: OwnTVIcon
     get() = when (this) {
@@ -2409,6 +2415,7 @@ private val MainSection.emptyIcon: OwnTVIcon
         MainSection.EPG -> OwnTVIcon.EPG
         MainSection.DVR -> OwnTVIcon.REC
         MainSection.SPORT -> OwnTVIcon.SPORT
+        MainSection.SPORT_REPLAYS -> OwnTVIcon.SPORT
         MainSection.SETTINGS -> OwnTVIcon.SETTINGS
         MainSection.MORE -> OwnTVIcon.MORE
     }
@@ -2449,12 +2456,12 @@ private fun railCategoriesFor(section: MainSection): List<RailCategory> = when (
         RailCategory("Movies", labelRes = tv.own.owntv.R.string.content_category_movies),
         RailCategory("Series", labelRes = tv.own.owntv.R.string.content_category_series),
     )
-    MainSection.SETTINGS, MainSection.MORE, MainSection.SPORT, MainSection.DVR, MainSection.JELLYFIN -> emptyList()
+    MainSection.SETTINGS, MainSection.MORE, MainSection.SPORT, MainSection.SPORT_REPLAYS, MainSection.DVR, MainSection.JELLYFIN -> emptyList()
 }
 
 @Composable
 private fun placeholderCount(section: MainSection): String = when (section) {
-    MainSection.SEARCH, MainSection.HOME, MainSection.EPG, MainSection.DVR, MainSection.SPORT, MainSection.JELLYFIN, MainSection.SETTINGS, MainSection.MORE -> ""
+    MainSection.SEARCH, MainSection.HOME, MainSection.EPG, MainSection.DVR, MainSection.SPORT, MainSection.SPORT_REPLAYS, MainSection.JELLYFIN, MainSection.SETTINGS, MainSection.MORE -> ""
     MainSection.LIVE_TV -> stringResource(R.string.content_zero_channels)
     MainSection.MOVIES -> stringResource(R.string.content_zero_movies)
     MainSection.SERIES -> stringResource(R.string.content_zero_series)

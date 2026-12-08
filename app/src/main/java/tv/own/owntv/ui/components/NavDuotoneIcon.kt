@@ -158,6 +158,16 @@ fun NavDuotoneIcon(
                 dot(50f, 34f, 4f, soft)
             }
 
+            MainSection.SPORT_REPLAYS -> {
+                drawPath(polyC(30f,20f, 70f,20f, 66f,50f, 50f,58f, 34f,50f), fill, style = stroke)
+                drawPath(poly(30f,20f, 70f,20f), fill, style = stroke)
+                arc(soft, 24f, 32f, 10f, 90f, 180f, thin) // left handle
+                arc(soft, 76f, 32f, 10f, 270f, 180f, thin) // right handle
+                drawPath(poly(50f,58f, 50f,72f), fill, style = stroke)
+                drawPath(poly(36f,80f, 64f,80f), fill, style = stroke)
+                dot(50f, 34f, 4f, soft)
+            }
+
             // ---- Jellyfin — a triangle within a triangle (DPTV v2.9.0) -----------
             MainSection.JELLYFIN -> {
                 drawPath(polyC(50f,16f, 84f,78f, 16f,78f), fill, style = stroke)
