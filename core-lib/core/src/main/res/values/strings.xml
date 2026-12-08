@@ -71,6 +71,8 @@
     <string name="common_nav_guide">TV Guide</string>
     <!-- Translators: Navigation label for the Sports hub (fixtures, live scores, standings). -->
     <string name="common_nav_sport">Sport</string>
+    <!-- Translators: Navigation label for sport replays (browsing archived sports matches). -->
+    <string name="common_nav_sport_replays">Sport Replays</string>
     <!-- Translators: Navigation item for the recorded programmes (digital video recorder). Keep it short. -->
     <string name="common_nav_dvr">DVR</string>
     <!-- Translators: The TV Guide place in the phone's bottom bar, a fifth of the screen wide. Keep it one short word if the full name is long (German: "Programm"). -->
