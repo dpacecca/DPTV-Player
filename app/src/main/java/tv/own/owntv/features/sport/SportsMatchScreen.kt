@@ -113,7 +113,7 @@ internal fun SportsMatchScreen(
     }
     val tabs = MatchTab.entries.filter {
         when (it) {
-            MatchTab.LINEUPS -> fixture.worldRugbyMatchId != null
+            MatchTab.LINEUPS -> fixture.lineupMatchId != null
             MatchTab.TABLE -> table != null
             MatchTab.BROADCASTS -> true
         }
