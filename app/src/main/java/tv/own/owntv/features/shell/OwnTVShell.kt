@@ -77,6 +77,7 @@ import tv.own.owntv.core.home.TrendingHomeItem
 import tv.own.owntv.features.series.SeriesScreen
 import tv.own.owntv.features.series.SeriesViewModel
 import tv.own.owntv.features.sport.SportsScreen
+import tv.own.owntv.features.sport.SportsReplaysScreen
 import tv.own.owntv.core.settings.RemoteShortcutAction
 import tv.own.owntv.core.settings.RemoteShortcutBindings
 import tv.own.owntv.player.MiniPlayer
@@ -1596,6 +1597,19 @@ fun OwnTVShell(
                                 .onFocusChanged { if (it.hasFocus) focusedLayer = ShellLayer.CONTENT },
                         )
 
+                        selectedSection == MainSection.SPORT_REPLAYS -> SportsReplaysScreen(
+                            onChildFocused = { focusedLayer = ShellLayer.CONTENT },
+                            active = playerMode == PlayerMode.NONE,
+                            previewEnabled = playerMode == PlayerMode.NONE,
+                            restoreFocus = restoreFocus,
+                            onRestored = { restoreFocus = false },
+                            onContentScrolled = { contentScrolled = it },
+                            contentStart = if (navStyle == tv.own.owntv.core.settings.SettingsRepository.NavStyle.DOCKED) 64.mpx else 150.mpx,
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .onFocusChanged { if (it.hasFocus) focusedLayer = ShellLayer.CONTENT },
+                        )
+
                         selectedSection == MainSection.MOVIES -> MoviesScreen(
                             onFullscreen = { openFullscreen() },
                             onChildFocused = { focusedLayer = ShellLayer.CONTENT },
@@ -2395,7 +2409,7 @@ fun OwnTVShell(
 private const val EPG_MATCH_TOAST_MS = 6_000L
 
 /** Sections already redrawn for Stage: they own the whole canvas and paint the Stage page. */
-private val StageSections = setOf(MainSection.SEARCH, MainSection.HOME, MainSection.LIVE_TV, MainSection.DVR, MainSection.EPG, MainSection.SPORT, MainSection.MOVIES, MainSection.SERIES, MainSection.JELLYFIN, MainSection.DOWNLOADS, MainSection.MORE, MainSection.SETTINGS)
+private val StageSections = setOf(MainSection.SEARCH, MainSection.HOME, MainSection.LIVE_TV, MainSection.DVR, MainSection.EPG, MainSection.SPORT, MainSection.SPORT_REPLAYS, MainSection.MOVIES, MainSection.SERIES, MainSection.JELLYFIN, MainSection.DOWNLOADS, MainSection.MORE, MainSection.SETTINGS)
 
 private val MainSection.emptyIcon: OwnTVIcon
     get() = when (this) {
@@ -2409,6 +2423,7 @@ private val MainSection.emptyIcon: OwnTVIcon
         MainSection.EPG -> OwnTVIcon.EPG
         MainSection.DVR -> OwnTVIcon.REC
         MainSection.SPORT -> OwnTVIcon.SPORT
+        MainSection.SPORT_REPLAYS -> OwnTVIcon.SPORT
         MainSection.SETTINGS -> OwnTVIcon.SETTINGS
         MainSection.MORE -> OwnTVIcon.MORE
     }
