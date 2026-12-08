@@ -112,7 +112,7 @@ class UpdateManager(
                     val version = o.optString("tag_name").removePrefix("v").takeIf { it.isNotBlank() }
                         ?: throw InvalidReleaseResponseException()
                     val isPrerelease = o.optBoolean("prerelease", false)
-                    val currentIsPrerelease = currentVersion.contains("-") || currentVersion.contains("b") || currentVersion.contains("rc")
+                    val currentIsPrerelease = isVersionPrerelease(currentVersion)
 
                     // Skip prerelease updates unless current version is also prerelease
                     if (isPrerelease && !currentIsPrerelease) {
@@ -313,6 +313,15 @@ class UpdateManager(
             val a = r.getOrElse(i) { 0 }
             val b = l.getOrElse(i) { 0 }
             if (a != b) return a > b
+        }
+        return false
+    }
+
+    private fun isVersionPrerelease(version: String): Boolean {
+        for (i in version.indices) {
+            val c = version[i]
+            if (c == '-' || c == 'b') return true
+            if (c == 'r' && i + 1 < version.length && version[i + 1] == 'c') return true
         }
         return false
     }
