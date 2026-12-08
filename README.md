@@ -28,26 +28,28 @@
 </p>
 
 ---
-DPTV-Player is a native **Android TV** app for **live TV and sports**, built with Kotlin and Jetpack
-Compose for TV. Its **Sports Hub** shows ESPN fixtures, scores, standings and tables for 106 leagues (including Rugby Union and Rugby League)
-and matches every fixture against **your own live channels** — names and guide text, both teams
-required — so one tap starts playback. It runs **two playback engines** — libmpv (FFmpeg) for the
-widest compatibility, ExoPlayer (Media3) for near-instant Live TV — and it is a *player only*: you
-bring your own **Xtream** login, **M3U** playlist (URL or a local file) or **Stalker/Ministra**
-portal.
+DPTV-Player is a native **Android TV** app for **live TV and sports**, built with Kotlin and Jetpack Compose for TV. It provides a complete entertainment platform with **live TV streaming**, an **ESPN-powered Sports Hub** showing fixtures, scores and standings for 100+ leagues, and an on-demand **Sports Replays** section with 15+ sports from Tribe API and ESPN sources. Features include **real-time fixture-to-channel matching**, **TV guide with catch-up**, **DRM support** (Widevine), and **24/7 replay browsing** with watch history and favorites. It runs **two playback engines** — libmpv (FFmpeg) for maximum codec/HDR support and ExoPlayer (Media3) for instant-start Live TV — and is a *player-only app*: you bring your own **Xtream**, **M3U** playlist (URL or local file), or **Stalker/Ministra** portal.
 
-> ⚠️ DPTV-Player ships **no** channels, playlists, subscriptions or streams. You are responsible for the
-> sources you add.
+> ⚠️ DPTV-Player ships **no** channels, playlists, subscriptions or streams. You are responsible for the sources you add.
 
-Open source, GPLv3. Forked from [OwnTV](https://github.com/ahXN00/OwnTV) — thanks for the shoulders.
-**Android TV only** — leanback launcher, D-pad first.
+Open source, GPLv3. **Android TV only** — leanback launcher, D-pad optimized.
 
 ---
 
 ## ✨ Features
 
-### 🏟️ Sports Hub
-- **81 leagues** (ESPN catalogue, 16 active by default) with an Add-leagues picker
+### 🏟️ Sports Replays
+- **15+ sports** (Tribe API + ESPN fallback) — Soccer, NFL, NBA, MLB, Cricket, Rugby Union/League, Hockey, UFC, WWE, F1, F2, MotoGP
+- **Watch history & progress resume** — continue from where you stopped
+- **Favorites system** — mark replays to watch later
+- **Smart recommendations** — based on your viewing history
+- **Sport & league filtering** — browse by competition
+- **Search functionality** — find replays by team or player names
+- **Reorderable sports carousel** — customize your preferred sport order
+- **24-hour intelligent caching** — faster browsing, minimal API calls
+
+### 🏟️ Live Sports Hub
+- **100+ ESPN leagues** with an Add-leagues picker
 - **Live / Upcoming / Past tabs** and a Favourites rail (active leagues, followed teams and athletes)
 - **Fixture → channel matching** across channel names and guide text, with a language filter
   (exact event channels always pass); single-sport views for tennis, Formula 1 and more
@@ -137,19 +139,18 @@ live-TV-and-sports positioning and match the existing code style. Agent rules li
 [AGENTS.md](AGENTS.md); the docs map is at [docs/INDEX.md](docs/INDEX.md).
 
 <!-- i18n-contribution:start -->
-## Help translate OwnTV
+## Help translate DPTV-Player
 
-If your language is already available, contribute interface translations across OwnTV's six Android resource components on [Hosted Weblate](https://hosted.weblate.org/projects/owntv/). If it is not listed, [open a language request ticket](https://github.com/ahXN00/OwnTV/issues/new?template=feature_request.yml&title=%5BLanguage%5D%20Add%20) first. A maintainer will review the request, register the locale, and prepare its base translation files on Hosted Weblate. Once the language appears on Hosted Weblate, you can start translating it there. The strings themselves live in [OwnTV's core library repository](https://github.com/ahXN00/OwnTV_Core), together with the language contributor guide covering identifiers, validation, and promotion policy.
+If your language is already available, contribute interface translations on [Hosted Weblate](https://hosted.weblate.org/engage/owntv/). If it is not listed, please open an issue to request a new language. Translations help make DPTV-Player accessible to more users worldwide.
 <!-- i18n-contribution:end -->
 
-## 🙏 Credits
+## 🙏 Credits & Acknowledgments
 
 <img src="extras/partner-logos/Weblate_logo.svg" alt="Weblate" width="200">
 
 DPTV-Player speaks 25 languages through translations made on
 [**Weblate**](https://weblate.org/), which hosts the project free of charge for libre software.
-Thank you to Weblate and to every translator. (Strings live upstream — translation happens on the
-OwnTV project and merges down.)
+Thank you to Weblate and to every translator.
 
 <img src="extras/partner-logos/tmdb_logo.svg" alt="TMDB" width="200">
 
@@ -162,8 +163,9 @@ Subtitle search & download is powered by [OpenSubtitles.com](https://www.opensub
 **This product uses the OpenSubtitles API but is not endorsed or certified by OpenSubtitles.** You sign
 in with your own OpenSubtitles account and are subject to their terms and download quotas.
 
-Forked from **[OwnTV](https://github.com/ahXN00/OwnTV)** — database, sync, parsers, player engines
-and the design system come from there.
+**Tribe Sports API** provides on-demand sports replay data for 15+ sports globally.
+
+**DPTV-Player** is built on the foundation of **[OwnTV](https://github.com/ahXN00/OwnTV)** — thanks for the shoulders. The core database, player engines, and many features originate from that project. DPTV-Player extends this foundation with dedicated Sports Replays functionality and an independent feature roadmap.
 
 ### ▶️ Playback engines
 
@@ -174,15 +176,12 @@ and the design system come from there.
 
 ## ⚖️ Legal
 
-DPTV-Player is a media **player** only. It ships with no channels, playlists, subscriptions, or content, and
-does not endorse or facilitate access to unauthorized streams. Users are solely responsible for the
-sources they add and for complying with the laws and rights that apply to them.
+DPTV-Player is a media **player and browser** only. It ships with no channels, playlists, subscriptions, replay content, or streams. The app does not endorse or facilitate access to unauthorized content. Users are solely responsible for ensuring all sources they add are legal in their jurisdiction and for complying with applicable copyright and licensing laws.
 
 ## 📄 License
 
-Released under the **GNU General Public License v3.0 (GPLv3)** — see [LICENSE](LICENSE). Derived from
-GPLv3 code by the OwnTV authors.
+Released under the **GNU General Public License v3.0 (GPLv3)** — see [LICENSE](LICENSE).
 
 ---
 
-<sub>DPTV-Player — live TV and sports for Android TV. Built with the help of AI.</sub>
+<sub>DPTV-Player — live TV and sports for Android TV. Open source, GPLv3.</sub>
