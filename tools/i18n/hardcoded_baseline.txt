@@ -80,6 +80,109 @@
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	type
 1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.mens
 1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.womens
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	\0
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	formula
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	ice_hockey
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	,
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	last_watched_replay_id
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	last_watched_sport
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	recent_searches
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	watched_sports_count
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	All
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	Cancel
+2	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	Customize Sports Order
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	Failed to load replays
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	HH:mm
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	Loading replays...
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	MMM d, yyyy
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	My Sports
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	No replays available
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	Refresh
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	Reset
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	Save
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	Select a sport
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	Sports Replays
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	Updated: ${formatTime(lastFetchTime!!)}
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	_
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	▲
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	▼
+3	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	\0
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	AMERICAN_FOOTBALL
+15	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	All
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	BASEBALL
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	BASKETBALL
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Big Bash
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Bundesliga
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	CRICKET
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Challenge Cup
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Champions Cup
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Champions League
+2	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Classic Races
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	County Cricket
+3	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Current Season
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Euro
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Europa League
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Featherweight
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Formula 1 World Championship
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Heavyweight
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	ICE_HOCKEY
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	IPL
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	International
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	La Liga
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Light Heavyweight
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Lightweight
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Ligue 1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	MLB Playoffs
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	MLB Regular Season
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	MMA
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	MOTORSPORT
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Middleweight
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Moto2
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Moto3
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	MotoGP
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	NBA Finals
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	NBA Playoffs
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	NBA Regular Season
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	NFL Playoffs
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	NFL Regular Season
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	NHL
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	NRL
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	NXT
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	ODI
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	OTHER
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Premier League
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Premiership
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Premium Live Events
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	RUGBY_LEAGUE
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	RUGBY_UNION
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Raw
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	SOCCER
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Serie A
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	SmackDown
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Stanley Cup
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Super Bowl
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Super League
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	T20I
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Test
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Top 14
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	United Rugby Championship
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	Welterweight
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	World Cup
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	World Rugby
+2	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	World Series
+4	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	cricket
+4	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	formula1
+3	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	formula2
+4	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	hockey
+4	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	mlb
+3	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	motogp
+4	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	nba
+4	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	nfl
+4	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	rugby_league
+4	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	rugby_union
+5	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	soccer
+4	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	ufc
+4	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	wwe
 1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	round
 1	app/src/main/java/tv/own/owntv/ui/components/ColorPicker.kt	#%06X
 1	app/src/main/java/tv/own/owntv/ui/components/TextInputDialog.kt	\0
