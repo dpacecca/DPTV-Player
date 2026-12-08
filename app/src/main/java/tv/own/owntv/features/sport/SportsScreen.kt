@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -369,7 +370,7 @@ private fun TabButton(
                 shape = RoundedCornerShape(4.mpx)
             )
             .padding(12.mpx, 8.mpx),
-        contentAlignment = androidx.compose.foundation.layout.Alignment.Center
+        contentAlignment = Alignment.Center
     ) {
         androidx.tv.material3.Text(
             text = text,
