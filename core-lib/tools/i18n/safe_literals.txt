@@ -3698,6 +3698,7 @@
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	timeshift_resume_mode
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	timeshift_window_minutes
 1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	tmdb_api_key
+1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	track_watch_history
 1	technical	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	tunneled_playback
 1	technical	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	tunneling_failed
 1	technical	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	ui_language
@@ -6398,9 +6399,3 @@
 1	log	player-core/src/main/java/tv/own/owntv/player/VolumeBoost.kt	volume boost failed: ${it.javaClass.simpleName}
 1	log	player-core/src/main/java/tv/own/owntv/player/VolumeBoost.kt	volume boost unavailable: ${it.javaClass.simpleName}
 1	log	player-core/src/main/java/tv/own/owntv/player/ZapTiming.kt	(zap key press to first frame ${it}ms)
-1	preference-key	core/src/main/java/tv/own/owntv/core/settings/SettingsRepository.kt	track_watch_history
-'prerelease' technical
-'-' technical
-'b' technical
-'rc' technical
-1	technical	core-lib/core/src/main/java/tv/own/owntv/core/update/UpdateManager.kt	prerelease
