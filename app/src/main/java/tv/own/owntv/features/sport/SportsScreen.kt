@@ -236,6 +236,8 @@ fun SportsScreen(
                 }
             }
         }
+        }
+            }
         if (showLanguage) {
             SportLanguageDialog(
                 selected = preferredLanguages,
@@ -245,8 +247,6 @@ fun SportsScreen(
                     vm.markLanguageAsked()
                 },
             )
-        }
-        }
         }
     }
 }
