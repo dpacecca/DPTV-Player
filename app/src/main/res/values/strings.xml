@@ -434,16 +434,4 @@
     <string name="sport_replays_move_up">Move Up</string>
     <string name="sport_replays_move_down">Move Down</string>
     <string name="sport_replays_customize_order">Customize Order</string>
-    <string name="sport_replays_all">All</string>
-    <string name="sport_replays_loading">Loading replays…</string>
-    <string name="sport_replays_error">Failed to load replays</string>
-    <string name="sport_replays_empty">No replays available</string>
-    <string name="sport_replays_select_sport">Select a sport</string>
-    <string name="sport_replays_refresh">Refresh</string>
-    <string name="sport_replays_updated">Updated: %1$s</string>
-    <string name="sport_replays_vs">vs</string>
-    <string name="sport_replays_quality_duration">%1$s • %2$s</string>
-    <!-- Date/time format for replays -->
-    <string name="sport_replays_date_format">MMM d, yyyy</string>
-    <string name="sport_replays_time_format">HH:mm</string>
 </resources>
