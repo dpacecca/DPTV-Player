@@ -13,14 +13,14 @@ import org.json.JSONObject
 import tv.own.owntv.R
 
 /**
- * Multi-source sports replays aggregator supporting 15+ sports:
- * - Rugby (Tribe API): rugby union, rugby league
+ * Unified sports replays aggregator powered by Tribe API (cdnapi.tribesportsapp.com).
+ * Fetches past match replays for 15+ sports using Tribe as the single source:
+ * - Team sports: Soccer, NFL, NBA, MLB, Cricket, Hockey
+ * - Rugby: Rugby Union, Rugby League
  * - Combat sports: UFC, WWE
  * - Formula racing: F1, F2, MotoGP
- * - Team sports: NFL, NBA, MLB, Soccer, Cricket, Hockey
  *
- * Sources aggregate replays from public APIs, sport-specific platforms,
- * and streaming services. Replays cached for 24 hours.
+ * All sports query Tribe API channels/slugs. Replays cached for 24 hours.
  */
 class SportsReplaysApi(
     private val client: OkHttpClient,
@@ -34,24 +34,24 @@ class SportsReplaysApi(
         val id: String = UUID.randomUUID().toString(),
         val title: String,
         val description: String = "",
-        val sport: String, // e.g., "football", "tennis", "mma"
-        val league: String? = null, // e.g., "Premier League"
+        val sport: String,
+        val league: String? = null,
         val homeTeam: String? = null,
         val awayTeam: String? = null,
-        val date: Long, // epoch millis
-        val duration: Int = 0, // minutes
+        val date: Long,
+        val duration: Int = 0,
         val sources: List<ReplaySource> = emptyList(),
         val thumbnail: String? = null,
-        val quality: String = "720p", // 480p, 720p, 1080p
+        val quality: String = "720p",
         val language: String = "en",
     )
 
     data class ReplaySource(
         val id: String,
-        val name: String, // e.g., "DLHD", "YouTube", "Sport-Video"
+        val name: String,
         val url: String,
-        val type: String = "stream", // "stream", "torrent", "magnet"
-        val availability: String = "available", // "available", "expired", "geo-blocked"
+        val type: String = "stream",
+        val availability: String = "available",
     )
 
     // Public API: fetch replays by sport from Tribe API
@@ -66,32 +66,11 @@ class SportsReplaysApi(
             return@withContext cached.second
         }
 
-        val replays = fetchFromTribeApi(sport, league, days)
+        val replays = fetchTribeReplays(sport, league, days)
             .sortedByDescending { it.date }
 
         replayCache[cacheKey] = System.currentTimeMillis() to replays
         replays
-    }
-
-    private suspend fun fetchFromTribeApi(
-        sport: String,
-        league: String?,
-        days: Int,
-    ): List<ReplayMatch> = withContext(Dispatchers.IO) {
-        try {
-            val replays = mutableListOf<ReplayMatch>()
-
-            // Source-specific fetchers
-            replays.addAll(fetchTribeReplays(sport, league, days))
-            replays.addAll(fetchDLHDReplays(sport, league, days))
-            replays.addAll(fetchNowSportsReplays(sport, league, days))
-            replays.addAll(fetchSportVideoReplays(sport, league, days))
-
-            // Deduplicate and sort
-            replays.distinctBy { "${it.title}:${it.date}" }.sortedByDescending { it.date }
-        } catch (e: Exception) {
-            emptyList()
-        }
     }
 
     private suspend fun fetchTribeReplays(
@@ -100,25 +79,25 @@ class SportsReplaysApi(
         days: Int,
     ): List<ReplayMatch> = withContext(Dispatchers.IO) {
         try {
-            // Tribe API for rugby sports
             val tribeLeagues = getTribeLeaguesForSport(sport)
             val replays = mutableListOf<ReplayMatch>()
 
             for (tribeLeague in tribeLeagues) {
                 try {
                     val scoreboard = tribeApi.scoreboard(tribeLeague)
+
                     for (fixture in scoreboard.fixtures) {
                         if (fixture.state == FixtureState.FINISHED) {
                             replays.add(
                                 ReplayMatch(
                                     title = "${fixture.home?.name} vs ${fixture.away?.name}",
-                                    description = fixture.round ?: "",
+                                    description = fixture.round ?: fixture.tournament ?: "",
                                     sport = sport,
                                     league = tribeLeague.name,
                                     homeTeam = fixture.home?.name,
                                     awayTeam = fixture.away?.name,
                                     date = fixture.dateMs,
-                                    duration = 90,
+                                    duration = getDefaultDurationForSport(sport),
                                     sources = listOf(
                                         ReplaySource(
                                             id = "tribe_${fixture.id}",
@@ -136,94 +115,70 @@ class SportsReplaysApi(
                         }
                     }
                 } catch (e: Exception) {
-                    // Continue to next league
+                    // Continue to next league if one fails
                 }
             }
-            replays
+
+            replays.distinctBy { "${it.title}:${it.date}" }
         } catch (e: Exception) {
             emptyList()
         }
     }
 
-    private suspend fun fetchDLHDReplays(
-        sport: String,
-        league: String?,
-        days: Int,
-    ): List<ReplayMatch> = withContext(Dispatchers.IO) {
-        try {
-            // DLHD aggregator supports: NFL, NBA, MLB, Soccer, Hockey, Rugby, Cricket
-            val replays = mutableListOf<ReplayMatch>()
-
-            // Framework for DLHD API integration (placeholder)
-            if (sport.lowercase() in listOf("nfl", "nba", "mlb", "soccer", "hockey", "cricket")) {
-                // Real implementation would fetch from DLHD API
-                // https://dlhd.sx or similar aggregator endpoints
-            }
-            replays
-        } catch (e: Exception) {
-            emptyList()
-        }
-    }
-
-    private suspend fun fetchNowSportsReplays(
-        sport: String,
-        league: String?,
-        days: Int,
-    ): List<ReplayMatch> = withContext(Dispatchers.IO) {
-        try {
-            // NowSports aggregator for multi-sport content
-            val replays = mutableListOf<ReplayMatch>()
-
-            // Framework for NowSports API integration (placeholder)
-            if (sport.lowercase() in listOf("nfl", "nba", "mlb", "soccer", "hockey", "rugby", "cricket")) {
-                // Real implementation would fetch from NowSports API
-            }
-            replays
-        } catch (e: Exception) {
-            emptyList()
-        }
-    }
-
-    private suspend fun fetchSportVideoReplays(
-        sport: String,
-        league: String?,
-        days: Int,
-    ): List<ReplayMatch> = withContext(Dispatchers.IO) {
-        try {
-            // Sport-Video aggregator for F1, MotoGP, UFC, WWE
-            val replays = mutableListOf<ReplayMatch>()
-
-            // Framework for Sport-Video API integration (placeholder)
-            when (sport.lowercase()) {
-                "formula1", "f1" -> {
-                    // Formula 1 replays - integrate with F1 official API or Sport-Video
-                }
-                "formula2", "f2" -> {
-                    // Formula 2 replays
-                }
-                "motogp", "moto_gp" -> {
-                    // MotoGP replays
-                }
-                "ufc" -> {
-                    // UFC replays - integrate with UFC API or Sport-Video
-                }
-                "wwe" -> {
-                    // WWE replays - integrate with WWE API or Sport-Video
-                }
-            }
-            replays
-        } catch (e: Exception) {
-            emptyList()
-        }
-    }
-
+    /**
+     * Map all sports to Tribe API leagues/channels.
+     * Currently configured for rugby; other sports need Tribe API slugs from user.
+     */
     private fun getTribeLeaguesForSport(sport: String): List<SportLeague> {
         return SportsLeagues.filter { league ->
             league.source == LeagueSource.TRIBE && when (sport.lowercase()) {
-                "rugby", "rugby_union", "rugby-union" -> league.id.contains("rugby", ignoreCase = true)
-                "rugby_league", "rugby-league" -> league.id.contains("league", ignoreCase = true)
+                // Rugby sports (working via Tribe)
+                "rugby", "rugby_union", "rugby-union" -> {
+                    league.id.contains("rugby", ignoreCase = true) &&
+                    !league.id.contains("league", ignoreCase = true)
+                }
+                "rugby_league", "rugby-league" -> {
+                    league.id.contains("league", ignoreCase = true)
+                }
+
+                // TODO: Add Tribe API slugs for these sports
+                // Need to provide: Tribe channel slugs / league identifiers
+                "soccer", "football" -> false
+                "nfl", "american_football" -> false
+                "nba", "basketball" -> false
+                "mlb", "baseball" -> false
+                "cricket" -> false
+                "hockey", "nhl", "ice_hockey" -> false
+                "ufc" -> false
+                "wwe" -> false
+                "formula1", "f1" -> false
+                "formula2", "f2" -> false
+                "motogp", "moto_gp" -> false
+
                 else -> false
             }
+        }
+    }
+
+    /**
+     * Default match duration in minutes for each sport.
+     * Used when Tribe API doesn't provide explicit duration.
+     */
+    private fun getDefaultDurationForSport(sport: String): Int {
+        return when (sport.lowercase()) {
+            "rugby", "rugby_union", "rugby-union", "rugby_league", "rugby-league" -> 90
+            "nfl", "american_football" -> 180
+            "nba", "basketball" -> 150
+            "mlb", "baseball" -> 180
+            "soccer", "football" -> 95
+            "cricket" -> 300
+            "hockey", "nhl", "ice_hockey" -> 150
+            "ufc" -> 150
+            "wwe" -> 180
+            "formula1", "f1" -> 150
+            "formula2", "f2" -> 120
+            "motogp", "moto_gp" -> 120
+            else -> 120
         }
     }
 

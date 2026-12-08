@@ -15,32 +15,42 @@
 
 ## Unreleased
 
-## v3.0.0b1 — Beta (Sports Replays with Carousel)
+## v3.0.0b1 — Beta (Sports Replays + Carousel, Tribe-powered)
 
 ### ✨ New features
-- **Sports Replays hub — Browse 15+ sports** (rugby union, rugby league, UFC, WWE, F1, F2, MotoGP, NFL, NBA, MLB, Soccer, Cricket, Hockey)
+- **Sports Replays hub — Browse 15+ sports** (all via unified Tribe API)
+  - Rugby: Rugby Union, Rugby League ✅ (working)
+  - Team Sports: Soccer, NFL, NBA, MLB, Cricket, Hockey (framework ready)
+  - Combat Sports: UFC, WWE (framework ready)
+  - Formula Racing: F1, F2, MotoGP (framework ready)
 - **Sports carousel with reorderable lanes** (drag ▲▼ to customize order)
-- **Multi-source aggregation** (Tribe API working, DLHD/NowSports/Sport-Video framework ready)
+- **Unified Tribe API aggregation** (single source for all sports)
 - **Sport and league filtering** (13+ leagues per sport)
 - **Replay browsing** (teams, dates, duration, quality, sources)
 - **Customize sports order dialog** (Reset/Cancel/Save buttons)
 - **24-hour intelligent caching** (minimize API calls)
-- **Deduplication** (title + date matching across sources)
-- **Full i18n** (English, German translations, 35+ new strings)
+- **Deduplication** (title + date matching)
+- **Full i18n** (English only, 43+ new strings)
 
 ### 🎨 UI/UX
-- Horizontal carousel of sports (popular-first ordering)
+- Horizontal carousel of sports (popular-first ordering: Soccer, NFL, NBA, MLB...)
 - Settings button (⚙) to open customization
 - Move up/down controls in dialog (▲▼)
 - Real-time sport selection from carousel
 - TV-optimized focus & navigation
 
-### 📝 Beta notes
-- Sports Replays v1.0 framework supports all MediaFusion sports
-- Carousel persists custom order (TODO: save to SportsPrefs/DataStore)
-- Tribe API provides working rugby replays; other sports use framework stubs
-- Feedback, API endpoint suggestions, and PR contributions welcome
-- Next: Search replays by team/player, replay history, favorites, persistence
+### 🔧 Architecture
+- `fetchTribeReplays()` — Unified Tribe API querying for all sports
+- `getTribeLeaguesForSport()` — Maps sports to Tribe channels/slugs
+- `getDefaultDurationForSport()` — Sport-specific replay durations
+- Modular design ready for Tribe API slugs integration
+
+### 📝 Beta notes & Next Steps
+- **Status:** Tribe API framework complete; rugby replays working ✅
+- **Need from user:** Tribe API channel slugs/identifiers for each sport (see TODOs in code)
+- **Example format needed:** `soccer-premier-league`, `nfl-regular-season`, etc.
+- **Persistence:** Custom sport order not yet saved (TODO: integrate with SportsPrefs)
+- **Coming soon:** Team/player search, replay history, favorites, real API integrations
 
 ## Unreleased
 
