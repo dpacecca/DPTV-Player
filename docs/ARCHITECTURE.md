@@ -5,11 +5,11 @@
 
 ## Repos und Ordner
 
-- Repo-Root = diese App (DPTV-Player-Fork), eigenes Repo
-  `https://github.com/dpacecca/DPTV-Player`. Lokale Sicherungen
+- Repo-Root = diese App (DPTVPlayer-Fork), eigenes Repo
+  `https://github.com/dpacecca/DPTVPlayer`. Lokale Sicherungen
   `backup/pre-migration`, `backup/handoff-fa451b2b`.
 - `OwnTV_Core-main/` — Core-Fork, eigenes Repo
-  `https://github.com/dpacecca/DPTV-Player`, Stand Tag `core-1.0.70` —
+  `https://github.com/dpacecca/DPTVPlayer`, Stand Tag `core-1.0.70` —
   identisch zum App-Pin `owntvCore` in `gradle/libs.versions.toml:82`.
   Composite-Build via `owntv.corePath`, daher kein Publish nötig.
 - Upstream-Referenz: `ahXN00/OwnTV` (App), `ahXN00/OwnTV_Core` (Core),

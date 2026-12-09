@@ -6,11 +6,11 @@ import { cache } from './routes.js';
 import { XcError, playerApi } from './xc.js';
 
 /**
- * Movies and TV series from DPTV-Server (Xtream VOD), for the page's Movies and Series tabs.
+ * Movies and TV series from DPTVServer (Xtream VOD), for the page's Movies and Series tabs.
  *
- * - Catalogues: the playlist's categories and titles; for films also DPTV-Server's smart categories
+ * - Catalogues: the playlist's categories and titles; for films also DPTVServer's smart categories
  *   (Trending, New releases, genres, decades) and its "Title (year)" name with duplicate copies folded into
- *   one tile, as DPTV-Player on the TV shows them.
+ *   one tile, as DPTVPlayer on the TV shows them.
  * - Playback: the file relayed byte for byte with Range (seeking), so the browser plays .mp4 / .webm / most
  *   .mkv itself; or, when it can't (an .avi, Dolby/DTS audio Chrome can't decode, an unusual container),
  *   remuxed on the fly by ffmpeg into fragmented MP4 with the picture copied as is and the sound made AAC -
@@ -227,14 +227,14 @@ export function vodRouter(sessions) {
       const [cats, streams, smart] = await Promise.all([
         playerApi(req.login, { action: 'get_vod_categories' }, { timeoutMs: 60_000 }),
         playerApi(req.login, { action: 'get_vod_streams' }, { timeoutMs: 120_000 }),
-        // Only DPTV-Server has these; any other server (or an older one) simply has none.
+        // Only DPTVServer has these; any other server (or an older one) simply has none.
         playerApi(req.login, { action: 'dptv_smart_categories' }, { timeoutMs: 60_000 }).catch(() => null),
       ]);
       return buildMovies(cats, streams, smart);
     }));
   }));
 
-  /** A film's details from the provider, when the server passes get_vod_info on (DPTV-Server does not yet). */
+  /** A film's details from the provider, when the server passes get_vod_info on (DPTVServer does not yet). */
   router.get('/movies/:id/info', wrap(async (req, res) => {
     if (!ID.test(req.params.id)) throw new XcError(400, 'Unknown title');
     res.json(await infoCache(`i|${loginKey(req.login)}|${req.params.id}`, async () => {

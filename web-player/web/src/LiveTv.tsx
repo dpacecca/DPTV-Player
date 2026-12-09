@@ -18,7 +18,7 @@ export type RecordActions = {
 };
 
 /**
- * Live TV, laid out like DPTV-Player's Live TV on Android (v2): the video and what's on at the top, the
+ * Live TV, laid out like DPTVPlayer's Live TV on Android (v2): the video and what's on at the top, the
  * day chips, then the guide; the categories run the full height on the left. Click a channel or programme to preview the channel (and see the programme, with Record);
  * double-click it, or the video, for full screen.
  */

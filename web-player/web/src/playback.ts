@@ -1,6 +1,6 @@
 /**
  * Playback settings that belong to this browser (a phone on 4G wants a different buffer from a desktop on
- * cable), and the stream-detail chips the player shows, built the way DPTV-Player's are on the TV.
+ * cable), and the stream-detail chips the player shows, built the way DPTVPlayer's are on the TV.
  */
 
 /** How much the live player keeps in hand before it plays, and how far behind live it may fall. */

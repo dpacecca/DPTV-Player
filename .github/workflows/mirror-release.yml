@@ -69,6 +69,6 @@ jobs:
           else
             # No --target: the tag is created on that repository's default branch.
             gh release create "$TAG" dist/*.apk --repo "$TARGET" \
-              --title "DPTV-Player $TAG" --notes-file dist/RELEASE_NOTES.md --latest
+              --title "DPTVPlayer $TAG" --notes-file dist/RELEASE_NOTES.md --latest
           fi
           echo "Published: https://github.com/$TARGET/releases/tag/$TAG"

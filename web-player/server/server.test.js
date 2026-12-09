@@ -46,7 +46,7 @@ test('server address and short epg', () => {
   assert.deepEqual(e, { title: 'Héllo', description: '', start: 10_000, stop: 20_000 });
 });
 
-// --- against a fake DPTV-Server ------------------------------------------------------------------------
+// --- against a fake DPTVServer ------------------------------------------------------------------------
 
 let fake;
 let app;
@@ -73,7 +73,7 @@ before(async () => {
       const now = Date.now();
       return res.end(`<tv><programme channel="sky1" start="${t(now - 600_000)}" stop="${t(now + 600_000)}"><title>Rugby</title></programme></tv>`);
     }
-    // DPTV-Server redirects a stream to the provider; the provider sends TS.
+    // DPTVServer redirects a stream to the provider; the provider sends TS.
     if (url.pathname === '/live/damian/pw/7.ts') { res.writeHead(302, { Location: '/provider/7.ts' }); return res.end(); }
     if (url.pathname === '/provider/7.ts') { res.writeHead(200, { 'Content-Type': 'video/mp2t' }); return res.end(Buffer.alloc(376, 0x47)); }
     if (url.pathname === '/live/damian/pw/8.ts') { res.writeHead(511); return res.end(); }

@@ -1,14 +1,14 @@
-# AGENTS.md — DPTV-Player Core
+# AGENTS.md — DPTVPlayer Core
 
 > **Single entry point for any agent working in this repository.** Read it first, then open the doc
 > you need. The deep dives live in [`docs/`](docs/) and in the **app** repo
-> (`DPTV-Player`, which is where Live TV and the Sports Hub are documented).
+> (`DPTVPlayer`, which is where Live TV and the Sports Hub are documented).
 
 ---
 
 ## 1. What this repository is
 
-**DPTV-Player Core** is the headless half of DPTV-Player — a fork of
+**DPTVPlayer Core** is the headless half of DPTVPlayer — a fork of
 [OwnTV Core](https://github.com/ahXN00/OwnTV_Core). It holds everything that is **not a screen**:
 
 - the Room database and the full migration chain,
@@ -33,7 +33,7 @@ Two Android libraries, published together as one version:
 
 ## 2. How the app uses it
 
-The **`DPTV-Player`** app repo depends on this library as a **pinned Maven artifact**
+The **`DPTVPlayer`** app repo depends on this library as a **pinned Maven artifact**
 (`tv.own.owntv:core` / `:player-core`). Core is published to its own public Maven repo
 (`core-lib/ (built in-tree)`, the `gh-pages` branch of this repo).
 
@@ -116,8 +116,8 @@ player-core/src/main/java/tv/own/owntv/player/
 ```
 
 The **live + player-core** internals are documented in the app repo:
-[`docs/LIVE_TV.md`](https://github.com/dpacecca/DPTV-Player/blob/main/docs/LIVE_TV.md) and
-[`docs/PLAYBACK_ENGINES.md`](https://github.com/dpacecca/DPTV-Player/blob/main/docs/PLAYBACK_ENGINES.md).
+[`docs/LIVE_TV.md`](https://github.com/dpacecca/DPTVPlayer/blob/main/docs/LIVE_TV.md) and
+[`docs/PLAYBACK_ENGINES.md`](https://github.com/dpacecca/DPTVPlayer/blob/main/docs/PLAYBACK_ENGINES.md).
 
 ---
 

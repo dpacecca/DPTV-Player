@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 /**
- * Which DPTV-Server login each single-sign-on person uses, by the provider's subject id. Kept in the data
+ * Which DPTVServer login each single-sign-on person uses, by the provider's subject id. Kept in the data
  * folder, each login sealed with the session key (the file alone gives nothing away).
  */
 export function createLinkStore(dataDir, sessions) {

@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="docs/brand/dptv-logo-light.png">
-    <img src="docs/brand/dptv-logo.png" alt="DPTV-Player" width="360">
+    <img src="docs/brand/dptv-logo.png" alt="DPTVPlayer" width="360">
   </picture>
 </p>
 
@@ -22,15 +22,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/dpacecca/DPTV-Player/actions/workflows/android.yml">
-    <img alt="Android CI" src="https://github.com/dpacecca/DPTV-Player/actions/workflows/android.yml/badge.svg">
+  <a href="https://github.com/dpacecca/DPTVPlayer/actions/workflows/android.yml">
+    <img alt="Android CI" src="https://github.com/dpacecca/DPTVPlayer/actions/workflows/android.yml/badge.svg">
   </a>
 </p>
 
 ---
-DPTV-Player is a native **Android TV** app for **live TV and sports**, built with Kotlin and Jetpack Compose for TV. It provides a complete entertainment platform with **live TV streaming**, an **ESPN-powered Sports Hub** showing fixtures, scores and standings for 100+ leagues, **TV guide with catch-up**, and **DRM support** (Widevine). Features include **real-time fixture-to-channel matching** between events and your channels, **movie and series browsing** via TMDB and Jellyfin integration, and **recording scheduling**. It runs **two playback engines** — libmpv (FFmpeg) for maximum codec/HDR support and ExoPlayer (Media3) for instant-start Live TV — and is a *player-only app*: you bring your own **Xtream**, **M3U** playlist (URL or local file), or **Stalker/Ministra** portal.
+DPTVPlayer is a native **Android TV** app for **live TV and sports**, built with Kotlin and Jetpack Compose for TV. It provides a complete entertainment platform with **live TV streaming**, an **ESPN-powered Sports Hub** showing fixtures, scores and standings for 100+ leagues, **TV guide with catch-up**, and **DRM support** (Widevine). Features include **real-time fixture-to-channel matching** between events and your channels, **movie and series browsing** via TMDB and Jellyfin integration, and **recording scheduling**. It runs **two playback engines** — libmpv (FFmpeg) for maximum codec/HDR support and ExoPlayer (Media3) for instant-start Live TV — and is a *player-only app*: you bring your own **Xtream**, **M3U** playlist (URL or local file), or **Stalker/Ministra** portal.
 
-> ⚠️ DPTV-Player ships **no** channels, playlists, subscriptions or streams. You are responsible for the sources you add.
+> ⚠️ DPTVPlayer ships **no** channels, playlists, subscriptions or streams. You are responsible for the sources you add.
 
 Open source, GPLv3. **Android TV only** — leanback launcher, D-pad optimized.
 
@@ -78,7 +78,7 @@ Open source, GPLv3. **Android TV only** — leanback launcher, D-pad optimized.
 
 ### 🎨 Appearance & Settings
 - **Dark and Light themes** with System preference detection
-- **DPTV-Player green theme** with custom accent color options
+- **DPTVPlayer green theme** with custom accent color options
 - **Interface and popup font sizing** for accessibility
 - **Glass effect UI** with visual polish
 - **25+ interface languages**, RTL-aware, chosen on fresh-install
@@ -123,7 +123,7 @@ library in [`core-lib/`](core-lib/) (`tv.own.owntv:core` / `:player-core`), buil
 app as a Gradle composite build.
 
 ```
-DPTV-Player/  (this repo)
+DPTVPlayer/  (this repo)
 ├── app/         the Android TV app
 ├── core-lib/    core + player-core libraries
 app/src/main/java/tv/own/owntv/
@@ -135,11 +135,11 @@ app/src/main/java/tv/own/owntv/
 
 ## 📥 Installing (Fire TV / Android TV)
 
-Grab the signed APK from the [**latest stable release**](https://github.com/dpacecca/DPTV-Player/releases) (v2.13.3)
-and sideload it with *Send files to TV*, a USB drive, or `adb install DPTV-Player-vX.Y.Z.apk`.
+Grab the signed APK from the [**latest stable release**](https://github.com/dpacecca/DPTVPlayer/releases) (v2.13.3)
+and sideload it with *Send files to TV*, a USB drive, or `adb install DPTVPlayer-vX.Y.Z.apk`.
 
 > Install only from this repository's Releases. Each release ships one APK, named with its version:
-> `DPTV-Player-vX.Y.Z.apk` (arm — every real TV box).
+> `DPTVPlayer-vX.Y.Z.apk` (arm — every real TV box).
 
 ## 🛠️ Building & running
 
@@ -148,7 +148,7 @@ and sideload it with *Send files to TV*, a USB drive, or `adb install DPTV-Playe
 The core library builds from `core-lib/` alongside the app; only the mpv engine is downloaded, from
 upstream OwnTV's public Maven repository — **no account or token needed**.
 
-1. **Get the code** — `git clone https://github.com/dpacecca/DPTV-Player.git` (or download the ZIP).
+1. **Get the code** — `git clone https://github.com/dpacecca/DPTVPlayer.git` (or download the ZIP).
 2. **Open it** in [Android Studio](https://developer.android.com/studio) and let Gradle sync.
 3. **Pick the build variant** — `standard` for real devices and arm emulators, `x86_64` for x86_64
    emulators. This matters: the native player only loads on a matching ABI.
@@ -164,16 +164,16 @@ live-TV-and-sports positioning and match the existing code style. Agent rules li
 [AGENTS.md](AGENTS.md); the docs map is at [docs/INDEX.md](docs/INDEX.md).
 
 <!-- i18n-contribution:start -->
-## Help translate DPTV-Player
+## Help translate DPTVPlayer
 
-If your language is already available, contribute interface translations on [Hosted Weblate](https://hosted.weblate.org/engage/owntv/). If it is not listed, please open an issue to request a new language. Translations help make DPTV-Player accessible to more users worldwide.
+If your language is already available, contribute interface translations on [Hosted Weblate](https://hosted.weblate.org/engage/owntv/). If it is not listed, please open an issue to request a new language. Translations help make DPTVPlayer accessible to more users worldwide.
 <!-- i18n-contribution:end -->
 
 ## 🙏 Credits & Acknowledgments
 
 <img src="extras/partner-logos/Weblate_logo.svg" alt="Weblate" width="200">
 
-DPTV-Player speaks 25 languages through translations made on
+DPTVPlayer speaks 25 languages through translations made on
 [**Weblate**](https://weblate.org/), which hosts the project free of charge for libre software.
 Thank you to Weblate and to every translator.
 
@@ -190,7 +190,7 @@ in with your own OpenSubtitles account and are subject to their terms and downlo
 
 **Tribe Sports API** provides on-demand sports replay data for 15+ sports globally.
 
-**DPTV-Player** is built on the foundation of **[OwnTV](https://github.com/ahXN00/OwnTV)** — thanks for the shoulders. The core database, player engines, and many features originate from that project. DPTV-Player extends this foundation with dedicated Sports Replays functionality and an independent feature roadmap.
+**DPTVPlayer** is built on the foundation of **[OwnTV](https://github.com/ahXN00/OwnTV)** — thanks for the shoulders. The core database, player engines, and many features originate from that project. DPTVPlayer extends this foundation with dedicated Sports Replays functionality and an independent feature roadmap.
 
 ### ▶️ Playback engines
 
@@ -201,7 +201,7 @@ in with your own OpenSubtitles account and are subject to their terms and downlo
 
 ## ⚖️ Legal
 
-DPTV-Player is a media **player and browser** only. It ships with no channels, playlists, subscriptions, replay content, or streams. The app does not endorse or facilitate access to unauthorized content. Users are solely responsible for ensuring all sources they add are legal in their jurisdiction and for complying with applicable copyright and licensing laws.
+DPTVPlayer is a media **player and browser** only. It ships with no channels, playlists, subscriptions, replay content, or streams. The app does not endorse or facilitate access to unauthorized content. Users are solely responsible for ensuring all sources they add are legal in their jurisdiction and for complying with applicable copyright and licensing laws.
 
 ## 📄 License
 
@@ -209,5 +209,5 @@ Released under the **GNU General Public License v3.0 (GPLv3)** — see [LICENSE]
 
 ---
 
-<sub>DPTV-Player — live TV and sports for Android TV. Open source, GPLv3.</sub>
+<sub>DPTVPlayer — live TV and sports for Android TV. Open source, GPLv3.</sub>
 

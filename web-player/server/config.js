@@ -5,18 +5,18 @@ import path from 'node:path';
 /** Settings from the environment (Docker / Unraid template). */
 export const config = {
   port: Number(process.env.PORT || 3000),
-  /** DPTV-Server's address, e.g. http://192.168.1.10:8000. When set, the login form only asks for the XC login. */
+  /** DPTVServer's address, e.g. http://192.168.1.10:8000. When set, the login form only asks for the XC login. */
   serverUrl: (process.env.DPTV_SERVER_URL || '').trim().replace(/\/+$/, ''),
-  /** The User-Agent sent to DPTV-Server and the provider, as DPTV-Player sends by default. */
+  /** The User-Agent sent to DPTVServer and the provider, as DPTVPlayer sends by default. */
   userAgent: process.env.USER_AGENT || 'VLC/3.0.20 LibVLC/3.0.20',
   dataDir: process.env.DATA_DIR || '/data',
   /** Mark the session cookie Secure (set when the page is only reached over HTTPS, e.g. a Cloudflare Tunnel). */
   cookieSecure: process.env.COOKIE_SECURE === 'true',
-  /** How long the guide and channel list are kept before asking DPTV-Server again. */
+  /** How long the guide and channel list are kept before asking DPTVServer again. */
   guideCacheMs: Number(process.env.GUIDE_CACHE_MINUTES || 30) * 60_000,
   channelsCacheMs: Number(process.env.CHANNELS_CACHE_MINUTES || 5) * 60_000,
   /**
-   * DPTV-Recorder for recordings (the DVR), for everyone. Each login can also set its own in the page's
+   * DPTVRecorder for recordings (the DVR), for everyone. Each login can also set its own in the page's
    * Settings. The API key is made in the recorder's Settings → Account → API keys.
    */
   recorder: {
@@ -40,7 +40,7 @@ export const config = {
     buttonLabel: process.env.OIDC_BUTTON_LABEL || 'Sign in with Authentik',
     /** Hide the password form: everyone signs in through the provider. */
     only: process.env.OIDC_ONLY === 'true',
-    /** Optional: one DPTV-Server login every signed-in person uses until they link their own. */
+    /** Optional: one DPTVServer login every signed-in person uses until they link their own. */
     sharedUsername: (process.env.SSO_XC_USERNAME || '').trim(),
     sharedPassword: process.env.SSO_XC_PASSWORD || '',
   },

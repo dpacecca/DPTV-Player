@@ -24,7 +24,7 @@ function useBufferMode(): BufferMode {
 
 /**
  * Plays a live channel (one continuous MPEG-TS stream relayed by this container) or a recording from
- * DPTV-Recorder. MPEG-TS goes through mpegts.js (Media Source Extensions: Chrome, Edge, Firefox; not Safari,
+ * DPTVRecorder. MPEG-TS goes through mpegts.js (Media Source Extensions: Chrome, Edge, Firefox; not Safari,
  * not HEVC); .mkv / .mp4 recordings play in the browser's own player.
  *
  * A live channel follows this browser's Buffer setting: it gathers that many seconds before it starts, may

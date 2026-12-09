@@ -1,9 +1,9 @@
 # Core architecture
 
-DPTV-Player Core is the data and playback half of DPTV-Player. This document maps the packages and the paths
+DPTVPlayer Core is the data and playback half of DPTVPlayer. This document maps the packages and the paths
 data takes. For the two user-facing features see the **app** repo's
-[`docs/LIVE_TV.md`](https://github.com/dpacecca/DPTV-Player/blob/main/docs/LIVE_TV.md) and
-[`docs/SPORTS_HUB.md`](https://github.com/dpacecca/DPTV-Player/blob/main/docs/SPORTS_HUB.md).
+[`docs/LIVE_TV.md`](https://github.com/dpacecca/DPTVPlayer/blob/main/docs/LIVE_TV.md) and
+[`docs/SPORTS_HUB.md`](https://github.com/dpacecca/DPTVPlayer/blob/main/docs/SPORTS_HUB.md).
 
 ---
 
@@ -103,7 +103,7 @@ schema file and a migration.
 ## 6. The live layer (`core/.../core/live/`)
 
 This is the data half of Live TV. The behaviour is documented in the app repo's
-[`docs/LIVE_TV.md`](https://github.com/dpacecca/DPTV-Player/blob/main/docs/LIVE_TV.md); this is
+[`docs/LIVE_TV.md`](https://github.com/dpacecca/DPTVPlayer/blob/main/docs/LIVE_TV.md); this is
 the map.
 
 | Area | Files | Notes |
@@ -142,7 +142,7 @@ tune orchestrator shared by the TV and phone apps; `LiveLadder` walks the fallba
 recover a hostile stream.
 
 The full treatment is in the app repo's
-[`docs/PLAYBACK_ENGINES.md`](https://github.com/dpacecca/DPTV-Player/blob/main/docs/PLAYBACK_ENGINES.md).
+[`docs/PLAYBACK_ENGINES.md`](https://github.com/dpacecca/DPTVPlayer/blob/main/docs/PLAYBACK_ENGINES.md).
 
 ---
 
@@ -150,7 +150,7 @@ The full treatment is in the app repo's
 
 - `coreVersion` lives in `build.gradle.kts` (`extra["coreVersion"]`). Both modules share it.
 - Release by tag `core-x.y.z` (must equal `coreVersion`, and `CHANGELOG.md` must have a section).
-  `publish.yml` gates on the tests and the i18n checks, publishes both AARs to the DPTV-Player Maven repo
+  `publish.yml` gates on the tests and the i18n checks, publishes both AARs to the DPTVPlayer Maven repo
   (`gh-pages`), then creates the GitHub release.
 - The release opens a **pin-bump pull request** on the app repo (`bump-consumers.yml`), which the app
   merges itself once CI is green.

@@ -31,6 +31,6 @@ export function createApp() {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   createApp().listen(config.port, () => {
-    console.log(`[dptv-web] ${config.version} listening on :${config.port}${config.serverUrl ? ` (DPTV-Server ${config.serverUrl})` : ''}${config.oidc.issuer ? ' with single sign-on' : ''}`);
+    console.log(`[dptv-web] ${config.version} listening on :${config.port}${config.serverUrl ? ` (DPTVServer ${config.serverUrl})` : ''}${config.oidc.issuer ? ' with single sign-on' : ''}`);
   });
 }

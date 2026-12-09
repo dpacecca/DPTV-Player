@@ -2,7 +2,7 @@
   "name": "dptv-web",
   "version": "0.1.0",
   "private": true,
-  "description": "DPTV web player: Live TV and the TV guide in the browser, signed in to DPTV-Server",
+  "description": "DPTV web player: Live TV and the TV guide in the browser, signed in to DPTVServer",
   "type": "module",
   "main": "server/index.js",
   "engines": {

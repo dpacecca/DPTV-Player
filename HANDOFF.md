@@ -16,7 +16,7 @@
 
 ## Status
 
-- 2026-10-14: DPTV-Player als eigenständiges Projekt aufgesetzt (Repo `dpacecca/DPTV-Player`).
+- 2026-10-14: DPTVPlayer als eigenständiges Projekt aufgesetzt (Repo `dpacecca/DPTVPlayer`).
   Core-Bibliothek liegt in `core-lib/` (Composite-Build, kein externes Maven mehr ausser libmpv).
   Rugby Union (25 Wettbewerbe) + Rugby League (NRL) im Sport-Hub. Eigenes Icon/Banner/Wordmark
   aus `tools/brand/make_dptv_brand.py`. Noch kein Release, kein eigener Signing-Keystore.

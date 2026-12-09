@@ -1,6 +1,6 @@
 # Build & release
 
-> How to build, test, sign and ship DPTV-Player. For the i18n checks specifically see [I18N.md](I18N.md).
+> How to build, test, sign and ship DPTVPlayer. For the i18n checks specifically see [I18N.md](I18N.md).
 
 ---
 
@@ -22,7 +22,7 @@ sdk.dir=C:/Path/To/Android/Sdk
 
 ## 2. The two repos and the composite build
 
-- This repo (`DPTV-Player`) is `:app` + `:baselineprofile`.
+- This repo (`DPTVPlayer`) is `:app` + `:baselineprofile`.
 - Core (`core-lib/`) is `:core` + `:player-core` and is normally consumed as the **pinned Maven
   artifact** (`owntvCore` in `gradle/libs.versions.toml`).
 - To build against a local core checkout, set in `~/.gradle/gradle.properties` (**never in the repo**):
@@ -146,8 +146,8 @@ gate → publish to the Maven repo → GitHub release), `release-core.yml` (manu
 
 | Repo | Secret | Needed for |
 |---|---|---|
-| `DPTV-Player` | `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` | signing CI release APKs |
-| `DPTV-Player` | `OWNTV_EDGE_MASTER` / `OWNTV_EDGE_KEY` | optional; metadata proxy |
+| `DPTVPlayer` | `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` | signing CI release APKs |
+| `DPTVPlayer` | `OWNTV_EDGE_MASTER` / `OWNTV_EDGE_KEY` | optional; metadata proxy |
 | `core-lib/` | `CONSUMER_BUMP_TOKEN` | publishing + the pin PR (used as `PAGES_TOKEN`) |
 
 Without the keystore secrets CI still runs tests and lint and can build a debug APK.
@@ -159,16 +159,16 @@ Without the keystore secrets CI still runs tests and lint and can build a debug 
 1. Add a `## v1.0.1 — <date>` section to `CHANGELOG.md` (bullet points only — it becomes the release
    body and the in-app "What's new").
 2. Create and push the tag `v1.0.1`. CI computes the version, builds the **signed** `standard`
-   (arm) release APK, and publishes the GitHub Release with `DPTV-Player-v1.0.1.apk`.
-3. The in-app updater reads `dpacecca/DPTV-Player` releases and picks the `.apk` asset.
+   (arm) release APK, and publishes the GitHub Release with `DPTVPlayer-v1.0.1.apk`.
+3. The in-app updater reads `dpacecca/DPTVPlayer` releases and picks the `.apk` asset.
 
-**Latest release page:** `https://github.com/dpacecca/DPTV-Player/releases/latest` (every APK is named with its version).
+**Latest release page:** `https://github.com/dpacecca/DPTVPlayer/releases/latest` (every APK is named with its version).
 
 ### Releasing core
 
 1. Bump `extra["coreVersion"]` in core's `build.gradle.kts` and add a `## core-x.y.z` CHANGELOG section.
 2. Run the **Release core** workflow (or push the tag `core-x.y.z`). It gates, publishes
-   `tv.own.owntv:core` / `:player-core` to the DPTV-Player Maven repo, and creates the release.
+   `tv.own.owntv:core` / `:player-core` to the DPTVPlayer Maven repo, and creates the release.
 3. That opens a pin-bump PR on this repo; `automerge-core-bump.yml` merges it once CI is green.
 
 > The pin must equal core's newest release, and `tools/i18n/locales.json` must match core's copy — the
@@ -178,11 +178,11 @@ Without the keystore secrets CI still runs tests and lint and can build a debug 
 
 ## 9. Installing on a device
 
-Grab the signed APK from the [latest release](https://github.com/dpacecca/DPTV-Player/releases/latest).
+Grab the signed APK from the [latest release](https://github.com/dpacecca/DPTVPlayer/releases/latest).
 
 - **Fire TV** — install *Downloader* (AFTVnews), enter the release URL, allow unknown sources.
 - **Android TV / Google TV** — Downloader from Play, or sideload via *Send files to TV*, USB, or
-  `adb install DPTV-Player-vX.Y.Z.apk`.
+  `adb install DPTVPlayer-vX.Y.Z.apk`.
 
-Minimum Android 8.0 / API 26. DPTV-Player installs **beside** upstream OwnTV: own package, own data, own
+Minimum Android 8.0 / API 26. DPTVPlayer installs **beside** upstream OwnTV: own package, own data, own
 launcher entry.

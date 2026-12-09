@@ -16,7 +16,7 @@ const STATUS: Record<RecordingStatus, { label: string; cls: string }> = {
 };
 
 /**
- * The DVR, as on DPTV-Player for Android: recordings on DPTV-Recorder, newest first or A–Z, with what's
+ * The DVR, as on DPTVPlayer for Android: recordings on DPTVRecorder, newest first or A–Z, with what's
  * scheduled and running. Click a recording to play it here (seekable); cancel, stop or delete it.
  */
 export function Dvr({ recordings, error, configured, channels, onRemove, onRefresh, openSettings }: {
@@ -49,8 +49,8 @@ export function Dvr({ recordings, error, configured, channels, onRemove, onRefre
         <div className="dvr-setup">
           <div className="info-title">DVR</div>
           <p className="muted">
-            Recordings are made by your DPTV-Recorder server, so they happen whether this page is open or not -
-            the same server DPTV-Player on your TV records to. Add its address and an API key (DPTV-Recorder →
+            Recordings are made by your DPTVRecorder server, so they happen whether this page is open or not -
+            the same server DPTVPlayer on your TV records to. Add its address and an API key (DPTVRecorder →
             Settings → Account → API keys) to schedule, watch and manage recordings here.
           </p>
           <button className="btn primary" onClick={openSettings}>Set up recording</button>
@@ -83,7 +83,7 @@ export function Dvr({ recordings, error, configured, channels, onRemove, onRefre
   async function remove(r: Recording) {
     const q = r.status === 'scheduled' ? `Cancel the recording of "${r.title}"?`
       : r.status === 'recording' ? `Stop recording "${r.title}"? What was recorded so far is deleted.`
-        : `Delete "${r.title}"? The file is removed from DPTV-Recorder.`;
+        : `Delete "${r.title}"? The file is removed from DPTVRecorder.`;
     if (!window.confirm(q)) return;
     setActionError(null);
     setBusy(r.id);

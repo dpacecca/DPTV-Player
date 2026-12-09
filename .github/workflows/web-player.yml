@@ -4,7 +4,7 @@ name: Web player
 # - Pull requests and pushes that touch it: its tests and a build of its page.
 # - Run workflow (Actions → Web player → Run workflow): test, then build the Docker image and, unless
 #   "publish" is off, push it to Docker Hub with the tag given (e.g. dev, test, or a version).
-# Every DPTV-Player release also publishes it as :latest and :<version> (Android CI → web-image).
+# Every DPTVPlayer release also publishes it as :latest and :<version> (Android CI → web-image).
 on:
   pull_request:
     paths: [ "web-player/**", ".github/workflows/web-player.yml" ]

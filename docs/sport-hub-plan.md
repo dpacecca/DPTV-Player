@@ -1,4 +1,4 @@
-# Sport-Hub – Ausbauplan (DPTV-Player)
+# Sport-Hub – Ausbauplan (DPTVPlayer)
 
 Stand: 2026-10-12 · Sprache mit dem User: Deutsch · Autor: Agent
 Status: **Phase 1 umgesetzt (2026-10-12); Phasen 2–7 geplant.**
@@ -78,7 +78,7 @@ Status: **Phase 1 umgesetzt (2026-10-12); Phasen 2–7 geplant.**
   sauberer für das i18n-Gate und die Projektregel „UI-Text in Resources".
 - **Alle Phasen 1–7 erledigt (2026-10-12).** Keystore/Signing vorhanden
   (`keystore/dptv-release.jks`, Alias `dptv`); signierter Release gebaut. In-App-Updates
-  aktiv: `releaseRepo = dpacecca/DPTV-Player`, `updateCheckOnStart` an, Release `v1.0.0`
+  aktiv: `releaseRepo = dpacecca/DPTVPlayer`, `updateCheckOnStart` an, Release `v1.0.0`
   veröffentlicht. Siehe §11.
 - **Nachtrag (2026-10-13): Kanal-Matching für Tennis/MMA-Duelle.** `Fixture.tournament`
   (Event-Name) + Doppel-Roster-Split (`roster.displayName`) + Tennis-Hint (`extraChannelRes`
@@ -854,15 +854,15 @@ Neue `sport_*`-Keys (in `values` **und** `values-de`):
       Box-Test bewusst zurückgestellt (User: nur Emulator testen).
 - [x] `HANDOFF.md` + dieses Dokument aktualisiert.
 - **Signing/Updates vorhanden:** `keystore/dptv-release.jks` (Alias `dptv`); `:app:assembleRelease`
-  baut signiert (verifiziert CN=DPTV-Player). `releaseRepo = dpacecca/DPTV-Player`,
-  `updateCheckOnStart` an; Repo-Release `v1.0.0` (`DPTV-Player.apk`, `DPTV-Player-x86_64-v1.0.0.apk`).
+  baut signiert (verifiziert CN=DPTVPlayer). `releaseRepo = dpacecca/DPTVPlayer`,
+  `updateCheckOnStart` an; Repo-Release `v1.0.0` (`DPTVPlayer.apk`, `DPTVPlayer-x86_64-v1.0.0.apk`).
 
 ---
 
 ## 12. Testplan
 
 - Build: beide APKs, `-x lint`, Unit-Tests, i18n (`verify --bootstrap`).
-- Emulator (`DPTV-Player`, x86_64): Start, Hub öffnen → nur 16 Ligen +
+- Emulator (`DPTVPlayer`, x86_64): Start, Hub öffnen → nur 16 Ligen +
   ihre Requests; Liga aktivieren (ger.2) → erscheint + lädt; Tabs prüfen;
   Favourites mit gefolgtem Team prüfen; Golf-Liga aktivieren → Leaderboard.
 - Box (Android TV, ARM-APK): gleicher Flow mit echter Quelle; Kanal-Start aus
@@ -891,7 +891,7 @@ Neue `sport_*`-Keys (in `values` **und** `values-de`):
 6. **Kanal-Matching Einzelsport** liefert selten Treffer → UX-Hinweis nötig.
 7. **i18n**: Katalog-Labels als Code-Literale müssen klassifiziert werden.
 8. **Upstream-PR** (`feature/sports-hub`): Diese Erweiterungen bewusst **nicht**
-   in die offenen PRs mischen; sie bleiben im DPTV-Player-Fork.
+   in die offenen PRs mischen; sie bleiben im DPTVPlayer-Fork.
 9. **Companion-Modus**: Der neue `SELECT_ITEMS`-Modus ist eine Core-Änderung →
    getrennt halten (Fork-Changelog + ggf. separater Core-PR). Der Server ist ein
    app-weites `single`: startet der Sport-Picker, stoppt ein evtl. laufender

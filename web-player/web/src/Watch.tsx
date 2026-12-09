@@ -8,7 +8,7 @@ import { Vod } from './Vod';
 type View = 'live' | 'movies' | 'series' | 'dvr';
 const VIEWS: View[] = ['live', 'movies', 'series', 'dvr'];
 
-/** The signed-in page: Live TV (guide + player), Movies, Series and the DVR, like DPTV-Player's rail on Android. */
+/** The signed-in page: Live TV (guide + player), Movies, Series and the DVR, like DPTVPlayer's rail on Android. */
 export function Watch({ user, sso, onSignedOut }: { user: string; sso: boolean; onSignedOut: () => void }) {
   const [view, setView] = useState<View>(() => (VIEWS.find((v) => `#${v}` === window.location.hash) || 'live'));
   const [categories, setCategories] = useState<Category[]>([]);
@@ -91,9 +91,9 @@ export function Watch({ user, sso, onSignedOut }: { user: string; sso: boolean; 
     onSignedOut();
   }
 
-  /** Single sign-on: forget the linked DPTV-Server login; the next sign-in asks for one again. */
+  /** Single sign-on: forget the linked DPTVServer login; the next sign-in asks for one again. */
   async function changeLogin() {
-    if (!window.confirm('Forget the DPTV-Server login linked to you? You\'ll be asked for one at the next sign-in.')) return;
+    if (!window.confirm('Forget the DPTVServer login linked to you? You\'ll be asked for one at the next sign-in.')) return;
     await api.ssoUnlink().catch(() => undefined);
     onSignedOut();
   }
@@ -156,7 +156,7 @@ export function Watch({ user, sso, onSignedOut }: { user: string; sso: boolean; 
   );
 }
 
-/** DPTV-Player's wordmark: the green play glyph and DPTV PLAYER in Barlow Condensed. */
+/** DPTVPlayer's wordmark: the green play glyph and DPTV PLAYER in Barlow Condensed. */
 export function Brand() {
   return (
     <span className="brand">
