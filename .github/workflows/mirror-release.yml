@@ -1,7 +1,7 @@
 name: Mirror release
 
 # Copies a published release of this repository (its APK and notes) to the public
-# dpacecca/DPTV-Player-releases, which the in-app updater reads (this repository is private).
+# dpacecca/DPTVPlayer-releases, which the in-app updater reads (this repository is private).
 # android.yml does the same after every release; this is for a release it could not copy, or to
 # check that RELEASES_REPO_TOKEN works. Actions → Mirror release → Run workflow → tag (empty = latest).
 # Running it again for the same tag replaces the APK and notes there.
@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SOURCE: ${{ github.repository }}
-      TARGET: dpacecca/DPTV-Player-releases
+      TARGET: dpacecca/DPTVPlayer-releases
     steps:
       - name: Check the releases-repository token
         env:

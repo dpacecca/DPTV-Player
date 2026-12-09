@@ -365,7 +365,7 @@ jobs:
       # This repository is private, and GitHub answers its release API and APK downloads with 404 to
       # an app with no login, so the in-app updater reads a public repository that holds nothing but the
       # releases (CoreBuildInfo.releaseRepo in OwnTVApp.kt). RELEASES_REPO_TOKEN: a fine-grained token
-      # with Contents read and write on dpacecca/DPTV-Player-releases only. Without it the copy is
+      # with Contents read and write on dpacecca/DPTVPlayer-releases only. Without it the copy is
       # skipped with a warning; the release above still stands.
       - name: Check the releases-repository token
         if: env.IS_TAG == 'true'
@@ -375,14 +375,14 @@ jobs:
           if [ -n "$RELEASES_REPO_TOKEN" ]; then
             echo "HAS_RELEASES_TOKEN=true" >> "$GITHUB_ENV"
           else
-            echo "::warning::RELEASES_REPO_TOKEN is not set: this release is not copied to dpacecca/DPTV-Player-releases, so the in-app updater will not see it."
+            echo "::warning::RELEASES_REPO_TOKEN is not set: this release is not copied to dpacecca/DPTVPlayer-releases, so the in-app updater will not see it."
           fi
 
       - name: Publish to the public releases repository
         if: env.IS_TAG == 'true' && env.HAS_RELEASES_TOKEN == 'true'
         uses: softprops/action-gh-release@v3
         with:
-          repository: dpacecca/DPTV-Player-releases
+          repository: dpacecca/DPTVPlayer-releases
           token: ${{ secrets.RELEASES_REPO_TOKEN }}
           # No target_commitish: the tag is created on that repository's default branch.
           tag_name: ${{ env.RELEASE_TAG }}
