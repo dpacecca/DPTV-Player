@@ -42,13 +42,23 @@ import androidx.tv.material3.Surface
 import java.time.Instant
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import org.koin.androidx.compose.koinViewModel
+import androidx.compose.ui.unit.Dp
+import tv.own.owntv.ui.theme.mpx
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 fun SportsReplaysScreen(
-    viewModel: SportsReplaysViewModel,
-    onReplaySelected: (SportsReplaysApi.ReplayMatch) -> Unit,
+    onChildFocused: () -> Unit = {},
+    active: Boolean = true,
+    previewEnabled: Boolean = true,
+    restoreFocus: Boolean = false,
+    onRestored: () -> Unit = {},
+    onContentScrolled: (Boolean) -> Unit = {},
+    contentStart: Dp = 150.mpx,
+    modifier: Modifier = Modifier,
 ) {
+    val viewModel: SportsReplaysViewModel = koinViewModel()
     val sportOrder by viewModel.sportOrder.collectAsState()
     val selectedSport by viewModel.selectedSport.collectAsState()
     val selectedLeague by viewModel.selectedLeague.collectAsState()
