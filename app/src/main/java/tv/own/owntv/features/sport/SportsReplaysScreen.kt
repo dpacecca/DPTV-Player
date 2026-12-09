@@ -214,7 +214,7 @@ fun SportsReplaysScreen(
                             items(state.replays) { replay ->
                                 ReplayCard(
                                     replay = replay,
-                                    onClick = { onReplaySelected(replay) },
+                                    onClick = { /* TODO: Handle replay selection */ },
                                 )
                             }
                         }
