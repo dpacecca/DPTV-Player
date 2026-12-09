@@ -22,7 +22,7 @@ before(async () => {
   xc = http.createServer((req, res) => {
     res.setHeader('Content-Type', 'application/json');
     const user = new URL(req.url, 'http://x').searchParams.get('username');
-    // The login 'tv' is on a DPTV-Server that advertises its recorder (DPTV-Server 1.0.11).
+    // The login 'tv' is on a DPTVServer that advertises its recorder (DPTVServer 1.0.11).
     const serverInfo = user === 'tv' ? { dptv_recorder_url: `http://127.0.0.1:${recorder.address().port}/` } : {};
     res.end(JSON.stringify({ user_info: { auth: 1, status: 'Active', username: user }, server_info: serverInfo }));
   });
@@ -139,7 +139,7 @@ test('dvr without a session says 401', async () => {
   assert.equal((await fetch(`${base}/api/dvr/recordings`)).status, 401);
 });
 
-test('dvr: a DPTV-Server login signs itself in to the recorder its server advertises', async () => {
+test('dvr: a DPTVServer login signs itself in to the recorder its server advertises', async () => {
   const signIn = await fetch(`${base}/api/login`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ server: `127.0.0.1:${xc.address().port}`, username: 'tv', password: 'pw' }),

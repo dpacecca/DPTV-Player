@@ -10,8 +10,8 @@ const SSO_ERRORS: Record<string, string> = {
 };
 
 /**
- * Sign in: through single sign-on (Authentik) when it is set up, and/or with an XC login on DPTV-Server.
- * After a first single sign-on, the same form links that person's DPTV-Server login, once.
+ * Sign in: through single sign-on (Authentik) when it is set up, and/or with an XC login on DPTVServer.
+ * After a first single sign-on, the same form links that person's DPTVServer login, once.
  */
 export function Login({ onSignedIn }: { onSignedIn: (user: string) => void }) {
   const params = new URLSearchParams(window.location.search);
@@ -52,9 +52,9 @@ export function Login({ onSignedIn }: { onSignedIn: (user: string) => void }) {
       <div className="login-card">
         <h1>DPTV</h1>
         {linkFor ? (
-          <p className="muted">Welcome, {linkFor}. Enter your DPTV-Server login once; next time single sign-on is all it takes.</p>
+          <p className="muted">Welcome, {linkFor}. Enter your DPTVServer login once; next time single sign-on is all it takes.</p>
         ) : (
-          <p className="muted">{cfg.sso?.only ? 'Sign in to watch' : 'Sign in with your DPTV-Server login'}</p>
+          <p className="muted">{cfg.sso?.only ? 'Sign in to watch' : 'Sign in with your DPTVServer login'}</p>
         )}
         {cfg.sso && !linkFor && (
           <a className="sso-button" href="/api/auth/login">{cfg.sso.label}</a>

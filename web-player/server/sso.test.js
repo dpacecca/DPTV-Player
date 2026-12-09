@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
 
-// A fake Authentik (OpenID Connect provider) and a fake DPTV-Server, then DPTV-Web pointed at both.
+// A fake Authentik (OpenID Connect provider) and a fake DPTVServer, then DPTV-Web pointed at both.
 const { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
 const jwk = { ...publicKey.export({ format: 'jwk' }), kid: 'k1', alg: 'RS256', use: 'sig' };
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
@@ -104,7 +104,7 @@ test('the sign-in page offers single sign-on only', async () => {
   assert.equal(pw.status, 403);
 });
 
-test('first sign-in asks once for the DPTV-Server login, the next goes straight in', async () => {
+test('first sign-in asks once for the DPTVServer login, the next goes straight in', async () => {
   const first = await browse(`${base}/api/auth/login`);
   assert.equal(new URL(first.url).search, '?sso_link=1');
   const pending = await (await fetch(`${base}/api/auth/pending`, { headers: { cookie: cookieHeader(first.jar) } })).json();

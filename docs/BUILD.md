@@ -21,11 +21,11 @@ $env:ANDROID_HOME="C:\Users\<user>\Android\Sdk"; $env:ANDROID_SDK_ROOT=$env:ANDR
 
 ## Repos (Stand: 2026-10-13, verifiziert per GitHub-API gegen `main`)
 
-- Ordner-Root (Repo-Klon) ↔ `https://github.com/dpacecca/DPTV-Player`
+- Ordner-Root (Repo-Klon) ↔ `https://github.com/dpacecca/DPTVPlayer`
   (öffentlicher Fork, Branch `main`). Alle Remote-Top-Level-Einträge sind lokal vorhanden;
   lokal zusätzlich nur Git-ignoriertes (`OwnTV_Core-main/`, `tools-setup/`, `*.apk`, `*.zip`,
   `build/`, `local.properties`, `keystore/`) plus lokale Doku (`HANDOFF.md`).
-- `OwnTV_Core-main/` ↔ `https://github.com/dpacecca/DPTV-Player` (eigener Repo,
+- `OwnTV_Core-main/` ↔ `https://github.com/dpacecca/DPTVPlayer` (eigener Repo,
   Branch `main`). Lokal ist ein reiner Source-Stand (ohne `.github/`, `docs/`, `AGENTS.md`);
   per `.gitignore` bewusst **nicht** Teil des App-Repos (Composite-Build über `owntv.corePath`).
 - Git liegt portable unter `tools-setup/git-portable/` (MinGit, gitignored).
@@ -54,7 +54,7 @@ $env:ANDROID_HOME="C:\Users\<user>\Android\Sdk"; $env:ANDROID_SDK_ROOT=$env:ANDR
   (`--tests "tv.own.owntv.core.timeshift.TimeshiftManagerTest"`) — Timing-Test
   (800-ms-Fenster erwartet ≥2 Keyframe-Pieces); auf sauberem HEAD (eigener Worktree)
   reproduziert, also vorbestehend und nicht release-blockierend.
-- Emulator-APK-Grenze: das Test-AVD `DPTV-Player` trägt ein **release-signiertes**
+- Emulator-APK-Grenze: das Test-AVD `DPTVPlayer` trägt ein **release-signiertes**
   `tv.dptv.app` (v1.0.2, mit Daten). Ein `adb install -r` des Debug-APKs scheitert
   dort an der **Signatur** (nicht am versionCode), Debug-Tests brauchen also erst eine
   Deinstallation inkl. App-Datenverlust. Ein release-signiertes Gegen-APK ist lokal
@@ -71,14 +71,14 @@ $env:ANDROID_HOME="C:\Users\<user>\Android\Sdk"; $env:ANDROID_SDK_ROOT=$env:ANDR
 - Start: `adb shell am start -n tv.dptv.app/tv.own.owntv.MainActivity`
   (geht nur bei enablter Activity; nach Icon-Farb-Update ggf. frisch installieren,
   da manche Hersteller pro-Benutzer Component-States über Updates behalten — siehe `ARCHITECTURE.md`).
-- Offizielle OwnTV (`tv.own.owntv`) kollidiert NICHT mit DPTV-Player (`tv.dptv.app`),
+- Offizielle OwnTV (`tv.own.owntv`) kollidiert NICHT mit DPTVPlayer (`tv.dptv.app`),
   aber Upstream-PR-Builds nutzen `tv.own.owntv` und kollidieren mit offiziellem OwnTV
   auf echter Box (Signatur) — dort nicht installieren.
 
-## Emulator (AVD `DPTV-Player`, Android TV 1080p, API 36, x86_64)
+## Emulator (AVD `DPTVPlayer`, Android TV 1080p, API 36, x86_64)
 
 ```powershell
-C:\Users\<user>\Android\Sdk\emulator\emulator.exe -avd DPTV-Player -no-snapshot -no-audio -memory 2048
+C:\Users\<user>\Android\Sdk\emulator\emulator.exe -avd DPTVPlayer -no-snapshot -no-audio -memory 2048
 C:\Users\<user>\Android\Sdk\platform-tools\adb.exe install -r app\build\outputs\apk\x86_64\debug\app-x86_64-debug.apk
 adb shell monkey -p tv.dptv.app -c android.intent.category.LEANBACK_LAUNCHER 1
 ```

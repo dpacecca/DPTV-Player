@@ -160,7 +160,7 @@ export function apiRouter(sessions) {
   }));
 
   /**
-   * A live channel as one continuous MPEG-TS stream, relayed from DPTV-Server (which hands the request on
+   * A live channel as one continuous MPEG-TS stream, relayed from DPTVServer (which hands the request on
    * to the provider). The login never reaches the browser; closing the player closes the upstream stream.
    */
   router.get('/live/:id/stream', async (req, res) => {

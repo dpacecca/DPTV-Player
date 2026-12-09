@@ -1,6 +1,6 @@
-# DPTV-Player Core
+# DPTVPlayer Core
 
-> The shared engine behind [DPTV-Player](https://github.com/dpacecca/DPTV-Player).
+> The shared engine behind [DPTVPlayer](https://github.com/dpacecca/DPTVPlayer).
 > Data · sync · parsers · EPG · playback — everything that isn't a screen.
 
 <p align="center">
@@ -15,20 +15,20 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/dpacecca/DPTV-Player/actions/workflows/build.yml">
-    <img alt="Core CI" src="https://github.com/dpacecca/DPTV-Player/actions/workflows/build.yml/badge.svg">
+  <a href="https://github.com/dpacecca/DPTVPlayer/actions/workflows/build.yml">
+    <img alt="Core CI" src="https://github.com/dpacecca/DPTVPlayer/actions/workflows/build.yml/badge.svg">
   </a>
-  <a href="https://github.com/dpacecca/DPTV-Player/actions/workflows/i18n.yml">
-    <img alt="i18n" src="https://github.com/dpacecca/DPTV-Player/actions/workflows/i18n.yml/badge.svg">
+  <a href="https://github.com/dpacecca/DPTVPlayer/actions/workflows/i18n.yml">
+    <img alt="i18n" src="https://github.com/dpacecca/DPTVPlayer/actions/workflows/i18n.yml/badge.svg">
   </a>
-  <a href="https://github.com/dpacecca/DPTV-Player/actions/workflows/publish.yml">
-    <img alt="Publish core" src="https://github.com/dpacecca/DPTV-Player/actions/workflows/publish.yml/badge.svg">
+  <a href="https://github.com/dpacecca/DPTVPlayer/actions/workflows/publish.yml">
+    <img alt="Publish core" src="https://github.com/dpacecca/DPTVPlayer/actions/workflows/publish.yml/badge.svg">
   </a>
 </p>
 
 ---
 
-DPTV-Player Core is the **headless half** of [DPTV-Player](https://github.com/dpacecca/DPTV-Player), the
+DPTVPlayer Core is the **headless half** of [DPTVPlayer](https://github.com/dpacecca/DPTVPlayer), the
 open-source live-TV-and-sports **player** for Android TV. Everything that is not a screen lives
 here: the Room database and every migration, playlist sync and parsing for **M3U / Xtream /
 Stalker**, EPG, backup and restore, profiles, downloads, settings storage, **every user-visible
@@ -37,7 +37,7 @@ string**, and the **dual playback engine** — libmpv (FFmpeg) plus Media3/ExoPl
 Neither module renders anything. They use the Compose **runtime** for state, but no `compose-ui`,
 no `compose-foundation`, no `androidx.tv.*` and no navigation.
 
-> ⚠️ DPTV-Player provides **no** channels, playlists, subscriptions, streams or media content. This is
+> ⚠️ DPTVPlayer provides **no** channels, playlists, subscriptions, streams or media content. This is
 > library code for building a player; the sources are the user's own.
 
 Forked from [ahXN00/OwnTV_Core](https://github.com/ahXN00/OwnTV_Core) — thanks for the shoulders.
@@ -95,7 +95,7 @@ minSdk 26
 
 ## 📱 Who depends on this
 
-- **[DPTV-Player for Android TV](https://github.com/dpacecca/DPTV-Player)** — televisions and set-top
+- **[DPTVPlayer for Android TV](https://github.com/dpacecca/DPTVPlayer)** — televisions and set-top
   boxes, shipping. The only consumer.
 
 **A change here affects the app.** Nothing is released from here until the TV app has been rebuilt
@@ -131,7 +131,7 @@ real data — installing a test APK wipes the catalog, playlists, profiles and h
 
 ## 📦 Consuming core from an app
 
-Core publishes `tv.own.owntv:core` and `tv.own.owntv:player-core` to DPTV-Player's own Maven repository —
+Core publishes `tv.own.owntv:core` and `tv.own.owntv:player-core` to DPTVPlayer's own Maven repository —
 public, **no account or token needed**. Upstream's repository additionally serves
 `tv.own.owntv:libmpv`, the mpv engine built by
 [OwnTV_libmpv](https://github.com/ahXN00/OwnTV_libmpv), which `player-core` depends on.
@@ -194,9 +194,9 @@ core's strings as a bare `R.string.*`.
 ## 🌍 Translations
 
 <!-- i18n-contribution:start -->
-## Help translate DPTV-Player
+## Help translate DPTVPlayer
 
-DPTV-Player inherits its strings from upstream OwnTV and is rebranded on top. Found a bad DPTV-Player string in your language, or want to add a language? Head to [Hosted Weblate](https://hosted.weblate.org/projects/owntv/) — that is where the translations live, and this fork merges them down. If your language is not listed there, [open a language request ticket](https://github.com/dpacecca/DPTV-Player/issues/new?template=feature_request.yml&title=%5BLanguage%5D%20Add%20) first. Once the language appears on Hosted Weblate, you can start translating it there. See the [language contributor guide](tools/i18n/README.md) for identifiers, validation, and promotion policy.
+DPTVPlayer inherits its strings from upstream OwnTV and is rebranded on top. Found a bad DPTVPlayer string in your language, or want to add a language? Head to [Hosted Weblate](https://hosted.weblate.org/projects/owntv/) — that is where the translations live, and this fork merges them down. If your language is not listed there, [open a language request ticket](https://github.com/dpacecca/DPTVPlayer/issues/new?template=feature_request.yml&title=%5BLanguage%5D%20Add%20) first. Once the language appears on Hosted Weblate, you can start translating it there. See the [language contributor guide](tools/i18n/README.md) for identifiers, validation, and promotion policy.
 <!-- i18n-contribution:end -->
 
 New user-visible text is never English-only: a string is not finished until it exists in every
@@ -216,7 +216,7 @@ Tags are prefixed — `core-1.0.70` — and pushing one publishes both modules f
 **Release core** workflow (Actions tab → Run workflow) pushes that tag for you: it reads `coreVersion`
 from `main` and refuses if the tag already exists or `CHANGELOG.md` has no section for it.
 
-Every published version also gets a [**GitHub Release**](https://github.com/dpacecca/DPTV-Player/releases),
+Every published version also gets a [**GitHub Release**](https://github.com/dpacecca/DPTVPlayer/releases),
 and the order is deliberate: CI runs the full gate, publishes both artifacts to the Maven repository, waits
 until they are served, and only then publishes the release. So a release exists only for a version that actually built and
 shipped — and it is the release, not the tag, that opens the pull request moving the app onto the
@@ -258,7 +258,7 @@ parsers, player engines and the i18n toolkit come from there.
 
 ## ⚖️ Legal
 
-DPTV-Player Core is media **player** infrastructure only. It ships with no channels, playlists,
+DPTVPlayer Core is media **player** infrastructure only. It ships with no channels, playlists,
 subscriptions or content, and does not endorse or facilitate access to unauthorized streams. Users
 of the apps built on it are solely responsible for the sources they add.
 
@@ -268,4 +268,4 @@ Released under the **GNU General Public License v3.0 (GPLv3)** — see [LICENSE]
 
 ---
 
-<sub>DPTV-Player Core — the shared engine behind DPTV-Player. Forked from OwnTV_Core.</sub>
+<sub>DPTVPlayer Core — the shared engine behind DPTVPlayer. Forked from OwnTV_Core.</sub>

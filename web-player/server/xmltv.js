@@ -2,7 +2,7 @@ import sax from 'sax';
 import { Readable } from 'node:stream';
 
 /**
- * XMLTV "20261102183000 +1300" → epoch ms. A time without an offset is read as UTC, as DPTV-Server writes
+ * XMLTV "20261102183000 +1300" → epoch ms. A time without an offset is read as UTC, as DPTVServer writes
  * every time with one.
  */
 export function parseXmltvTime(raw) {

@@ -1,6 +1,6 @@
 # Live TV
 
-> **DPTV-Player's product.** Live TV is what the app is: a channel list, a guide, catch-up and time-shift,
+> **DPTVPlayer's product.** Live TV is what the app is: a channel list, a guide, catch-up and time-shift,
 > recording, multiview, and a player that keeps a hostile IPTV stream on screen. The Sports Hub
 > ([SPORTS_HUB.md](SPORTS_HUB.md)) is the second feature; everything else is support.
 
@@ -12,7 +12,7 @@ pieces that drive it.
 
 ## 1. Where the code lives
 
-**App (`DPTV-Player`)** — `app/src/main/java/tv/own/owntv/features/live/`
+**App (`DPTVPlayer`)** — `app/src/main/java/tv/own/owntv/features/live/`
 
 | File | Responsibility |
 |---|---|

@@ -43,7 +43,7 @@ test('movies: one tile per film, smart categories, copies with their own name an
   assert.equal(out.movies[1].ext, 'mp4', 'an odd extension is never used in a URL');
   assert.equal(out.movies[1].year, 2001);
   assert.deepEqual(out.smart, [{ id: 'smart:trending', name: 'Trending this week', kind: 'trending', ids: ['10'] }]);
-  // Without DPTV-Server's smart answer: every stream is its own film.
+  // Without DPTVServer's smart answer: every stream is its own film.
   assert.equal(buildMovies(cats, streams, null).movies.length, 3);
 });
 
@@ -84,7 +84,7 @@ test('probe: length, picture and sound tracks', () => {
   assert.deepEqual(p.audio.map((a) => [a.index, a.codec, a.language]), [[0, 'eac3', 'eng'], [1, 'aac', 'ger']]);
 });
 
-// --- against a fake DPTV-Server -----------------------------------------------------------------------
+// --- against a fake DPTVServer -----------------------------------------------------------------------
 
 const FILE = Buffer.alloc(5000, 7);
 let fake;

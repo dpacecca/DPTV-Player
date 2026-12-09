@@ -9,7 +9,7 @@ const PENDING_COOKIE = 'dptv_sso_pending';
 
 /**
  * Single sign-on with an OpenID Connect provider (Authentik): the authorisation-code flow with PKCE. Once
- * the provider vouches for someone, they use the DPTV-Server login linked to them (asked for once), or
+ * the provider vouches for someone, they use the DPTVServer login linked to them (asked for once), or
  * SSO_XC_USERNAME's when one is set.
  */
 export function ssoRouter(sessions, links) {
@@ -61,7 +61,7 @@ export function ssoRouter(sessions, links) {
     }
   });
 
-  /** Step 2: the provider sends the person back; check it, then sign in with their DPTV-Server login. */
+  /** Step 2: the provider sends the person back; check it, then sign in with their DPTVServer login. */
   router.get('/callback', async (req, res) => {
     const flow = req.cookies?.[FLOW_COOKIE] ? sessions.open(req.cookies[FLOW_COOKIE]) : null;
     res.clearCookie(FLOW_COOKIE, { path: '/' });
@@ -81,7 +81,7 @@ export function ssoRouter(sessions, links) {
         sessions.start(res, { ...login, sso: person });
         return res.redirect('/');
       }
-      // First time: the page asks once for their DPTV-Server login.
+      // First time: the page asks once for their DPTVServer login.
       res.cookie(PENDING_COOKIE, sessions.seal({ ...person, exp: Date.now() + 15 * 60_000 }), cookieOpts(15 * 60_000));
       res.redirect('/?sso_link=1');
     } catch (err) {
@@ -90,13 +90,13 @@ export function ssoRouter(sessions, links) {
     }
   });
 
-  /** Who is waiting to link a DPTV-Server login (after the provider signed them in). */
+  /** Who is waiting to link a DPTVServer login (after the provider signed them in). */
   router.get('/pending', (req, res) => {
     const p = req.cookies?.[PENDING_COOKIE] ? sessions.open(req.cookies[PENDING_COOKIE]) : null;
     res.json(p ? { name: p.name } : null);
   });
 
-  /** Step 3, once: link the DPTV-Server login to this person, then sign in. */
+  /** Step 3, once: link the DPTVServer login to this person, then sign in. */
   router.post('/link', express.json(), async (req, res) => {
     const p = req.cookies?.[PENDING_COOKIE] ? sessions.open(req.cookies[PENDING_COOKIE]) : null;
     if (!p) return res.status(401).json({ error: 'Sign in again' });
@@ -105,7 +105,7 @@ export function ssoRouter(sessions, links) {
       username: String(req.body?.username || '').trim(),
       password: String(req.body?.password || ''),
     };
-    if (!login.server || !login.username || !login.password) return res.status(400).json({ error: 'Enter your DPTV-Server login' });
+    if (!login.server || !login.username || !login.password) return res.status(400).json({ error: 'Enter your DPTVServer login' });
     try {
       const account = await signIn(login);
       links.set(p.sub, login);
@@ -117,7 +117,7 @@ export function ssoRouter(sessions, links) {
     }
   });
 
-  /** Forget the DPTV-Server login linked to the signed-in person; the next sign-in asks again. */
+  /** Forget the DPTVServer login linked to the signed-in person; the next sign-in asks again. */
   router.post('/unlink', sessions.required, (req, res) => {
     if (req.login.sso?.sub) links.remove(req.login.sso.sub);
     sessions.end(res);

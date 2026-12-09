@@ -30,8 +30,8 @@ type Playing = {
 };
 
 /**
- * Movies or Series, as on DPTV-Player for Android: categories on the left (for films also Trending, New
- * releases, genres and decades from DPTV-Server), posters on the right with Continue watching above them, a
+ * Movies or Series, as on DPTVPlayer for Android: categories on the left (for films also Trending, New
+ * releases, genres and decades from DPTVServer), posters on the right with Continue watching above them, a
  * title's page with Play / Resume, and for a show its seasons and episodes.
  */
 export function Vod({ kind, user, onSignedOut }: { kind: Kind; user: string; onSignedOut: () => void }) {

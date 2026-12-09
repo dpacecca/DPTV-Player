@@ -32,14 +32,14 @@ export async function playerApi(login, params = {}, { timeoutMs = 20_000 } = {})
       signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (err) {
-    throw new XcError(502, `DPTV-Server can't be reached (${err.name})`);
+    throw new XcError(502, `DPTVServer can't be reached (${err.name})`);
   }
   if (res.status === 401 || res.status === 403) throw new XcError(401, 'Wrong user name or password');
-  if (!res.ok) throw new XcError(502, `DPTV-Server answered ${res.status}`);
+  if (!res.ok) throw new XcError(502, `DPTVServer answered ${res.status}`);
   try {
     return await res.json();
   } catch {
-    throw new XcError(502, 'DPTV-Server sent something that is not JSON');
+    throw new XcError(502, 'DPTVServer sent something that is not JSON');
   }
 }
 

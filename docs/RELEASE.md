@@ -33,27 +33,27 @@ muss einen Tag pushen. Dauer: Tests ~2 Min, signierter Build ~20 Min.
 
 - Release-Notes: der `## vX.Y.Z`-Abschnitt in `CHANGELOG.md`, falls vorhanden; sonst die
   Commit-Titel seit dem letzten Release.
-- Ergebnis: `DPTV-Player-vX.Y.Z.apk` (arm) als GitHub-Release. Kein x86_64-APK mehr.
+- Ergebnis: `DPTVPlayer-vX.Y.Z.apk` (arm) als GitHub-Release. Kein x86_64-APK mehr.
 - Ein von Hand gepushter Tag `vX.Y.Z` funktioniert weiterhin genauso.
 - versionCode = Major×10000 + Minor×100 + Patch, daher Minor/Patch < 100 (der Button bricht sonst ab).
 
 ## In-App-Updates
 
-- `CoreBuildInfo.releaseRepo = "dpacecca/DPTV-Player-releases"` (`OwnTVApp.kt`),
+- `CoreBuildInfo.releaseRepo = "dpacecca/DPTVPlayer-releases"` (`OwnTVApp.kt`),
   `updateCheckOnStart = true` (Core `SettingsRepository.kt`). Manuell: More → Check for updates.
 - Der Updater fragt die GitHub-API ohne Login. Das Quell-Repo ist **privat** (404 ohne Login),
   daher veröffentlicht CI jedes Release zusätzlich im **öffentlichen** Repo
-  `dpacecca/DPTV-Player-releases` (nur Releases, kein Code; braucht mindestens einen Commit,
+  `dpacecca/DPTVPlayer-releases` (nur Releases, kein Code; braucht mindestens einen Commit,
   z. B. README, damit der Tag einen Branch hat).
-- Repo-Secret `RELEASES_REPO_TOKEN`: Fine-grained Token, nur Repo `dpacecca/DPTV-Player-releases`,
+- Repo-Secret `RELEASES_REPO_TOKEN`: Fine-grained Token, nur Repo `dpacecca/DPTVPlayer-releases`,
   Permission *Contents: Read and write*. Fehlt es, überspringt CI die Kopie mit Warnung.
 - Kopie nachholen / Token prüfen: Actions → *Mirror release* → Run workflow (Tag leer = neuestes
   Release). Schlägt mit klarer Meldung fehl, wenn das Secret fehlt oder keinen Zugriff hat.
 - Installation per `PackageInstaller`-Session: Download, Paketname prüfen, installieren. Ab Android 12
   mit `USER_ACTION_NOT_REQUIRED` — ohne Rückfrage, sobald die App sich einmal selbst aktualisiert hat
   (vorher ist der Dateimanager "Installer of record" und das System fragt einmal). Beim allerersten
-  In-App-Update fragt Android ausserdem einmal nach "Unbekannte Apps installieren" für DPTV-Player.
-- Release-Artefakt: `DPTV-Player-vX.Y.Z.apk` (arm); der Updater nimmt jedes `.apk`-Asset.
+  In-App-Update fragt Android ausserdem einmal nach "Unbekannte Apps installieren" für DPTVPlayer.
+- Release-Artefakt: `DPTVPlayer-vX.Y.Z.apk` (arm); der Updater nimmt jedes `.apk`-Asset.
 
 ## Externe Dienste
 

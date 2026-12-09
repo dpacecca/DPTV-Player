@@ -10,7 +10,7 @@ const OVERSCAN = 6;
 export type Selection = { channelId: string; start: number } | null;
 
 /**
- * The TV guide, as on DPTV-Player for Android: the CHANNEL column (logo tile, name, "CH n"), programmes along
+ * The TV guide, as on DPTVPlayer for Android: the CHANNEL column (logo tile, name, "CH n"), programmes along
  * a timeline with the now-line, the running programme lighter, a red dot on recordings. One click on a channel or
  * programme starts that channel in the preview (and shows the programme's details); a double click goes full
  * screen. Only the rows in view

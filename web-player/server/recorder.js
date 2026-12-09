@@ -6,7 +6,7 @@ import { config } from './config.js';
 import { playerApi, XcError } from './xc.js';
 
 /**
- * Recording through a DPTV-Recorder server, the same way DPTV-Player on Android does it
+ * Recording through a DPTVRecorder server, the same way DPTVPlayer on Android does it
  * (core RemoteRecorder.kt): schedule, list, cancel/delete and play back, authenticated with an API key
  * made in the recorder's Settings → Account → API keys.
  *
@@ -14,8 +14,8 @@ import { playerApi, XcError } from './xc.js';
  * Settings (kept in the data folder, sealed with the session key). The key never reaches the browser:
  * every call, and every byte of a recording, goes through this container.
  *
- * (2.9.14) With neither, a login whose DPTV-Server advertises a recorder (server_info.dptv_recorder_url)
- * signs in there with that same login (DPTV-Recorder 2.7.0, POST /api/auth/dptv) and keeps the key the
+ * (2.9.14) With neither, a login whose DPTVServer advertises a recorder (server_info.dptv_recorder_url)
+ * signs in there with that same login (DPTVRecorder 2.7.0, POST /api/auth/dptv) and keeps the key the
  * recorder issues. One set by hand (here or for everyone) always wins; Remove turns this off for the login.
  */
 
@@ -103,14 +103,14 @@ export async function recorderCall(rec, pathAndQuery, { method = 'GET', body, ti
       signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (err) {
-    throw new XcError(502, `DPTV-Recorder can't be reached (${err.name})`);
+    throw new XcError(502, `DPTVRecorder can't be reached (${err.name})`);
   }
   const text = await res.text();
   let json = null;
   try { json = text ? JSON.parse(text) : null; } catch { json = null; }
-  if (res.status === 401) throw Object.assign(new XcError(400, 'DPTV-Recorder did not accept the API key'), { unauthorized: true });
-  if (!res.ok) throw new XcError(res.status >= 500 ? 502 : 400, json?.error || `DPTV-Recorder answered ${res.status}`);
-  if (json === null && text) throw new XcError(502, 'That address is not a DPTV-Recorder');
+  if (res.status === 401) throw Object.assign(new XcError(400, 'DPTVRecorder did not accept the API key'), { unauthorized: true });
+  if (!res.ok) throw new XcError(res.status >= 500 ? 502 : 400, json?.error || `DPTVRecorder answered ${res.status}`);
+  if (json === null && text) throw new XcError(502, 'That address is not a DPTVRecorder');
   return json;
 }
 
@@ -124,10 +124,10 @@ export function recorderRouter(sessions) {
     const url = normalizeRecorderUrl(config.recorder.url);
     return url && config.recorder.apiKey ? { url, apiKey: config.recorder.apiKey } : null;
   };
-  /** Logins whose sign-in with DPTV-Server failed lately: tried again after an hour, not on every call. */
+  /** Logins whose sign-in with DPTVServer failed lately: tried again after an hour, not on every call. */
   const autoFailedAt = new Map();
 
-  /** (2.9.14) Signs this login in to the recorder its DPTV-Server advertises; null when there is none. */
+  /** (2.9.14) Signs this login in to the recorder its DPTVServer advertises; null when there is none. */
   async function signInWithServer(login) {
     const key = loginKey(login);
     if (Date.now() - (autoFailedAt.get(key) || 0) < AUTO_RETRY_MS) return null;
@@ -146,16 +146,16 @@ export function recorderRouter(sessions) {
       if (!res.ok || !apiKey.startsWith('dptv_')) throw new Error(`recorder answered ${res.status}`);
       store.set(key, { url, apiKey, auto: true });
       autoFailedAt.delete(key);
-      console.log('[dvr] signed in to DPTV-Recorder with a DPTV-Server login');
+      console.log('[dvr] signed in to DPTVRecorder with a DPTVServer login');
       return { url, apiKey, auto: true };
     } catch (err) {
       autoFailedAt.set(key, Date.now());
-      console.warn(`[dvr] DPTV-Server sign-in to the recorder skipped (${err instanceof XcError ? err.status : err.message})`);
+      console.warn(`[dvr] DPTVServer sign-in to the recorder skipped (${err instanceof XcError ? err.status : err.message})`);
       return null;
     }
   }
 
-  /** Where this login records: its own recorder, then the container's, then one signed in with DPTV-Server. */
+  /** Where this login records: its own recorder, then the container's, then one signed in with DPTVServer. */
   async function recorderOf(login) {
     const own = store.get(loginKey(login));
     if (own && !own.auto && !own.off) return { ...own, source: 'user' };
@@ -187,7 +187,7 @@ export function recorderRouter(sessions) {
   });
   const need = async (req) => {
     const rec = await recorderOf(req.login);
-    if (!rec) throw new XcError(409, 'Recording is not set up: add your DPTV-Recorder in Settings');
+    if (!rec) throw new XcError(409, 'Recording is not set up: add your DPTVRecorder in Settings');
     return rec;
   };
 
@@ -197,7 +197,7 @@ export function recorderRouter(sessions) {
     const rec = await recorderOf(req.login);
     res.json({
       configured: Boolean(rec),
-      /** Where it comes from: this login's own settings, the container's, or signed in with DPTV-Server. */
+      /** Where it comes from: this login's own settings, the container's, or signed in with DPTVServer. */
       source: rec?.source || null,
       url: rec?.url || '',
     });
@@ -208,14 +208,14 @@ export function recorderRouter(sessions) {
     const apiKey = String(req.body?.apiKey || '').trim();
     if (!url || !apiKey) throw new XcError(400, 'Enter the recorder\'s address and an API key');
     const list = await recorderCall({ url, apiKey }, '/api/recordings');
-    if (!Array.isArray(list)) throw new XcError(502, 'That address is not a DPTV-Recorder');
+    if (!Array.isArray(list)) throw new XcError(502, 'That address is not a DPTVRecorder');
     store.set(loginKey(req.login), { url, apiKey });
     res.json({ configured: true, source: 'user', url, recordings: list.length });
   }));
 
   router.delete('/config', (req, res) => {
     const own = store.get(loginKey(req.login));
-    // Removing the one signed in with DPTV-Server keeps it off for this login; removing one's own falls back.
+    // Removing the one signed in with DPTVServer keeps it off for this login; removing one's own falls back.
     if (own?.auto) store.set(loginKey(req.login), { off: true });
     else store.remove(loginKey(req.login));
     const env = envRecorder();
@@ -267,7 +267,7 @@ export function recorderRouter(sessions) {
       upstream = await openFile(link, req);
     }
     if (!upstream.ok && upstream.status !== 206) {
-      res.status(upstream.status === 416 ? 416 : 502).json({ error: `DPTV-Recorder answered ${upstream.status}` });
+      res.status(upstream.status === 416 ? 416 : 502).json({ error: `DPTVRecorder answered ${upstream.status}` });
       return;
     }
     res.status(upstream.status);
@@ -305,7 +305,7 @@ export function recorderRouter(sessions) {
         signal: controller.signal,
       });
     } catch (err) {
-      throw new XcError(502, `DPTV-Recorder can't be reached (${err.name})`);
+      throw new XcError(502, `DPTVRecorder can't be reached (${err.name})`);
     }
   }
 
