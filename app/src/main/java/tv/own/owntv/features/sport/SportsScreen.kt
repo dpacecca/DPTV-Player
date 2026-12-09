@@ -3,7 +3,6 @@ package tv.own.owntv.features.sport
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
-import androidx.compose.foundation.layout.Alignment
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,6 +14,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -215,10 +215,15 @@ fun SportsScreen(
                 active = pageActive,
             )
             else -> if (showReplays) {
-                val replaysVm: SportsReplaysViewModel = koinViewModel()
                 SportsReplaysScreen(
-                    viewModel = replaysVm,
-                    onReplaySelected = { },
+                    onChildFocused = onChildFocused,
+                    active = active,
+                    previewEnabled = previewEnabled,
+                    restoreFocus = restoreFocus,
+                    onRestored = onRestored,
+                    onContentScrolled = onContentScrolled,
+                    contentStart = contentStart,
+                    modifier = modifier,
                 )
             } else {
                 hubState.SaveableStateProvider(HubStateKey) {
@@ -366,7 +371,7 @@ private fun TabButton(
             .focusRequester(focusRequester)
             .onFocusChanged { if (it.hasFocus) onClick() }
             .background(
-                color = if (selected) StageColors.Primary else StageColors.Surface,
+                color = if (selected) StageColors.ControlFill else StageColors.Muted.copy(alpha = 0.1f),
                 shape = RoundedCornerShape(4.mpx)
             )
             .padding(12.mpx, 8.mpx),
