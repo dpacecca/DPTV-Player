@@ -300,6 +300,8 @@
         <item quantity="one">Watch live · %1$d channel</item>
         <item quantity="other">Watch live · %1$d channels</item>
     </plurals>
+    <string name="sport_replays_all_leagues">All</string>
+    <string name="common_menu">Menu</string>
     <!-- DPTV v2.9.0: Jellyfin. -->
     <string name="sport_jf_movies">Movies</string>
     <string name="sport_jf_shows">Shows</string>

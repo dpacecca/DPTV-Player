@@ -78,13 +78,11 @@
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	teamCrest
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	teamName
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	type
+4	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	\0
+1	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	\\d{4}-\\d{2}-\\d{2}
+1	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	vs|v\\.
 1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.mens
 1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.womens
-1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	\0
-1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	${tribeLeague.source.name.lowercase()}://replay/${fixture.id}
-1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	${tribeLeague.source.name.lowercase()}_${fixture.id}
-1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	formula
-1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	ice_hockey
 1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	,
 1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	last_watched_replay_id
 1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	last_watched_sport

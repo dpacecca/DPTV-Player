@@ -3,17 +3,22 @@ package tv.own.owntv.features.sport
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
 import androidx.tv.material3.Icon
@@ -34,6 +39,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Button
@@ -44,12 +50,24 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import org.koin.androidx.compose.koinViewModel
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.res.stringResource
+import tv.own.owntv.R
+import tv.own.owntv.ui.components.trapAllFocusExit
+import tv.own.owntv.ui.stage.StageSurface
+import tv.own.owntv.ui.stage.StageFocus
+import tv.own.owntv.ui.theme.StageColors
+import tv.own.owntv.ui.theme.stageText
 import tv.own.owntv.ui.theme.mpx
+import tv.own.owntv.features.sport.Crest
+import tv.own.owntv.features.sport.SportsChip
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 fun SportsReplaysScreen(
+    onPlayReplay: (String) -> Unit = {},
     onChildFocused: () -> Unit = {},
+    onBack: () -> Unit = {},
     active: Boolean = true,
     previewEnabled: Boolean = true,
     restoreFocus: Boolean = false,
@@ -77,10 +95,12 @@ fun SportsReplaysScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0F0F0F))
-            .padding(24.dp),
+            .background(StageColors.Background)
+            .padding(24.dp)
+            .trapAllFocusExit()
+            .focusGroup(),
     ) {
-        // Header: Title + Refresh + Customize buttons
+        // Header: Back button + Title + Refresh + Customize buttons
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -88,21 +108,45 @@ fun SportsReplaysScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                "Sports Replays",
-                style = TextStyle(
-                    fontSize = 32.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color(0xFF00D084),
-                ),
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                IconButton(
+                    onClick = onBack,
+                    modifier = Modifier.focusable(),
+                ) {
+                    Icon(
+                        Icons.Default.Menu,
+                        contentDescription = stringResource(R.string.common_menu),
+                        tint = StageColors.Accent,
+                    )
+                }
+
+                IconButton(
+                    onClick = onBack,
+                    modifier = Modifier.focusable(),
+                ) {
+                    Icon(
+                        Icons.Default.ArrowBack,
+                        contentDescription = stringResource(R.string.common_back),
+                        tint = StageColors.Accent,
+                    )
+                }
+
+                Text(
+                    stringResource(R.string.common_nav_sport_replays),
+                    style = stageText(32f, 700),
+                    color = StageColors.Accent,
+                )
+            }
 
             Row(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (lastFetchTime != null) {
                     Text(
-                        "Updated: ${formatTime(lastFetchTime!!)}",
+                        stringResource(R.string.sport_updated) + formatTime(lastFetchTime!!),
                         style = TextStyle(
                             fontSize = 12.sp,
                             color = Color(0xFF999999),
@@ -117,8 +161,8 @@ fun SportsReplaysScreen(
                 ) {
                     Icon(
                         Icons.Default.Refresh,
-                        contentDescription = "Refresh",
-                        tint = Color(0xFF00D084),
+                        contentDescription = stringResource(R.string.common_refresh),
+                        tint = StageColors.Accent,
                     )
                 }
 
@@ -128,8 +172,8 @@ fun SportsReplaysScreen(
                 ) {
                     Icon(
                         Icons.Default.Settings,
-                        contentDescription = "Customize Sports Order",
-                        tint = Color(0xFF00D084),
+                        contentDescription = stringResource(R.string.sport_customize),
+                        tint = StageColors.Accent,
                     )
                 }
             }
@@ -137,7 +181,7 @@ fun SportsReplaysScreen(
 
         // Sports Carousel (Horizontal scrolling)
         Text(
-            "My Sports",
+            stringResource(R.string.sport_my_sports),
             style = TextStyle(
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -147,15 +191,16 @@ fun SportsReplaysScreen(
         )
 
         LazyRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.mpx),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(bottom = 24.dp),
+                .padding(bottom = 24.dp)
+                .focusGroup(),
         ) {
             items(sportOrder) { sport ->
-                SportCarouselItem(
-                    sport = sport,
-                    selected = sport == selectedSport,
+                SportsChip(
+                    text = sport.capitalize(),
+                    on = sport == selectedSport,
                     onClick = { viewModel.setSport(sport) },
                 )
             }
@@ -164,20 +209,26 @@ fun SportsReplaysScreen(
         // League selector (if applicable)
         val leagues = viewModel.getLeaguesForSport(selectedSport)
         if (leagues.size > 1) {
-            Row(
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(12.mpx),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(bottom = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    .padding(bottom = 24.dp)
+                    .focusGroup(),
             ) {
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(leagues) { league ->
-                        SportButton(
-                            label = league,
-                            selected = league == (selectedLeague ?: "All"),
-                            onClick = { viewModel.setLeague(league) },
-                        )
-                    }
+                item {
+                    SportsChip(
+                        text = stringResource(R.string.common_all),
+                        on = selectedLeague == null,
+                        onClick = { viewModel.setLeague(null) },
+                    )
+                }
+                items(leagues) { league ->
+                    SportsChip(
+                        text = league,
+                        on = league == selectedLeague,
+                        onClick = { viewModel.setLeague(league) },
+                    )
                 }
             }
         }
@@ -186,35 +237,42 @@ fun SportsReplaysScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color(0xFF1A1A1A))
-                .border(1.dp, Color(0xFF333333)),
+                .background(StageColors.Background)
+                .trapAllFocusExit()
+                .focusGroup(),
         ) {
             when (val state = replaysState) {
                 is SportsReplaysViewModel.ReplaysState.Loading -> {
                     Text(
-                        "Loading replays...",
+                        stringResource(R.string.sport_loading_replays),
                         modifier = Modifier.align(Alignment.Center),
-                        color = Color(0xFF999999),
+                        color = StageColors.Muted,
                     )
                 }
 
                 is SportsReplaysViewModel.ReplaysState.Content -> {
                     if (state.replays.isEmpty()) {
                         Text(
-                            "No replays available",
+                            stringResource(R.string.sport_no_replays),
                             modifier = Modifier.align(Alignment.Center),
-                            color = Color(0xFF999999),
+                            color = StageColors.Muted,
                         )
                     } else {
                         LazyColumn(
-                            modifier = Modifier.fillMaxSize(),
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .focusGroup(),
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                             userScrollEnabled = true,
                         ) {
-                            items(state.replays) { replay ->
+                            items(state.replays.filter { it.sources.isNotEmpty() }) { replay ->
                                 ReplayCard(
                                     replay = replay,
-                                    onClick = { /* TODO: Handle replay selection */ },
+                                    onClick = {
+                                        replay.sources.firstOrNull()?.let { source ->
+                                            onPlayReplay(source.url)
+                                        }
+                                    },
                                 )
                             }
                         }
@@ -223,82 +281,21 @@ fun SportsReplaysScreen(
 
                 is SportsReplaysViewModel.ReplaysState.Error -> {
                     Text(
-                        "Failed to load replays",
+                        stringResource(R.string.sport_load_failed),
                         modifier = Modifier.align(Alignment.Center),
-                        color = Color.Red,
+                        color = StageColors.Alert,
                     )
                 }
 
                 is SportsReplaysViewModel.ReplaysState.Idle -> {
                     Text(
-                        "Select a sport",
+                        stringResource(R.string.sport_select_sport),
                         modifier = Modifier.align(Alignment.Center),
-                        color = Color(0xFF999999),
+                        color = StageColors.Muted,
                     )
                 }
             }
         }
-    }
-}
-
-@OptIn(ExperimentalTvMaterial3Api::class)
-@Composable
-fun SportCarouselItem(
-    sport: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-) {
-    var focused by remember { mutableStateOf(false) }
-
-    Surface(
-        onClick = onClick,
-        modifier = Modifier
-            .focusable()
-            .onFocusChanged { focused = it.isFocused }
-            .border(
-                2.dp,
-                when {
-                    selected -> Color(0xFF00D084)
-                    focused -> Color(0xFF666666)
-                    else -> Color(0xFF333333)
-                },
-            ),
-    ) {
-        Text(
-            sport.capitalize(),
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
-            color = if (selected) Color(0xFF00D084) else Color.White,
-            fontSize = 13.sp,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-        )
-    }
-}
-
-@OptIn(ExperimentalTvMaterial3Api::class)
-@Composable
-fun SportButton(
-    label: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-) {
-    var focused by remember { mutableStateOf(false) }
-
-    Surface(
-        onClick = onClick,
-        modifier = Modifier
-            .focusable()
-            .onFocusChanged { focused = it.isFocused }
-            .border(
-                2.dp,
-                if (selected) Color(0xFF00D084) else if (focused) Color(0xFF666666) else Color(0xFF333333),
-            ),
-    ) {
-        Text(
-            label,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-            color = if (selected) Color(0xFF00D084) else Color.White,
-            fontSize = 12.sp,
-        )
     }
 }
 
@@ -307,99 +304,45 @@ fun ReplayCard(
     replay: SportsReplaysApi.ReplayMatch,
     onClick: () -> Unit,
 ) {
-    var focused by remember { mutableStateOf(false) }
-
-    Surface(
+    val r = 20.mpx
+    StageSurface(
         onClick = onClick,
+        radius = r,
+        focusStyle = StageFocus.FX,
+        contentAlignment = Alignment.TopStart,
         modifier = Modifier
             .fillMaxWidth()
-            .focusable()
-            .onFocusChanged { focused = it.isFocused }
-            .background(if (focused) Color(0xFF2A2A2A) else Color(0xFF1A1A1A))
-            .border(1.dp, if (focused) Color(0xFF00D084) else Color(0xFF333333))
-            .padding(12.dp),
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 8.dp),
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.Top,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        replay.title,
-                        style = TextStyle(
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = if (focused) Color(0xFF00D084) else Color.White,
-                        ),
-                    )
-
-                    if (replay.homeTeam != null && replay.awayTeam != null) {
-                        Text(
-                            "${replay.homeTeam} vs ${replay.awayTeam}",
-                            style = TextStyle(
-                                fontSize = 12.sp,
-                                color = Color(0xFF999999),
-                            ),
-                        )
-                    }
-
-                    if (replay.league != null) {
-                        Text(
-                            replay.league,
-                            style = TextStyle(
-                                fontSize = 11.sp,
-                                color = Color(0xFF666666),
-                            ),
-                        )
-                    }
-                }
-
-                Column(
-                    horizontalAlignment = Alignment.End,
-                ) {
-                    Text(
-                        formatDate(replay.date),
-                        style = TextStyle(
-                            fontSize = 12.sp,
-                            color = Color(0xFF999999),
-                        ),
-                    )
-
-                    Text(
-                        "${replay.duration} min • ${replay.quality}",
-                        style = TextStyle(
-                            fontSize = 11.sp,
-                            color = Color(0xFF666666),
-                        ),
-                    )
-                }
+            .height(200.mpx),
+        idle = Modifier
+            .background(StageColors.Ink.copy(alpha = 0.045f), RoundedCornerShape(r)),
+    ) { _ ->
+        Column(Modifier.fillMaxSize().padding(horizontal = 20.mpx, vertical = 16.mpx)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                val day = formatDateOnly(replay.date)
+                Text(day, style = stageText(16.5f, 600), color = StageColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                Text(formatTimeOnly(replay.date), style = stageText(17, 800), maxLines = 1, overflow = TextOverflow.Ellipsis, color = StageColors.Muted)
             }
 
-            // Source buttons
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                replay.sources.forEach { source ->
-                    Text(
-                        source.name,
-                        style = TextStyle(
-                            fontSize = 10.sp,
-                            color = Color(0xFF00D084),
-                        ),
-                        modifier = Modifier
-                            .background(Color(0xFF0F2A1F))
-                            .padding(horizontal = 8.dp, vertical = 4.dp),
-                    )
+            if (replay.homeTeam != null && replay.awayTeam != null) {
+                Spacer(Modifier.height(12.mpx))
+                Row(horizontalArrangement = Arrangement.spacedBy(13.mpx), verticalAlignment = Alignment.CenterVertically) {
+                    Crest(replay.homeLogo, replay.homeTeam, 42)
+                    Text(replay.homeTeam, style = stageText(21, 700), color = StageColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                 }
+
+                Spacer(Modifier.height(12.mpx))
+                Row(horizontalArrangement = Arrangement.spacedBy(13.mpx), verticalAlignment = Alignment.CenterVertically) {
+                    Crest(replay.awayLogo, replay.awayTeam, 42)
+                    Text(replay.awayTeam, style = stageText(21, 700), color = StageColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                }
+            } else {
+                Spacer(Modifier.height(12.mpx))
+                Text(cleanTitle(replay.title), style = stageText(21, 700), color = StageColors.Text, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+
+            Spacer(Modifier.weight(1f))
+            if (replay.location != null) {
+                Text(replay.location, style = stageText(16.5f, 600), color = StageColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -543,6 +486,18 @@ private fun formatDate(epochMillis: Long): String {
     return instant.atZone(java.time.ZoneId.systemDefault()).format(formatter)
 }
 
+private fun formatDateOnly(epochMillis: Long): String {
+    val instant = Instant.ofEpochMilli(epochMillis)
+    val formatter = DateTimeFormatter.ofPattern("MMM d").withLocale(Locale.getDefault())
+    return instant.atZone(java.time.ZoneId.systemDefault()).format(formatter)
+}
+
+private fun formatTimeOnly(epochMillis: Long): String {
+    val instant = Instant.ofEpochMilli(epochMillis)
+    val formatter = DateTimeFormatter.ofPattern("HH:mm").withLocale(Locale.getDefault())
+    return instant.atZone(java.time.ZoneId.systemDefault()).format(formatter)
+}
+
 private fun formatTime(epochMillis: Long): String {
     val instant = Instant.ofEpochMilli(epochMillis)
     val formatter = DateTimeFormatter.ofPattern("HH:mm").withLocale(Locale.getDefault())
@@ -555,4 +510,16 @@ private fun String.capitalize(): String {
         .joinToString(" ") { word ->
             word.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }
         }
+}
+
+private fun cleanTitle(title: String): String {
+    var clean = title.replace("_", " ")
+        .replace(Regex("""\[.*?\]"""), "")
+        .replace(Regex("""\(.*?\)"""), "")
+        .trim()
+    clean = clean.split(" ")
+        .joinToString(" ") { word ->
+            word.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }
+        }
+    return clean.trim().ifEmpty { title }
 }
