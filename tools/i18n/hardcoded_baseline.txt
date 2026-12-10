@@ -1175,6 +1175,14 @@
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	type
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	venue
 2	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	x-rapidapi-key
+4	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	\0
+1	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	$BASE/stremio/catalog
+1	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	$BASE/stremio/manifest.json
+1	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	$CATALOG/sports/$sport/replays.json
+1	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	\\d{4}-\\d{2}-\\d{2}
+1	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	mediafusion://replay/$id
+1	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	mediafusion_$id
+1	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	vs|v\\.
 1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	AE
 1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	AL
 1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	AR

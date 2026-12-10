@@ -19,6 +19,22 @@
 # category protocol: Stable protocol or comparison identifier.
 # category technical: Reviewed non-user-facing technical literal.
 
+1	regex	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	,
+2	regex	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	-
+1	regex	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	720p
+1	regex	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	MediaFusion
+1	json	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	available
+1	json	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	description
+1	regex	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	en
+1	regex	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	https://mediafusion.fun
+1	json	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	id
+1	json	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	logo
+1	json	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	metas
+1	json	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	name
+1	json	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	poster
+1	json	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	stream
+1	json	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	vs
+1	regex	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	|
 2	regex	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	HH:mm
 1	regex	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	MMM d
 2	regex	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	_
