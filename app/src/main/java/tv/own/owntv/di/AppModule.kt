@@ -35,6 +35,7 @@ import tv.own.owntv.features.settings.EpgSourcesViewModel
 import tv.own.owntv.features.settings.HomeSettingsViewModel
 import tv.own.owntv.features.settings.LanguageSettingsViewModel
 import tv.own.owntv.features.sport.EspnApi
+import tv.own.owntv.features.sport.MediaFusionApi
 import tv.own.owntv.features.sport.TribeApi
 import tv.own.owntv.features.sport.SportsApi
 import tv.own.owntv.features.sport.SportsReplaysApi
