@@ -95,7 +95,7 @@ fun SportsReplaysScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(StageColors.Background)
+            .background(StageColors.Ink)
             .padding(24.dp)
             .trapAllFocusExit()
             .focusGroup(),
@@ -119,7 +119,7 @@ fun SportsReplaysScreen(
                     Icon(
                         Icons.Default.Menu,
                         contentDescription = stringResource(R.string.common_menu),
-                        tint = StageColors.Accent,
+                        tint = StageColors.ControlFill,
                     )
                 }
 
@@ -130,14 +130,14 @@ fun SportsReplaysScreen(
                     Icon(
                         Icons.Default.ArrowBack,
                         contentDescription = stringResource(R.string.common_back),
-                        tint = StageColors.Accent,
+                        tint = StageColors.ControlFill,
                     )
                 }
 
                 Text(
                     stringResource(R.string.common_nav_sport_replays),
                     style = stageText(32f, 700),
-                    color = StageColors.Accent,
+                    color = StageColors.ControlFill,
                 )
             }
 
@@ -162,7 +162,7 @@ fun SportsReplaysScreen(
                     Icon(
                         Icons.Default.Refresh,
                         contentDescription = stringResource(R.string.common_refresh),
-                        tint = StageColors.Accent,
+                        tint = StageColors.ControlFill,
                     )
                 }
 
