@@ -105,7 +105,7 @@ class MediaFusionApi(private val client: OkHttpClient) {
         if (parts.isNotEmpty()) {
             val matchup = parts[0]
             if (matchup.contains("vs", ignoreCase = true)) {
-                val teams = matchup.split(Regex("vs|v\\."), ignoreCase = true)
+                val teams = matchup.split(Regex("vs|v\\.", RegexOption.IGNORE_CASE))
                 if (teams.size >= 2) {
                     homeTeam = teams[0].trim()
                     awayTeam = teams[1].trim()
