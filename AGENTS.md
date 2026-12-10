@@ -71,7 +71,9 @@ Neues Wissen gehört nach `docs/`, nie nach `HANDOFF.md` oder in den Root.
 
 ## 7. Releases after every merge (user rule, 2026-10-14)
 
-- Releases are manual: user triggers Actions → *Android CI* → *Run workflow* on `master` with input
-  `release=<choice>` (patch/minor/major). The workflow bumps the newest `vX.Y.Z` tag, builds
-  the signed APKs and publishes the GitHub Release (it creates the tag; agents cannot push tags).
-- Agents do not automatically ask or trigger releases — releases are user-initiated only.
+- Agents automatically trigger releases after a successful build when instructed to test and build:
+  On successful build completion, agents trigger Actions → *Android CI* → *Run workflow* on `master` 
+  with input `release=patch` to bump the patch version, build signed APKs, and publish the GitHub 
+  Release (the workflow creates the tag; agents cannot push tags directly).
+- Release triggering is automatic when build passes as part of "test and build" workflow; manual
+  triggering is only needed for explicit user requests outside the normal workflow.
