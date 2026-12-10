@@ -300,8 +300,18 @@
         <item quantity="one">Watch live · %1$d channel</item>
         <item quantity="other">Watch live · %1$d channels</item>
     </plurals>
+    <string name="common_all">All</string>
+    <string name="common_back">Back</string>
+    <string name="common_refresh">Refresh</string>
+    <string name="common_nav_sport_replays">Sport Replays</string>
+    <string name="sport_updated">Updated</string>
+    <string name="sport_customize">Customize</string>
+    <string name="sport_my_sports">My Sports</string>
+    <string name="sport_loading_replays">Loading replays…</string>
     <string name="sport_replays_all_leagues">All</string>
     <string name="sport_select_sport">Select a sport</string>
+    <string name="sport_no_replays">No replays available</string>
+    <string name="sport_load_failed">Failed to load replays</string>
     <string name="common_menu">Menu</string>
     <!-- DPTV v2.9.0: Jellyfin. -->
     <string name="sport_jf_movies">Movies</string>
