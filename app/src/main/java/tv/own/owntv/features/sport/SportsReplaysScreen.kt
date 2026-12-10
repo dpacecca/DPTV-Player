@@ -173,7 +173,7 @@ fun SportsReplaysScreen(
                     Icon(
                         Icons.Default.Settings,
                         contentDescription = stringResource(R.string.sport_customize),
-                        tint = StageColors.Accent,
+                        tint = StageColors.ControlFill,
                     )
                 }
             }
@@ -237,7 +237,7 @@ fun SportsReplaysScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(StageColors.Background)
+                .background(StageColors.Ink)
                 .trapAllFocusExit()
                 .focusGroup(),
         ) {
