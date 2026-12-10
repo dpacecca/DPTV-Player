@@ -283,7 +283,7 @@ fun SportsReplaysScreen(
                     Text(
                         stringResource(R.string.sport_load_failed),
                         modifier = Modifier.align(Alignment.Center),
-                        color = StageColors.Alert,
+                        color = StageColors.Danger,
                     )
                 }
 

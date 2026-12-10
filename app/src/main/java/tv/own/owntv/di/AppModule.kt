@@ -223,8 +223,9 @@ val appModule = module {
     singleOf(::SportsCalendarRepository)
     singleOf(::SportRecordingPlanner)
     viewModelOf(::SportsViewModel)
-    // Sports replays aggregation via Tribe API (v3.0.0).
-    single { SportsReplaysApi(get(), get(), androidContext()) }
+    // Sports replays aggregation via MediaFusion (v3.1.3).
+    singleOf(::MediaFusionApi)
+    single<SportsReplaysApi> { SportsReplaysApi(get(), get(), androidContext()) }
     viewModelOf(::SportsReplaysViewModel)
     // Settings › Remote shortcuts › Player buttons (OwnTV #287).
     viewModelOf(::PlayerButtonsSettingsViewModel)
