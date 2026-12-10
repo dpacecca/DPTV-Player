@@ -4,6 +4,39 @@
 # Phase 1 deletes occurrences until this file is empty; the CI guard then becomes absolute.
 # Format: <count>\t<relative path>\t<content with \t/\n escaped>
 
+1	app/src/main/java/tv/own/owntv/MainActivity.kt	BgImage
+1	app/src/main/java/tv/own/owntv/MainActivity.kt	OwnTVHome
+1	app/src/main/java/tv/own/owntv/MainActivity.kt	RememberReturnType
+2	app/src/main/java/tv/own/owntv/MainActivity.kt	background
+1	app/src/main/java/tv/own/owntv/MainActivity.kt	blur: bounds decode failed for $path
+1	app/src/main/java/tv/own/owntv/MainActivity.kt	blur: crop/scale/blur threw ${t.javaClass.simpleName}: ${t.message}
+1	app/src/main/java/tv/own/owntv/MainActivity.kt	blur: decodeFile returned null for $path
+1	app/src/main/java/tv/own/owntv/MainActivity.kt	blur: produceState failed: ${it.javaClass.simpleName}: ${it.message}
+1	app/src/main/java/tv/own/owntv/MainActivity.kt	database probe failed: $error
+1	app/src/main/java/tv/own/owntv/MainActivity.kt	db-probed
+1	app/src/main/java/tv/own/owntv/MainActivity.kt	destination-ready
+1	app/src/main/java/tv/own/owntv/MainActivity.kt	first-composition
+2	app/src/main/java/tv/own/owntv/MainActivity.kt	none
+1	app/src/main/java/tv/own/owntv/MainActivity.kt	onCreate deepLinkHost=${intent.data?.host} deepLinkType=${pendingDeepLink?.javaClass?.simpleName ?: "none"}
+1	app/src/main/java/tv/own/owntv/MainActivity.kt	onNewIntent deepLinkHost=${intent.data?.host} deepLinkType=${pendingDeepLink?.javaClass?.simpleName ?: "none"}
+1	app/src/main/java/tv/own/owntv/MainActivity.kt	profile-id-loaded
+1	app/src/main/java/tv/own/owntv/MainActivity.kt	profiles-loaded
+2	app/src/main/java/tv/own/owntv/MainActivity.kt	start
+1	app/src/main/java/tv/own/owntv/OwnTVApp.kt	DEPRECATION
+1	app/src/main/java/tv/own/owntv/OwnTVApp.kt	dpacecca/DPTV-Player-releases
+1	app/src/main/java/tv/own/owntv/OwnTVApp.kt	image_cache
+1	app/src/main/java/tv/own/owntv/OwnTVApp.kt	koin-started
+3	app/src/main/java/tv/own/owntv/core/i18n/LocalizedContent.kt	\0
+1	app/src/main/java/tv/own/owntv/features/autostart/AutoStart.kt	\0
+1	app/src/main/java/tv/own/owntv/features/autostart/AutoStart.kt	/proc/self/cmdline
+1	app/src/main/java/tv/own/owntv/features/autostart/AutoStart.kt	:autostart
+1	app/src/main/java/tv/own/owntv/features/autostart/AutoStart.kt	package:${context.packageName}
+1	app/src/main/java/tv/own/owntv/features/autostart/AutoStartLaunchMark.kt	\0
+1	app/src/main/java/tv/own/owntv/features/autostart/AutoStartLaunchMark.kt	auto_start_launch
+1	app/src/main/java/tv/own/owntv/features/autostart/AutoStartOptions.kt	on_boot
+1	app/src/main/java/tv/own/owntv/features/autostart/AutoStartOptions.kt	on_wake
+1	app/src/main/java/tv/own/owntv/features/autostart/AutoStartOptions.kt	owntv_auto_start
+1	app/src/main/java/tv/own/owntv/features/autostart/WakeListenerService.kt	owntv_auto_start
 1	app/src/main/java/tv/own/owntv/features/customize/BulkRenameDialogs.kt	\0
 1	app/src/main/java/tv/own/owntv/features/customize/BulkRenameDialogs.kt	ADD
 1	app/src/main/java/tv/own/owntv/features/customize/BulkRenameDialogs.kt	PREFIX
@@ -11,36 +44,1097 @@
 1	app/src/main/java/tv/own/owntv/features/customize/BulkRenameDialogs.kt	SUFFIX
 2	app/src/main/java/tv/own/owntv/features/customize/BulkRenameDialogs.kt	▾
 1	app/src/main/java/tv/own/owntv/features/customize/BulkRenameDialogs.kt	✕
+1	app/src/main/java/tv/own/owntv/features/customize/CustomizeItemsScreen.kt	\0
 3	app/src/main/java/tv/own/owntv/features/customize/CustomizeItemsViewModel.kt	\0
+1	app/src/main/java/tv/own/owntv/features/customize/CustomizeItemsViewModel.kt	EPISODE not applicable
+2	app/src/main/java/tv/own/owntv/features/customize/CustomizeItemsViewModel.kt	EPISODE not applicable to category items
+4	app/src/main/java/tv/own/owntv/features/customize/CustomizeScreen.kt	\0
 1	app/src/main/java/tv/own/owntv/features/customize/CustomizeScreen.kt	ALPHA
+2	app/src/main/java/tv/own/owntv/features/customize/CustomizeScreen.kt	BULK
+2	app/src/main/java/tv/own/owntv/features/customize/CustomizeScreen.kt	BULK_CLEANUP
+3	app/src/main/java/tv/own/owntv/features/customize/CustomizeScreen.kt	HIDE
+2	app/src/main/java/tv/own/owntv/features/customize/CustomizeScreen.kt	NEW
+2	app/src/main/java/tv/own/owntv/features/customize/CustomizeScreen.kt	PIN_CHANGE
+2	app/src/main/java/tv/own/owntv/features/customize/CustomizeScreen.kt	PIN_REMOVE
+3	app/src/main/java/tv/own/owntv/features/customize/CustomizeScreen.kt	PIN_SET
 1	app/src/main/java/tv/own/owntv/features/customize/CustomizeScreen.kt	PLAYLIST
+2	app/src/main/java/tv/own/owntv/features/customize/CustomizeScreen.kt	SHOW
+1	app/src/main/java/tv/own/owntv/features/customize/CustomizeScreen.kt	confirm
+1	app/src/main/java/tv/own/owntv/features/customize/CustomizeScreen.kt	first
 1	app/src/main/java/tv/own/owntv/features/customize/CustomizeScreen.kt	hid:${entry.key}
+1	app/src/main/java/tv/own/owntv/features/customize/CustomizeScreen.kt	▶
+1	app/src/main/java/tv/own/owntv/features/customize/CustomizeViewModel.kt	\0
 1	app/src/main/java/tv/own/owntv/features/customize/CustomizeViewModel.kt	Custom
 1	app/src/main/java/tv/own/owntv/features/customize/MoveToCategoryDialog.kt	new
+1	app/src/main/java/tv/own/owntv/features/downloads/DownloadsScreen.kt	\0
+1	app/src/main/java/tv/own/owntv/features/downloads/DownloadsScreen.kt	/
+1	app/src/main/java/tv/own/owntv/features/downloads/DownloadsScreen.kt	content://
+1	app/src/main/java/tv/own/owntv/features/downloads/DownloadsScreen.kt	d_${it.id}
+1	app/src/main/java/tv/own/owntv/features/downloads/DownloadsScreen.kt	hdr_$labelRes
+1	app/src/main/java/tv/own/owntv/features/downloads/DownloadsScreen.kt	jm
+1	app/src/main/java/tv/own/owntv/features/downloads/DownloadsScreen.kt	primary
+1	app/src/main/java/tv/own/owntv/features/downloads/DownloadsViewModel.kt	\0
+1	app/src/main/java/tv/own/owntv/features/epg/EpgScreen.kt	\0
+1	app/src/main/java/tv/own/owntv/features/epg/EpgScreen.kt	$p
+1	app/src/main/java/tv/own/owntv/features/epg/EpgScreen.kt	4K
+1	app/src/main/java/tv/own/owntv/features/epg/EpgScreen.kt	5.1
+1	app/src/main/java/tv/own/owntv/features/epg/EpgScreen.kt	7.1
+1	app/src/main/java/tv/own/owntv/features/epg/EpgScreen.kt	FPS
+1	app/src/main/java/tv/own/owntv/features/epg/EpgScreen.kt	MONO
+1	app/src/main/java/tv/own/owntv/features/epg/EpgScreen.kt	STEREO
+1	app/src/main/java/tv/own/owntv/features/epg/EpgScreen.kt	p
+3	app/src/main/java/tv/own/owntv/features/epg/EpgScreen.kt	·
+2	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	\0
+1	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	${channel.id}|$shift
+1	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	EpgViewModel
+1	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	Stalker catch-up resolve failed channelId=${channel.id}
+1	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	cache-reused
+1	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	first-load
+1	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	guide_load channels=${channels.size} rawChannels=${rawChannels.size}
+1	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	lookbackH=${lookbackMs / 3_600_000}
+1	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	rebuilt=$windowChanged reason=$rebuildReason cachedRows=${cachedRowCount()}
+1	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	sources-changed
+1	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	stored-count-changed
+1	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	stored=$stored sources=${ids.size}
+1	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	totalMs=${android.os.SystemClock.elapsedRealtime() - loadStartedAt}
+1	app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt	window-moved
+1	app/src/main/java/tv/own/owntv/features/epg/GuideCore.kt	·
+1	app/src/main/java/tv/own/owntv/features/epg/GuideNowNext.kt	NEXT
+1	app/src/main/java/tv/own/owntv/features/epg/GuideNowNext.kt	NOW
+1	app/src/main/java/tv/own/owntv/features/epg/GuideStage.kt	\0
+1	app/src/main/java/tv/own/owntv/features/epg/GuideStage.kt	EEE
+1	app/src/main/java/tv/own/owntv/features/epg/GuideStage.kt	EEEdMMM
+1	app/src/main/java/tv/own/owntv/features/epg/GuideStage.kt	MMMd
+1	app/src/main/java/tv/own/owntv/features/epg/GuideStage.kt	tnum
+4	app/src/main/java/tv/own/owntv/features/epg/GuideStage.kt	·
+1	app/src/main/java/tv/own/owntv/features/epg/GuideStage.kt	· $nowTitle
+1	app/src/main/java/tv/own/owntv/features/epg/GuideStage.kt	…
+1	app/src/main/java/tv/own/owntv/features/epg/GuideStage.kt	→
+1	app/src/main/java/tv/own/owntv/features/home/FeaturedHome.kt	home-featured
+1	app/src/main/java/tv/own/owntv/features/home/HomeExtras.kt	Primary
+1	app/src/main/java/tv/own/owntv/features/home/HomeExtras.kt	home_continue_removed
+1	app/src/main/java/tv/own/owntv/features/home/HomeExtras.kt	jf:
+1	app/src/main/java/tv/own/owntv/features/home/HomeExtras.kt	vod:$stableKey
+1	app/src/main/java/tv/own/owntv/features/home/HomeExtras.kt	|
+1	app/src/main/java/tv/own/owntv/features/home/HomeScreen.kt	%.1f
+1	app/src/main/java/tv/own/owntv/features/home/HomeScreen.kt	,
+1	app/src/main/java/tv/own/owntv/features/home/HomeScreen.kt	episode:${episode.id}
+1	app/src/main/java/tv/own/owntv/features/home/HomeScreen.kt	featured
+1	app/src/main/java/tv/own/owntv/features/home/HomeScreen.kt	live:${channel.id}
+1	app/src/main/java/tv/own/owntv/features/home/HomeScreen.kt	movie:${movie.id}
+1	app/src/main/java/tv/own/owntv/features/home/HomeScreen.kt	sport_row
+2	app/src/main/java/tv/own/owntv/features/home/HomeScreen.kt	w1280
+2	app/src/main/java/tv/own/owntv/features/home/HomeScreen.kt	w500
+2	app/src/main/java/tv/own/owntv/features/home/HomeScreen.kt	·
+2	app/src/main/java/tv/own/owntv/features/home/HomeScreen.kt	•
+1	app/src/main/java/tv/own/owntv/features/home/HomeScreen.kt	★
+1	app/src/main/java/tv/own/owntv/features/home/HomeViewModel.kt	EN
+1	app/src/main/java/tv/own/owntv/features/home/HomeViewModel.kt	home-data
+3	app/src/main/java/tv/own/owntv/features/home/HomeViewModel.kt	w1280
+1	app/src/main/java/tv/own/owntv/features/jellyfin/JellyfinScreen.kt	-
+2	app/src/main/java/tv/own/owntv/features/jellyfin/JellyfinScreen.kt	:
+1	app/src/main/java/tv/own/owntv/features/jellyfin/JellyfinScreen.kt	am
+1	app/src/main/java/tv/own/owntv/features/jellyfin/JellyfinScreen.kt	as
+1	app/src/main/java/tv/own/owntv/features/jellyfin/JellyfinScreen.kt	ce
+1	app/src/main/java/tv/own/owntv/features/jellyfin/JellyfinScreen.kt	cm
+1	app/src/main/java/tv/own/owntv/features/jellyfin/JellyfinScreen.kt	e-
+1	app/src/main/java/tv/own/owntv/features/jellyfin/JellyfinScreen.kt	ep:
+1	app/src/main/java/tv/own/owntv/features/jellyfin/JellyfinScreen.kt	h-
+1	app/src/main/java/tv/own/owntv/features/jellyfin/JellyfinScreen.kt	head
+1	app/src/main/java/tv/own/owntv/features/jellyfin/JellyfinScreen.kt	lm
+1	app/src/main/java/tv/own/owntv/features/jellyfin/JellyfinScreen.kt	loading
+1	app/src/main/java/tv/own/owntv/features/jellyfin/JellyfinScreen.kt	ls
+1	app/src/main/java/tv/own/owntv/features/jellyfin/JellyfinScreen.kt	nu
+1	app/src/main/java/tv/own/owntv/features/jellyfin/JellyfinScreen.kt	r-
+1	app/src/main/java/tv/own/owntv/features/jellyfin/JellyfinScreen.kt	seasons
+3	app/src/main/java/tv/own/owntv/features/jellyfin/JellyfinSignIn.kt	\0
+1	app/src/main/java/tv/own/owntv/features/jellyfin/JellyfinViewModel.kt	JellyfinVM
+1	app/src/main/java/tv/own/owntv/features/jellyfin/JellyfinViewModel.kt	jellyfin:
+1	app/src/main/java/tv/own/owntv/features/jellyfin/JellyfinViewModel.kt	shelves failed: ${e.javaClass.simpleName}
+1	app/src/main/java/tv/own/owntv/features/live/CatchupJumpDialog.kt	EEEHm
+1	app/src/main/java/tv/own/owntv/features/live/CatchupJumpDialog.kt	Hm
+1	app/src/main/java/tv/own/owntv/features/live/CatchupJumpDialog.kt	exact
+1	app/src/main/java/tv/own/owntv/features/live/CatchupManualTimeDialog.kt	:
+1	app/src/main/java/tv/own/owntv/features/live/CatchupManualTimeDialog.kt	EEEMMMd
+3	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	\0
+1	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	+
+1	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	EEE
+1	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	EEEMMMd
+1	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	add_to_multiview
+2	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	catchup
+1	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	channel
+2	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	epg_offset
+1	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	favourite
+1	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	hide
+2	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	match_epg
+1	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	move
+1	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	move_to_category
+1	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	play_external
+1	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	record
+1	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	remove_from_category
+1	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	remove_history
+1	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	rename
+1	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	schedule_record
+3	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	·
+1	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	−
+1	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	▶
+1	app/src/main/java/tv/own/owntv/features/live/LiveScreen.kt	◀
+3	app/src/main/java/tv/own/owntv/features/live/LiveStage.kt	\0
+1	app/src/main/java/tv/own/owntv/features/live/LiveStage.kt	Mbps
+1	app/src/main/java/tv/own/owntv/features/live/LiveStage.kt	__groups__
+1	app/src/main/java/tv/own/owntv/features/live/LiveStage.kt	__search__
+1	app/src/main/java/tv/own/owntv/features/live/LiveStage.kt	tnum
+2	app/src/main/java/tv/own/owntv/features/live/LiveStage.kt	·
+1	app/src/main/java/tv/own/owntv/features/live/LiveStage.kt	· $left
+6	app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt	\0
+1	app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt	#$it
+1	app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt	LiveEngine
+1	app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt	OwnTVHome
+1	app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt	catch-up '${ch.name}' prog='${programme.title}' -> ${tv.own.owntv.core.network.HttpClient.redactUrl(url)}
+1	app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt	catch-up external '${ch.name}' prog='${programme.title}'
+1	app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt	ensurePlaying history profile=$pid channelId=${channel.id}
+1	app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt	ensurePlaying history record failed channelId=${channel.id} profile=$pid
+1	app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt	stalker resolve failed channelId=${channel.id}
+1	app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt	tuneByNumber($number) failed
+1	app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt	zap: tune wait ${delayMs}ms — ${zapWaitReason(lastZapPressMs, now, singleConnection)}
+1	app/src/main/java/tv/own/owntv/features/live/LiveZapList.kt	LiveZapList
+1	app/src/main/java/tv/own/owntv/features/live/LiveZapList.kt	direct tune: zap rebuild failed
+1	app/src/main/java/tv/own/owntv/features/live/ScheduleRecordingDialog.kt	:
+1	app/src/main/java/tv/own/owntv/features/live/ScheduleRecordingDialog.kt	EEEMMMd
+1	app/src/main/java/tv/own/owntv/features/live/ZapTuneDelay.kt	(single-connection)
+1	app/src/main/java/tv/own/owntv/features/live/ZapTuneDelay.kt	isolated$panel
+1	app/src/main/java/tv/own/owntv/features/live/ZapTuneDelay.kt	rapid (previous press ${nowMs - (lastPressMs ?: nowMs)}ms ago)$panel
+2	app/src/main/java/tv/own/owntv/features/more/MorePages.kt	\0
+1	app/src/main/java/tv/own/owntv/features/more/MorePages.kt	$it
+1	app/src/main/java/tv/own/owntv/features/more/MorePages.kt	%d:%02d
+1	app/src/main/java/tv/own/owntv/features/more/MorePages.kt	dMMM
+1	app/src/main/java/tv/own/owntv/features/more/MoreScreen.kt	DEV
+1	app/src/main/java/tv/own/owntv/features/more/MoreScreen.kt	Developer
+1	app/src/main/java/tv/own/owntv/features/more/MoreScreen.kt	▶
+1	app/src/main/java/tv/own/owntv/features/more/PlaybackLogLines.kt	${it.groupValues[1]}://•••
+1	app/src/main/java/tv/own/owntv/features/more/PlaybackLogLines.kt	(?i)\\b([a-z][a-z0-9+.-]*)://[^\\s'")\\]]+
+1	app/src/main/java/tv/own/owntv/features/more/PlaybackLogLines.kt	^(\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{3}) (.*)$
+1	app/src/main/java/tv/own/owntv/features/more/PlaybackLogLines.kt	engine: timeshift:
+1	app/src/main/java/tv/own/owntv/features/more/PlaybackLogLines.kt	engine: tune '
+1	app/src/main/java/tv/own/owntv/features/more/PlaybackLogLines.kt	first frame after
+1	app/src/main/java/tv/own/owntv/features/more/PlaybackLogLines.kt	first position after
+1	app/src/main/java/tv/own/owntv/features/more/PlaybackLogLines.kt	sync-check:
+1	app/src/main/java/tv/own/owntv/features/more/PlaybackLogLines.kt	zap key press
+1	app/src/main/java/tv/own/owntv/features/more/PlaybackLogLines.kt	zap:
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	's
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	action
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	adventure
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	animation
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	comedy
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	crime
+2	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	decade
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	documentary
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	drama
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	family
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	fantasy
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	genre
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	history
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	horror
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	music
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	mystery
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	new
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	romance
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	science fiction
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	thriller
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	trending
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	tv movie
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	war
+1	app/src/main/java/tv/own/owntv/features/movies/CategoryCovers.kt	western
+1	app/src/main/java/tv/own/owntv/features/movies/MovieCarousels.kt	#
+1	app/src/main/java/tv/own/owntv/features/movies/MovieCarousels.kt	more
+1	app/src/main/java/tv/own/owntv/features/movies/MovieCarousels.kt	name
+1	app/src/main/java/tv/own/owntv/features/movies/MovieCarousels.kt	· ${category.films.size}
+5	app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt	\0
+1	app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt	${StorageAccess.sanitize(movie.name)}.${movie.containerExt ?: StorageAccess.extOf(movie.streamUrl)}
+1	app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt	MOVIE
+1	app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt	OwnTVHome
+2	app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt	external play history record failed movieId=${movie.id} profile=$pid
+1	app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt	play history record failed movieId=${movie.id} profile=$pid
+1	app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt	play movieId=${movie.id} -> external player
+1	app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt	play movieId=${movie.id} profile=$pid startPositionMs=$startPositionMs
+1	app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt	playExternal movieId=${movie.id}
+1	app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt	saveProgressNow movieId=${m.id} profile=$pid positionMs=$pos durationMs=$dur
+1	app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt	saveProgressNow progress save failed movieId=${m.id} profile=$pid
+1	app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt	stalker VOD reconnect resolve failed movieId=${movie.id}
+2	app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt	stalker resolve failed movieId=${movie.id}
+1	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	\0
+4	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	decade
+2	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	delete_subtitles
+1	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	discover
+1	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	download
+1	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	favourite
+4	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	genre
+1	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	hide
+1	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	mark_watched
+1	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	move
+1	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	move_to_category
+3	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	movie
+2	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	new
+1	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	play_external
+2	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	play_trailer
+1	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	refetch_tmdb
+2	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	remove_history
+1	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	set_tmdb_name
+2	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	tmdb_details
+2	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	trending
+1	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	w1280
+1	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	·
+1	app/src/main/java/tv/own/owntv/features/movies/MoviesScreen.kt	◀
+1	app/src/main/java/tv/own/owntv/features/movies/SmartKeys.kt	discover
+1	app/src/main/java/tv/own/owntv/features/movies/SmartKeys.kt	dptv:smart:
+1	app/src/main/java/tv/own/owntv/features/movies/SmartKeys.kt	group:decade
+1	app/src/main/java/tv/own/owntv/features/movies/SmartKeys.kt	group:genre
+5	app/src/main/java/tv/own/owntv/features/profiles/ProfileComponents.kt	\0
+1	app/src/main/java/tv/own/owntv/features/profiles/ProfilePictureChooser.kt	bmp
+1	app/src/main/java/tv/own/owntv/features/profiles/ProfilePictureChooser.kt	jpeg
+1	app/src/main/java/tv/own/owntv/features/profiles/ProfilePictureChooser.kt	jpg
+1	app/src/main/java/tv/own/owntv/features/profiles/ProfilePictureChooser.kt	png
+1	app/src/main/java/tv/own/owntv/features/profiles/ProfilePictureChooser.kt	webp
+1	app/src/main/java/tv/own/owntv/features/recordings/DvrPlanned.kt	p
+1	app/src/main/java/tv/own/owntv/features/recordings/DvrPlanned.kt	r
+1	app/src/main/java/tv/own/owntv/features/recordings/DvrScreen.kt	%d:%02d
+1	app/src/main/java/tv/own/owntv/features/recordings/DvrScreen.kt	%d:%02d:%02d
+1	app/src/main/java/tv/own/owntv/features/recordings/DvrScreen.kt	EEEdMMM
+1	app/src/main/java/tv/own/owntv/features/recordings/DvrScreen.kt	EEEdMMMyyyy
+1	app/src/main/java/tv/own/owntv/features/recordings/DvrThumbnails.kt	$id.jpg
+1	app/src/main/java/tv/own/owntv/features/recordings/DvrThumbnails.kt	content:
+1	app/src/main/java/tv/own/owntv/features/recordings/DvrThumbnails.kt	dvr_thumbs
+1	app/src/main/java/tv/own/owntv/features/recordings/DvrThumbnails.kt	file:
+1	app/src/main/java/tv/own/owntv/features/recordings/RecordingsScreen.kt	r_${it.id}
+1	app/src/main/java/tv/own/owntv/features/recordings/RecordingsScreen.kt	rhdr_$labelRes
+1	app/src/main/java/tv/own/owntv/features/recordings/RecordingsScreen.kt	rhdr_series
+1	app/src/main/java/tv/own/owntv/features/recordings/RecordingsScreen.kt	rs_${it.rule.id}
+3	app/src/main/java/tv/own/owntv/features/recordings/RecordingsViewModel.kt	\0
+1	app/src/main/java/tv/own/owntv/features/recordings/RecordingsViewModel.kt	DvrSync
+1	app/src/main/java/tv/own/owntv/features/recordings/RecordingsViewModel.kt	NO_SERVER
+3	app/src/main/java/tv/own/owntv/features/recordings/RecordingsViewModel.kt	dur_$id
+2	app/src/main/java/tv/own/owntv/features/recordings/RecordingsViewModel.kt	dur_${recording.id}
+1	app/src/main/java/tv/own/owntv/features/recordings/RecordingsViewModel.kt	dvr: no playback link for recording
+1	app/src/main/java/tv/own/owntv/features/recordings/RecordingsViewModel.kt	dvr_progress
+3	app/src/main/java/tv/own/owntv/features/recordings/RecordingsViewModel.kt	pos_$id
+1	app/src/main/java/tv/own/owntv/features/recordings/RecordingsViewModel.kt	pos_${recording.id}
+1	app/src/main/java/tv/own/owntv/features/recordings/RecordingsViewModel.kt	recording server sync failed
+2	app/src/main/java/tv/own/owntv/features/search/SearchScreen.kt	\0
+1	app/src/main/java/tv/own/owntv/features/search/SearchScreen.kt	,
+1	app/src/main/java/tv/own/owntv/features/search/SearchScreen.kt	all-channels
+1	app/src/main/java/tv/own/owntv/features/search/SearchScreen.kt	c${row.channel.id}
+1	app/src/main/java/tv/own/owntv/features/search/SearchScreen.kt	h-live
+1	app/src/main/java/tv/own/owntv/features/search/SearchScreen.kt	h-movies
+1	app/src/main/java/tv/own/owntv/features/search/SearchScreen.kt	h-ontv
+1	app/src/main/java/tv/own/owntv/features/search/SearchScreen.kt	h-series
+1	app/src/main/java/tv/own/owntv/features/search/SearchScreen.kt	m${movie.id}
+1	app/src/main/java/tv/own/owntv/features/search/SearchScreen.kt	p${found.programme.id}-${found.channel.id}
+1	app/src/main/java/tv/own/owntv/features/search/SearchScreen.kt	s${series.id}
+1	app/src/main/java/tv/own/owntv/features/search/SearchScreen.kt	▲
+1	app/src/main/java/tv/own/owntv/features/search/SearchScreen.kt	▶
+1	app/src/main/java/tv/own/owntv/features/search/SearchScreen.kt	★
+2	app/src/main/java/tv/own/owntv/features/search/SearchViewModel.kt	\0
+1	app/src/main/java/tv/own/owntv/features/search/SearchViewModel.kt	m${item.id}
+1	app/src/main/java/tv/own/owntv/features/search/SearchViewModel.kt	s${item.id}
+1	app/src/main/java/tv/own/owntv/features/series/SeriesScreen.kt	\0
+1	app/src/main/java/tv/own/owntv/features/series/SeriesScreen.kt	,
+2	app/src/main/java/tv/own/owntv/features/series/SeriesScreen.kt	delete_subtitles
+4	app/src/main/java/tv/own/owntv/features/series/SeriesScreen.kt	download
+2	app/src/main/java/tv/own/owntv/features/series/SeriesScreen.kt	favourite
+1	app/src/main/java/tv/own/owntv/features/series/SeriesScreen.kt	hide
+1	app/src/main/java/tv/own/owntv/features/series/SeriesScreen.kt	mark_watched
+1	app/src/main/java/tv/own/owntv/features/series/SeriesScreen.kt	move
+1	app/src/main/java/tv/own/owntv/features/series/SeriesScreen.kt	move_to_category
+1	app/src/main/java/tv/own/owntv/features/series/SeriesScreen.kt	play_external
+1	app/src/main/java/tv/own/owntv/features/series/SeriesScreen.kt	play_start
+4	app/src/main/java/tv/own/owntv/features/series/SeriesScreen.kt	play_trailer
+3	app/src/main/java/tv/own/owntv/features/series/SeriesScreen.kt	refetch_tmdb
+4	app/src/main/java/tv/own/owntv/features/series/SeriesScreen.kt	remove_history
+3	app/src/main/java/tv/own/owntv/features/series/SeriesScreen.kt	series
+2	app/src/main/java/tv/own/owntv/features/series/SeriesScreen.kt	set_tmdb_name
+6	app/src/main/java/tv/own/owntv/features/series/SeriesScreen.kt	tmdb_details
+1	app/src/main/java/tv/own/owntv/features/series/SeriesScreen.kt	w1280
+2	app/src/main/java/tv/own/owntv/features/series/SeriesScreen.kt	w300
+1	app/src/main/java/tv/own/owntv/features/series/SeriesScreen.kt	w780
+6	app/src/main/java/tv/own/owntv/features/series/SeriesScreen.kt	·
+1	app/src/main/java/tv/own/owntv/features/series/SeriesScreen.kt	◀
+3	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	\0
+1	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	${StorageAccess.sanitize(ep.name.ifBlank { "episode-${ep.episodeNumber}" })}.$ext
+1	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	${StorageAccess.sanitize(episode.name.ifBlank { "episode-${episode.episodeNumber}" })}.$ext
+3	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	EPISODE
+1	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	OwnTVHome
+1	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	SERIES
+1	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	Series
+1	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	episode-${ep.episodeNumber}
+1	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	episode-${episode.episodeNumber}
+2	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	external play episode history record failed episodeId=${episode.id} profile=$pid
+2	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	external play series history record failed seriesId=${episode.seriesId} profile=$pid
+1	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	openSeries seriesId=${s.id} profile=${ctx.value.profileId}
+1	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	playEpisodeExternal episodeId=${episode.id}
+1	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	playEpisodeQueue episode history record failed episodeId=${episode.id} profile=$pid
+1	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	playEpisodeQueue series history record failed seriesId=${episode.seriesId} profile=$pid
+1	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	playEpisodeQueue seriesId=${show.id} episodeId=${episode.id} -> external player
+1	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	playEpisodeQueue seriesId=${show.id} episodeId=${episode.id} profile=$pid queue=${queue.size} startIndex=$startIndex startPositionMs=$startPositionMs
+1	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	saveEpisodeProgressNow episodeId=${ep.id} profile=$pid positionMs=$pos durationMs=$dur
+1	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	saveEpisodeProgressNow progress save failed episodeId=${ep.id} profile=$pid
+1	app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt	stalker resolve failed episodeId=${episode.id}
+1	app/src/main/java/tv/own/owntv/features/settings/AccentPopup.kt	\0
+4	app/src/main/java/tv/own/owntv/features/settings/AccentPopup.kt	#
+1	app/src/main/java/tv/own/owntv/features/settings/AccentPopup.kt	4E952A
+3	app/src/main/java/tv/own/owntv/features/settings/BackupScreen.kt	\0
+1	app/src/main/java/tv/own/owntv/features/settings/BackupScreen.kt	dMMMyyyy
+1	app/src/main/java/tv/own/owntv/features/settings/ChNavSettingsScreen.kt	\0
+3	app/src/main/java/tv/own/owntv/features/settings/ChNavSettingsScreen.kt	false
+2	app/src/main/java/tv/own/owntv/features/settings/ChNavSettingsScreen.kt	true
+2	app/src/main/java/tv/own/owntv/features/settings/DeleteSubtitlesScreen.kt	\0
+1	app/src/main/java/tv/own/owntv/features/settings/DeleteSubtitlesScreen.kt	:S(\\d+)E(\\d+)$
+2	app/src/main/java/tv/own/owntv/features/settings/DeleteSubtitlesScreen.kt	ALL
+2	app/src/main/java/tv/own/owntv/features/settings/DeleteSubtitlesScreen.kt	MOVIES
+3	app/src/main/java/tv/own/owntv/features/settings/DeleteSubtitlesScreen.kt	SERIES
+1	app/src/main/java/tv/own/owntv/features/settings/DeleteSubtitlesScreen.kt	· S${season}E${episode}
+1	app/src/main/java/tv/own/owntv/features/settings/DeleteSubtitlesViewModel.kt	MOVIE
+1	app/src/main/java/tv/own/owntv/features/settings/DeleteSubtitlesViewModel.kt	SERIES
+1	app/src/main/java/tv/own/owntv/features/settings/DeveloperScreen.kt	Developer
+1	app/src/main/java/tv/own/owntv/features/settings/DeveloperScreen.kt	Every Stage component on one page, for checking against the mockup references.
+1	app/src/main/java/tv/own/owntv/features/settings/DeveloperScreen.kt	Forces a fresh TMDB trending download for every playlist, ignoring the multi-day fetch timer.
+1	app/src/main/java/tv/own/owntv/features/settings/DeveloperScreen.kt	Rebuild Now Trending
+1	app/src/main/java/tv/own/owntv/features/settings/DeveloperScreen.kt	Stage specimen
 8	app/src/main/java/tv/own/owntv/features/settings/DnsSettingsScreen.kt	\0
 1	app/src/main/java/tv/own/owntv/features/settings/DnsSettingsScreen.kt	${cfg.host}$p
 1	app/src/main/java/tv/own/owntv/features/settings/DnsSettingsScreen.kt	:${cfg.port}
 2	app/src/main/java/tv/own/owntv/features/settings/DnsSettingsScreen.kt	https://
-6	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	\0
-1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesViewModel.kt	OpenSubtitles
+6	app/src/main/java/tv/own/owntv/features/settings/EpgSourcesScreen.kt	\0
+2	app/src/main/java/tv/own/owntv/features/settings/EpgSourcesScreen.kt	▶
+1	app/src/main/java/tv/own/owntv/features/settings/EpgSourcesViewModel.kt	EpgSourcesViewModel
+1	app/src/main/java/tv/own/owntv/features/settings/EpgSourcesViewModel.kt	add
+1	app/src/main/java/tv/own/owntv/features/settings/EpgSourcesViewModel.kt	check now failed id=${source.id}
+1	app/src/main/java/tv/own/owntv/features/settings/EpgSourcesViewModel.kt	manual_resync
+1	app/src/main/java/tv/own/owntv/features/settings/EpgSourcesViewModel.kt	update
+1	app/src/main/java/tv/own/owntv/features/settings/FontSettingsScreen.kt	fonts
+1	app/src/main/java/tv/own/owntv/features/settings/HomeSettingsScreen.kt	\0
+1	app/src/main/java/tv/own/owntv/features/settings/HomeSettingsScreen.kt	▲ ▼
+1	app/src/main/java/tv/own/owntv/features/settings/HomeSettingsScreen.kt	▶
+1	app/src/main/java/tv/own/owntv/features/settings/LanguageSettingsScreen.kt	https://
+4	app/src/main/java/tv/own/owntv/features/settings/LocalSyncScreen.kt	\0
+1	app/src/main/java/tv/own/owntv/features/settings/LocalSyncScreen.kt	http://
+1	app/src/main/java/tv/own/owntv/features/settings/LocalSyncScreen.kt	localSyncBusy
+1	app/src/main/java/tv/own/owntv/features/settings/LocalSyncScreen.kt	localSyncBusyAngle
+1	app/src/main/java/tv/own/owntv/features/settings/LocalSyncScreen.kt	…
+7	app/src/main/java/tv/own/owntv/features/settings/ManageSourcesScreen.kt	\0
+1	app/src/main/java/tv/own/owntv/features/settings/ManageSourcesScreen.kt	▶
+10	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	\0
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	ar
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	bg
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	cs
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	da
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	de
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	el
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	en
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	es
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	es-MX
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	et
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	fa
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	fi
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	fr
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	he
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	hi
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	hr
+1	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	https://your-worker.example.workers.dev
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	hu
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	id
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	it
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	ja
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	ko
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	lt
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	lv
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	ms
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	nl
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	no
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	pl
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	pt-BR
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	pt-PT
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	ro
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	ru
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	sk
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	sl
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	sr
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	sv
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	th
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	tr
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	uk
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	vi
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	zh
+2	app/src/main/java/tv/own/owntv/features/settings/MetadataSettingsScreen.kt	•
+5	app/src/main/java/tv/own/owntv/features/settings/NetworkSettingsScreen.kt	\0
+8	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	\0
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	${locale.language}-${locale.country}
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	^(\\d{1,2}):(\\d{2}):(\\d{2})$
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	ar
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	bg
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	cs
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	da
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	de
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	el
+2	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	en
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	es
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	et
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	fa
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	fi
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	fr
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	he
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	hi
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	hr
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	hu
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	id
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	it
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	ja
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	ko
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	lt
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	lv
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	ms
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	nl
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	no
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	pl
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	pt-br
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	pt-pt
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	ro
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	ru
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	sk
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	sl
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	sr
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	sv
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	th
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	tr
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	uk
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	vi
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	zh-cn
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesAccountScreen.kt	zh-tw
+3	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesViewModel.kt	OpenSubtitles
 1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesViewModel.kt	manual refresh failed: ${it.javaClass.simpleName}: ${it.message}
 1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesViewModel.kt	sign-in failed: ${e.javaClass.simpleName}: ${e.message}
+1	app/src/main/java/tv/own/owntv/features/settings/OpenSubtitlesViewModel.kt	user-info refresh failed: ${it.message}
+1	app/src/main/java/tv/own/owntv/features/settings/PlayerButtonsSettingsScreen.kt	pb_hold_ok
+1	app/src/main/java/tv/own/owntv/features/settings/PlayerButtonsSettingsScreen.kt	pb_number_keys
+1	app/src/main/java/tv/own/owntv/features/settings/PlayerButtonsSettingsScreen.kt	pb_short_ok
+1	app/src/main/java/tv/own/owntv/features/settings/PlayerButtonsSettingsScreen.kt	pb_swap_ch
+1	app/src/main/java/tv/own/owntv/features/settings/RecordingSettingsScreen.kt	rec_post_roll
+1	app/src/main/java/tv/own/owntv/features/settings/RecordingSettingsScreen.kt	rec_pre_roll
+1	app/src/main/java/tv/own/owntv/features/settings/RecordingSettingsScreen.kt	rec_reserve
+1	app/src/main/java/tv/own/owntv/features/settings/RecordingSettingsScreen.kt	rec_watching
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	animations
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	app_startup
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	auto_start_boot
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	auto_start_wake
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	browsing_lists
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	catchup
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	catchup_sources
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	check_updates
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	epg_offset
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	focus_highlight
+3	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	fonts
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	guide_days
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	live_layout
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	live_opens_in
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	navigation
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	pb_hold_ok
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	pb_number_keys
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	pb_short_ok
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	pb_swap_ch
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	popup_size
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	quick_autoplay
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	quick_channel_numbers
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	quick_check_update
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	quick_hdr
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	quick_live_preview
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	quick_preview_sound
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	rec_post_roll
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	rec_pre_roll
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	rec_reserve
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	rec_watching
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	reminder_lead
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	reminders
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	tab_CH_NAV
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	tab_CONTENT_MENUS
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	tab_CUSTOMIZE
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	tab_DNS
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	tab_EPG
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	tab_GLASS_EFFECT
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	tab_GUIDE_WIDTH
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	tab_HOME
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	tab_METADATA
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	tab_NETWORK
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	tab_OPEN_SUBTITLES
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	tab_PANEL_WIDTH
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	tab_SOURCES
+3	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	tab_WEATHER
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	theme
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	ui_zoom
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	update_startup
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vod_layout
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_afr
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_afr_live
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_afr_pause
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_afr_resolution
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_audio_lang
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_audio_sync
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_autoplay
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_channel_numbers
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_external
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_ffmpeg_audio
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_hdr
+3	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_hw
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_latency_sources
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_live_engine
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_live_engine_sources
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_live_latency
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_live_left_right
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_live_preview
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_logging
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_max_quality
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_measured_stats
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_mini
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_multiview
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_multiview_tiles
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_night_mode
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_output_audio_delay
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_passthrough
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_preroll
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_preroll_sources
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_preview_audio
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_reset_audio_delay
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_reset_live_pins
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_reset_pins
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_reset_volume
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_reset_zoom
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_resume
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_rewind_step
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_seek_step
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_sub_lang
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_sub_style
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_surround
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_timeshift
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_timeshift_window
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_tune_timeout
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_tune_timeout_sources
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_tunneled
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_vod_buffer
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_vod_engine
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_vod_engine_sources
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_vod_reconnects
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_vod_timeout
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_volume
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_volume_leveling
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt	vp_zoom
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsLivePreview.kt	w780
+5	app/src/main/java/tv/own/owntv/features/settings/SettingsStage.kt	\0
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsStage.kt	·
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsStage.kt	▲ ▼
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsStage.kt	▶
+3	app/src/main/java/tv/own/owntv/features/settings/SettingsStage.kt	◀ ▶
+33	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	\0
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	FIT
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	Metadata cache wipe after language change failed: ${it.message}
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	Network is unreachable
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	OwnTVHome
+2	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	Proxy-Authorization
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	SettingsViewModel
 1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	UnknownHostException
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	check now failed id=$id
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	delete sourceId=${source.id}
 1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	dns.google
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	https://www.gstatic.com/generate_204
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	manual_clean_resync
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	manual_resync
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	refreshActiveTvHome profile=$pid allowBrowsable=$allowBrowsableRequest
 1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	refused
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	resync cancel sourceId=${source.id}
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	resync enqueue sourceId=${source.id} clean=$clean
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	runImport profile=$pid
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	runImport sync success sourceId=${done.source?.id} profile=$pid
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	setAndroidTvHomeEnabled enabled=$enabled
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	settings
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	sync times re-arm failed
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	timed out
 1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	timeout
+1	app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt	unknown host
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	12
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	2,006
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	256
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	256 · Sky Cinema Premieren
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	3
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	31
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	7 days
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	7.${i + 5}
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	9
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	90%
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Add to Multiview
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	All channels
+2	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	All playlists
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	All versions
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Animations
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	A–Z
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	CHANNEL
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Catch-up
+2	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Categories
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	DE
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Date added
+2	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	FHD
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Favourites
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Frosted chrome.
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	GROUPS · DE
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Glass Effect
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Guide view
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	HD
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	IPTV_GOLD
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Junior
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Kinder
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Live TV
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Makes everything larger or smaller.
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Number
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	P1-07 · pills
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	P2-01 · Play (primary when focused) · Trailer · All versions · ⓘ · ♥
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	P3-01 vs P3-05 · background and glass, Glass on / off
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	P3-01 · channel row (FX when focused)
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	P3-01 · tags and playlist marks
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	P3-01 · tool row: Number | A–Z · Guide view · ⋯
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	P3-02 · sheet: selected dot, focused item
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	P3-04 · menu, WATCH group, filled item
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	P5-01 · posters idle / focused, rating chip
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	P9-01 · settings rows: stepper, switch · selected bar
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Play
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	RAW
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Record
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Record from catch-up
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Resume
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Selected category
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Sheets and the rail slide in.
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Sky Cinema
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Sky Cinema Premieren
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Sky Cinema · IPTV_GOLD
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Sort:
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Stage specimen
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Toy Story ${i + 2}
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Toy Story 5
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Trailer
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	UI zoom
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Unit check · this square must capture as 100 × 100 px at UI Zoom 90%
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	WATCH
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	Wish · 38 min left
+1	app/src/main/java/tv/own/owntv/features/settings/StageSpecimenScreen.kt	X
+2	app/src/main/java/tv/own/owntv/features/settings/SyncTimesSettings.kt	HHmm
+1	app/src/main/java/tv/own/owntv/features/settings/SyncTimesSettings.kt	dMMM
+2	app/src/main/java/tv/own/owntv/features/settings/SyncTimesSettings.kt	hmm
+1	app/src/main/java/tv/own/owntv/features/settings/TrendingHomeSettings.kt	\0
+18	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	\0
 1	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	#4FC3F7
 1	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	#8BC34A
 1	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	#BDBDBD
 1	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	#FFEB3B
 2	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	#FFFFFF
-1	app/src/main/java/tv/own/owntv/features/shell/components/MediaDetailsScreen.kt	\0
+1	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	$c ›
+1	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	$exo · $mpv
+5	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	${src.name} · $value
+1	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	,
+1	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	-1
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_afr
+5	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_afr_live
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_afr_pause
+3	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_afr_resolution
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_audio_lang
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_audio_sync
+3	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_autoplay
+3	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_channel_numbers
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_external
+3	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_ffmpeg_audio
+3	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_hdr
+3	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_hw
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_latency_sources
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_live_engine
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_live_engine_sources
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_live_latency
+3	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_live_left_right
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_live_preview
+3	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_logging
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_max_quality
+3	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_measured_stats
+3	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_mini
+3	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_multiview
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_multiview_tiles
+3	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_night_mode
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_output_audio_delay
+3	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_passthrough
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_preroll
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_preroll_sources
+3	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_preview_audio
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_reset_audio_delay
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_reset_live_pins
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_reset_pins
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_reset_volume
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_reset_zoom
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_resume
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_rewind_step
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_seek_step
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_sub_lang
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_sub_style
+3	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_surround
+3	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_timeshift
+3	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_timeshift_resume
+3	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_timeshift_window
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_tune_timeout
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_tune_timeout_sources
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_tunneled
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_vod_buffer
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_vod_engine
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_vod_engine_sources
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_vod_reconnects
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_vod_timeout
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_volume
+3	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_volume_leveling
+4	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	vp_zoom
+1	app/src/main/java/tv/own/owntv/features/settings/WeatherSettingsScreen.kt	#%06X
+1	app/src/main/java/tv/own/owntv/features/setup/AddSourceChooserScreen.kt	\0
+17	app/src/main/java/tv/own/owntv/features/setup/AddSourceScreen.kt	\0
+2	app/src/main/java/tv/own/owntv/features/setup/AddSourceScreen.kt	/
+1	app/src/main/java/tv/own/owntv/features/setup/AddSourceScreen.kt	m3u
+1	app/src/main/java/tv/own/owntv/features/setup/AddSourceScreen.kt	m3u8
+1	app/src/main/java/tv/own/owntv/features/setup/AddSourceScreen.kt	▶
+1	app/src/main/java/tv/own/owntv/features/setup/AddSourceScreen.kt	◀ ▶
+2	app/src/main/java/tv/own/owntv/features/setup/RemoteSetupScreen.kt	\0
+1	app/src/main/java/tv/own/owntv/features/setup/RemoteSetupScreen.kt	…
+12	app/src/main/java/tv/own/owntv/features/setup/SetupViewModel.kt	\0
+5	app/src/main/java/tv/own/owntv/features/setup/SetupWizard.kt	\0
+1	app/src/main/java/tv/own/owntv/features/setup/SetupWizard.kt	+
+4	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	\0
+2	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	Action
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	All Channels
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	All Downloads
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	All Movies
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	All Series
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	Animation
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	Comedy
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	Documentary
+2	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	Drama
+3	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	Favorites
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	Germany
+3	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	History
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	Horror
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	Movies
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	Series
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	Sports
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	United Kingdom
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	United States
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	ass
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	epg-preload
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	shell-composed
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	srt
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	ssa
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	vtt
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	webvtt
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	·
+8	app/src/main/java/tv/own/owntv/features/shell/ShellViewModel.kt	\0
+1	app/src/main/java/tv/own/owntv/features/shell/ShellViewModel.kt	OwnTVHome
+1	app/src/main/java/tv/own/owntv/features/shell/ShellViewModel.kt	activeProfileChanged profile=$pid androidTvHomeEnabled=${settings.androidTvHomeEnabled.first()}
+1	app/src/main/java/tv/own/owntv/features/shell/ShellViewModel.kt	manual_resync
+1	app/src/main/java/tv/own/owntv/features/shell/ShellViewModel.kt	resync enqueue sourceId=${source.id} from=playlist_menu
+1	app/src/main/java/tv/own/owntv/features/shell/components/AutoStartSettingsRows.kt	auto_start_boot
+1	app/src/main/java/tv/own/owntv/features/shell/components/AutoStartSettingsRows.kt	auto_start_wake
+1	app/src/main/java/tv/own/owntv/features/shell/components/AvatarPickerDialog.kt	\0
+2	app/src/main/java/tv/own/owntv/features/shell/components/CategoryRail.kt	\0
+1	app/src/main/java/tv/own/owntv/features/shell/components/CategoryRail.kt	__rail_search__
+1	app/src/main/java/tv/own/owntv/features/shell/components/ChannelListOverlay.kt	CH±
+2	app/src/main/java/tv/own/owntv/features/shell/components/ChannelListOverlay.kt	·
+2	app/src/main/java/tv/own/owntv/features/shell/components/ChannelListOverlay.kt	▶
+1	app/src/main/java/tv/own/owntv/features/shell/components/ChannelListOverlay.kt	◀
+1	app/src/main/java/tv/own/owntv/features/shell/components/GlassEffectPage.kt	$l — $d
+2	app/src/main/java/tv/own/owntv/features/shell/components/GlassEffectPage.kt	—
+1	app/src/main/java/tv/own/owntv/features/shell/components/GlassEffectPage.kt	◀ ▶
+3	app/src/main/java/tv/own/owntv/features/shell/components/MediaDetailsScreen.kt	\0
+17	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	\0
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	$CATCHUP_MANUAL_PREFIX$it
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	$CATCHUP_MANUAL_PREFIX${src.catchupOffsetMin ?: 0}
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	${proxy.host}:${proxy.port}
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	${src.name} · ${catchupOverrideLabel(src)}
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	${stringResource(R.string.settings_glass_depth_title)}: ${stringResource(if (depthEffects) R.string.common_on else R.string.common_off)}
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	${stringResource(R.string.settings_glass_full_transparency_title)}: ${stringResource(if (allowFullTransparency) R.string.common_on else R.string.common_off)}
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	+
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	-
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	MANUAL:
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	UTC
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	UTC$sign%02d:%02d
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	ambient_glow
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	animations
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	app_startup
+4	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	backgrounds
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	bmp
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	browsing_lists
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	catchup
+3	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	catchup_sources
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	check_updates
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	epg_offset
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	exo
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	exoplayer
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	focus_highlight
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	fonts
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	group_app
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	group_appearance
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	group_content_metadata
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	group_layout
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	group_live
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	group_picture
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	group_player
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	group_profile
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	group_quick
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	group_sound
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	group_sources
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	group_watching
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	guide_days
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	https://
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	jellyfin
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	jpeg
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	jpg
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	live_layout
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	live_opens_in
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	mpv
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	navigation
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	png
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	popup_size
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	quick_autoplay
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	quick_channel_numbers
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	quick_check_update
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	quick_hdr
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	quick_live_preview
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	quick_preview_sound
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	reminder_lead
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	reminders
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	sync_times
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	tab_
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	tab_${tab.name}
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	tab_DNS
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	tab_EPG
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	tab_GLASS_EFFECT
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	tab_LANGUAGE
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	tab_METADATA
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	tab_NETWORK
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	tab_OPEN_SUBTITLES
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	tab_SOURCES
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	tab_WEATHER
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	theme
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	trakt
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	ui_zoom
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	update_startup
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	v${tv.own.owntv.BuildConfig.VERSION_NAME}
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	vod_layout
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	vp_
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	vp_afr
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	vp_afr_live
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	vp_audio_lang
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	vp_autoplay
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	vp_channel_numbers
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	vp_hdr
+3	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	vp_live_latency
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	vp_live_preview
+3	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	vp_logging
+3	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	vp_mini
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	vp_multiview_tiles
+3	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	vp_preroll
+3	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	vp_preview_audio
+4	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	vp_sub_style
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	vp_surround
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	vp_timeshift_resume
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	vp_timeshift_window
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	vp_tunneled
+2	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	webp
+1	app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt	−
+1	app/src/main/java/tv/own/owntv/features/shell/components/SolidAmbientBackdrop.kt	solidAmbientPulse
+1	app/src/main/java/tv/own/owntv/features/shell/components/SolidAmbientBackdrop.kt	solidAmbientRingPresence
+1	app/src/main/java/tv/own/owntv/features/shell/components/SolidAmbientBackdrop.kt	solidAmbientRingScale
+2	app/src/main/java/tv/own/owntv/features/shell/components/StageRail.kt	\0
+1	app/src/main/java/tv/own/owntv/features/shell/components/StageRail.kt	$line ›
+1	app/src/main/java/tv/own/owntv/features/shell/components/StageRail.kt	?
+2	app/src/main/java/tv/own/owntv/features/shell/components/StageStatus.kt	\0
+1	app/src/main/java/tv/own/owntv/features/shell/components/StageStatus.kt	EEEdMMM
+1	app/src/main/java/tv/own/owntv/features/shell/components/StageStatus.kt	tnum
+1	app/src/main/java/tv/own/owntv/features/shell/components/StageStatus.kt	·
+1	app/src/main/java/tv/own/owntv/features/shell/components/StartupSettingsDialogs.kt	\0
+3	app/src/main/java/tv/own/owntv/features/shell/components/VodStage.kt	\0
+1	app/src/main/java/tv/own/owntv/features/shell/components/VodStage.kt	%.1f
+1	app/src/main/java/tv/own/owntv/features/shell/components/VodStage.kt	,
+1	app/src/main/java/tv/own/owntv/features/shell/components/VodStage.kt	1080p
+1	app/src/main/java/tv/own/owntv/features/shell/components/VodStage.kt	4K
+1	app/src/main/java/tv/own/owntv/features/shell/components/VodStage.kt	720p
+1	app/src/main/java/tv/own/owntv/features/shell/components/VodStage.kt	8K
+1	app/src/main/java/tv/own/owntv/features/shell/components/VodStage.kt	SD
+1	app/src/main/java/tv/own/owntv/features/shell/components/VodStage.kt	favourite
+1	app/src/main/java/tv/own/owntv/features/shell/components/VodStage.kt	vodBackdrop
+2	app/src/main/java/tv/own/owntv/features/shell/components/VodStage.kt	·
+1	app/src/main/java/tv/own/owntv/features/shell/components/VodStage.kt	· $count
+2	app/src/main/java/tv/own/owntv/features/shell/components/VodStage.kt	•
+4	app/src/main/java/tv/own/owntv/features/shell/components/VodStage.kt	★
+1	app/src/main/java/tv/own/owntv/features/shell/components/WeatherConditionIcon.kt	clearNight
+1	app/src/main/java/tv/own/owntv/features/shell/components/WeatherConditionIcon.kt	cloudy
+1	app/src/main/java/tv/own/owntv/features/shell/components/WeatherConditionIcon.kt	drizzle
+1	app/src/main/java/tv/own/owntv/features/shell/components/WeatherConditionIcon.kt	fog
+1	app/src/main/java/tv/own/owntv/features/shell/components/WeatherConditionIcon.kt	partlyDay
+1	app/src/main/java/tv/own/owntv/features/shell/components/WeatherConditionIcon.kt	partlyNight
+1	app/src/main/java/tv/own/owntv/features/shell/components/WeatherConditionIcon.kt	rain
+1	app/src/main/java/tv/own/owntv/features/shell/components/WeatherConditionIcon.kt	snow
+1	app/src/main/java/tv/own/owntv/features/shell/components/WeatherConditionIcon.kt	sunny
+1	app/src/main/java/tv/own/owntv/features/shell/components/WeatherConditionIcon.kt	thunder
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	"
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	&
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	&#39;
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	&amp;
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	&apos;
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	&gt;
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	&lt;
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	&quot;
+2	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	'
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	/
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	<
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	>
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	HH:mm
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	\\bwomen
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	abbreviation
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	all
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	away
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	broadcasts
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	class
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	color
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	competitors
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	date
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	displayName
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	events
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	fullStatus
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	generalClassCard
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	home
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	homeAway
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	href
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	https://site.api.espn.com/apis/personalized/v2/scoreboard/header?sport=cricket&lang=en&region=in&tz=Asia%2FCalcutta
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	id
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	in
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	internationalClassId
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	leagues
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	location
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	logo
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	logos
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	name
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	null
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	odis
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	post
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	score
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	shortDetail
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	shortDisplayName
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	shortName
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	sports
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	state
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	status
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	summary
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	t20is
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	team
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	tests
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	type
+1	app/src/main/java/tv/own/owntv/features/sport/CricketHeader.kt	winner
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	\0
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	&limit=100
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	&limit=1000
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	(T\\d{2}:\\d{2})(Z|[+-]\\d{2}:?\\d{2})$
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	,
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	/
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	/scoreboard
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	/standings
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	/teams
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	:00
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	?dates=
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	Accept
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	ESPN HTTP
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	HH:mm
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	Mozilla/5.0 (Linux; Android 11; AFTTV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	Referer
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	SportsHub
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	User-Agent
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	abbreviation
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	address
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	altGameNote
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	application/json
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	athlete
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	away
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	broadcasts
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	children
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	circuit
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	city
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	color
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	competitions
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	competitors
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	comps=
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	cricket
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	date
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	displayName
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	displayValue
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	entries
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	events
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	flag
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	fullName
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	game=
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	golf
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	groupings
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	headline
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	headshot
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	home
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	homeAway
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	href
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	https://site.api.espn.com/apis/site/v2/sports/
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	https://site.web.api.espn.com/apis/v2/sports/
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	https://www.espn.com/
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	id
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	in
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	leagues
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	logo
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	logos
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	name
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	names
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	nodate
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	noteams
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	notes
+2	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	null
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	number
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	order
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	post
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	racing
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	rank
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	raw=
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	regular-season
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	roster
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	round
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	score
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	season
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	shortDetail
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	shortDisplayName
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	shortName
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	slug
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	sports
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	standings
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	state
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	stats
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	status
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	team
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	teams
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	text
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	type
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	venue
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	week
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	winner
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	yyyyMM
+1	app/src/main/java/tv/own/owntv/features/sport/EspnApi.kt	yyyyMMdd
+20	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	\0
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$BASE$MATCHES_PATH?leagueId=$leagueIdParam&countryCode=World&limit=100
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$BASE$STANDINGS_PATH?leagueId=$leagueIdParam&countryCode=World&limit=100
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$homeScore - $awayScore
+1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	$pointsFor-$pointsAgainst
 4	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	,
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	-
+1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	/matches
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	/standings
+1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	11c80f19-4d37-4f3a-84e3-b8d2f725fb71
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	BREAK TIME
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	EXTRA TIME
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	FINISHED
@@ -58,6 +1152,7 @@
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	awayTeam
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	broadcaster
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	broadcasts
+2	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	data
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	date
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	description
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	home
@@ -65,7 +1160,7 @@
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	https://sports.highlightly.net/rugby
 3	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	id
 2	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	logo
-2	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	name
+5	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	name
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	playedGames
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	points
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	pointsAgainst
@@ -78,32 +1173,477 @@
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	teamCrest
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	teamName
 1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	type
-4	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	\0
-1	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	\\d{4}-\\d{2}-\\d{2}
-1	app/src/main/java/tv/own/owntv/features/sport/MediaFusionApi.kt	vs|v\\.
+1	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	venue
+2	app/src/main/java/tv/own/owntv/features/sport/HighlightlyApi.kt	x-rapidapi-key
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	AE
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	AL
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	AR
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	AT
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	AU
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	BA
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	BE
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	BH
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	BR
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	BY
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	CA
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	CH
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	CL
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	CO
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	CY
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	DE
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	DZ
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	EG
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	ES
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	FR
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	GB
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	GR
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	HR
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	IE
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	IQ
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	IT
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	JO
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	KW
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	LB
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	MA
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	MD
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	ME
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	MK
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	MX
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	NL
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	NZ
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	OM
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	PE
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	PL
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	PT
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	QA
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	RO
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	RS
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	RU
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	SA
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	SG
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	SI
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	SM
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	TN
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	TR
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	UK
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	US
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	UY
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	VE
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	XK
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	YU
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	ZA
+1	app/src/main/java/tv/own/owntv/features/sport/SportLanguages.kt	^\\s*([A-Za-z]{2})\\s*[:|/]\\s*
+3	app/src/main/java/tv/own/owntv/features/sport/SportNameMatch.kt	\0
+1	app/src/main/java/tv/own/owntv/features/sport/SportNameMatch.kt	[^a-z0-9]+
+1	app/src/main/java/tv/own/owntv/features/sport/SportNameMatch.kt	\\p{M}+
+1	app/src/main/java/tv/own/owntv/features/sport/SportNameMatch.kt	\\s+
+1	app/src/main/java/tv/own/owntv/features/sport/SportNameMatch.kt	ss
+1	app/src/main/java/tv/own/owntv/features/sport/SportNameMatch.kt	ß
+1	app/src/main/java/tv/own/owntv/features/sport/SportsApi.kt	SportsHub
+1	app/src/main/java/tv/own/owntv/features/sport/SportsApi.kt	cricket
+1	app/src/main/java/tv/own/owntv/features/sport/SportsApi.kt	sport:
+1	app/src/main/java/tv/own/owntv/features/sport/SportsCalendar.kt	@
+6	app/src/main/java/tv/own/owntv/features/sport/SportsCalendarScreen.kt	\0
+1	app/src/main/java/tv/own/owntv/features/sport/SportsCalendarScreen.kt	,
+1	app/src/main/java/tv/own/owntv/features/sport/SportsCalendarScreen.kt	EEEEdMMMM
+1	app/src/main/java/tv/own/owntv/features/sport/SportsCalendarScreen.kt	MMMMy
+1	app/src/main/java/tv/own/owntv/features/sport/SportsCalendarScreen.kt	h:$leagueId
+1	app/src/main/java/tv/own/owntv/features/sport/SportsHub.kt	\0
+1	app/src/main/java/tv/own/owntv/features/sport/SportsHub.kt	\\p{M}+
+2	app/src/main/java/tv/own/owntv/features/sport/SportsHubScreen.kt	\0
+1	app/src/main/java/tv/own/owntv/features/sport/SportsHubScreen.kt	+
+1	app/src/main/java/tv/own/owntv/features/sport/SportsHubScreen.kt	,
+1	app/src/main/java/tv/own/owntv/features/sport/SportsHubScreen.kt	-
+1	app/src/main/java/tv/own/owntv/features/sport/SportsHubScreen.kt	calendar
+1	app/src/main/java/tv/own/owntv/features/sport/SportsHubScreen.kt	chips
+1	app/src/main/java/tv/own/owntv/features/sport/SportsHubScreen.kt	empty
+1	app/src/main/java/tv/own/owntv/features/sport/SportsHubScreen.kt	head
+1	app/src/main/java/tv/own/owntv/features/sport/SportsHubScreen.kt	league:$id
+1	app/src/main/java/tv/own/owntv/features/sport/SportsHubScreen.kt	leagues
+1	app/src/main/java/tv/own/owntv/features/sport/SportsHubScreen.kt	live
+1	app/src/main/java/tv/own/owntv/features/sport/SportsHubScreen.kt	none
+1	app/src/main/java/tv/own/owntv/features/sport/SportsHubScreen.kt	results
+1	app/src/main/java/tv/own/owntv/features/sport/SportsHubScreen.kt	settings
+1	app/src/main/java/tv/own/owntv/features/sport/SportsHubScreen.kt	soon
+4	app/src/main/java/tv/own/owntv/features/sport/SportsLeagueScreen.kt	\0
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	236461
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	282
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	283
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	289277
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	3
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	8039
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	afc.asian.cup
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	afc.champions
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	arg.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	ashes
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	atp
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	aus.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	aussie-rules-afl
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	australian-football
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	australian-football.afl
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	aut.1
+2	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	baseball
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	baseball.college-baseball
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	baseball.mlb
+5	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	basketball
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	basketball.euroleague
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	basketball.mens-college-basketball
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	basketball.nba
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	basketball.wnba
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	basketball.womens-college-basketball
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	bbl
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	bel.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	bra.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	caf.champions
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	caf.nations
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	champions_trophy
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	chn.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	college-baseball
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	college-football
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	concacaf.champions
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	county_championship
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	cpl
+18	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	cricket
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	cricket.8039
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	cricket.all
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	cricket.ashes
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	cricket.bbl
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	cricket.champions_trophy
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	cricket.county_championship
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	cricket.cpl
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	cricket.hundred
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	cricket.ipl
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	cricket.odis
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	cricket.psl
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	cricket.sa20
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	cricket.sheffield_shield
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	cricket.super_smash
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	cricket.t20_blast
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	cricket.t20is
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	cricket.t20wc
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	cricket.tests
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	den.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	eng.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	eng.2
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	eng.3
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	eng.charity
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	eng.fa
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	eng.league_cup
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	eng.w.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	esp.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	esp.2
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	esp.copa_del_rey
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	esp.super_cup
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	esp.w.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	eur
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	euroleague
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	f1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	fifa.cwc
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	fifa.friendly
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	fifa.world
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	fifa.worldq.afc
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	fifa.worldq.caf
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	fifa.worldq.concacaf
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	fifa.worldq.conmebol
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	fifa.worldq.uefa
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	fifa.wwc
+2	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	football
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	football.college-football
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	football.nfl
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	fra.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	fra.2
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	fra.w.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	ger.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	ger.2
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	ger.dfb_pokal
+4	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	golf
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	golf.eur
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	golf.liv
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	golf.lpga
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	golf.pga
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	gre.1
 1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.mens
 1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	highlightly.rugby7s.womens
-1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	,
-1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	last_watched_replay_id
-1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	last_watched_sport
-1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	recent_searches
-1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	watched_sports_count
-1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	All
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	hockey
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	hockey.nhl
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	hundred
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	ind.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	ipl
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	ita.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	ita.2
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	ita.coppa_italia
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	ita.super_cup
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	jpn.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	liv
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	lpga
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	mens-college-basketball
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	mex.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	mlb
+2	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	mma
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	mma.pfl
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	mma.ufc
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	nba
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	ned.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	nfl
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	nhl
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	nhra
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	nor.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	pfl
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	pga
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	por.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	psl
+2	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	racing
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	racing.f1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	racing.nhra
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rsa.1
+22	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby
+5	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-league
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-league-rugby-league-world-cup
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-league-state-of-origin
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-league-super-league
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-league-world-club-challenge
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-league.3
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-union-currie-cup-premier
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-union-european-challenge-cup
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-union-european-champions-cup
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-union-french-pro-d2
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-union-french-top-14
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-union-international-mens-rugby
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-union-japan-rugby-league-one
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-union-major-league-rugby
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-union-npc
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-union-premiership-rugby
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-union-super-rugby-aotearoa
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-union-super-rugby-au
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-union-super-rugby-pacific
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-union-svns-men
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-union-svns-women
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-union-united-rugby-championship
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-union-womens-rugby-world-cup
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby-union-womens-six-nations
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby.236461
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby.242041
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby.267979
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby.270555
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby.270557
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby.270559
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby.270563
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby.271937
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby.272073
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby.282
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby.283
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby.289234
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby.289237
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby.289262
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby.289271
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby.289272
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rugby.289277
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	rus.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	sa20
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	sco.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	sheffield_shield
+67	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.afc.asian.cup
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.afc.champions
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.arg.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.aus.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.aut.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.bel.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.bra.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.caf.champions
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.caf.nations
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.chn.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.concacaf.champions
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.den.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.eng.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.eng.2
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.eng.3
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.eng.charity
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.eng.fa
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.eng.league_cup
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.eng.w.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.esp.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.esp.2
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.esp.copa_del_rey
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.esp.super_cup
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.esp.w.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.fifa.cwc
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.fifa.friendly
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.fifa.world
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.fifa.worldq.afc
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.fifa.worldq.caf
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.fifa.worldq.concacaf
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.fifa.worldq.conmebol
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.fifa.worldq.uefa
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.fifa.wwc
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.fra.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.fra.2
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.fra.w.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.ger.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.ger.2
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.ger.dfb_pokal
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.gre.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.ind.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.ita.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.ita.2
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.ita.coppa_italia
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.ita.super_cup
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.jpn.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.mex.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.ned.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.nor.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.por.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.rsa.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.rus.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.sco.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.sui.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.swe.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.tur.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.uefa.champions
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.uefa.champions_qual
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.uefa.euro
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.uefa.europa
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.uefa.europa.conf
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.uefa.nations
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.uefa.super_cup
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.uefa.wchampions
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.uefa.weuro
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.usa.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	soccer.usa.nwsl
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	sofascore.1590
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	sofascore.302
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	sofascore.431
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	sofascore.791
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	sui.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	super_smash
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	swe.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	t20_blast
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	t20wc
+2	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	tennis
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	tennis.atp
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	tennis.wta
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	tur.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	uefa.champions
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	uefa.champions_qual
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	uefa.euro
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	uefa.europa
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	uefa.europa.conf
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	uefa.nations
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	uefa.super_cup
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	uefa.wchampions
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	uefa.weuro
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	ufc
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	usa.1
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	usa.nwsl
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	volleyball
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	volleyball.womens-college-volleyball
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	wnba
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	womens-college-basketball
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	womens-college-volleyball
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	worldrugby.japan-league-one
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	worldrugby.pro-d2
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	worldrugby.womens-six-nations
+1	app/src/main/java/tv/own/owntv/features/sport/SportsLeagues.kt	wta
+2	app/src/main/java/tv/own/owntv/features/sport/SportsMatchScreen.kt	\0
+1	app/src/main/java/tv/own/owntv/features/sport/SportsMatchScreen.kt	-
+1	app/src/main/java/tv/own/owntv/features/sport/SportsMatchScreen.kt	b-$it
+1	app/src/main/java/tv/own/owntv/features/sport/SportsMatchScreen.kt	header
+1	app/src/main/java/tv/own/owntv/features/sport/SportsMatchScreen.kt	lineup-r-$it
+1	app/src/main/java/tv/own/owntv/features/sport/SportsMatchScreen.kt	lineup-s-$it
+1	app/src/main/java/tv/own/owntv/features/sport/SportsMatchScreen.kt	lineups-bench
+1	app/src/main/java/tv/own/owntv/features/sport/SportsMatchScreen.kt	lineups-coach
+1	app/src/main/java/tv/own/owntv/features/sport/SportsMatchScreen.kt	lineups-none
+1	app/src/main/java/tv/own/owntv/features/sport/SportsMatchScreen.kt	lineups-sides
+1	app/src/main/java/tv/own/owntv/features/sport/SportsMatchScreen.kt	no-broadcasts
+1	app/src/main/java/tv/own/owntv/features/sport/SportsMatchScreen.kt	table
+1	app/src/main/java/tv/own/owntv/features/sport/SportsMatchScreen.kt	tabs
+1	app/src/main/java/tv/own/owntv/features/sport/SportsMatcher.kt	TBD
+1	app/src/main/java/tv/own/owntv/features/sport/SportsMatcher.kt	\\s*/\\s*
+1	app/src/main/java/tv/own/owntv/features/sport/SportsMatcher.kt	\\s+
+1	app/src/main/java/tv/own/owntv/features/sport/SportsMatcher.kt	atp
+1	app/src/main/java/tv/own/owntv/features/sport/SportsMatcher.kt	tennis
+1	app/src/main/java/tv/own/owntv/features/sport/SportsMatcher.kt	wta
+1	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	australian-football
+1	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	baseball
+1	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	basketball
+1	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	cricket
+1	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	football
+1	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	golf
+1	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	hockey
+1	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	mma
+1	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	racing
+1	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	rugby
+1	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	rugby-league
+1	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	soccer
+1	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	tennis
+1	app/src/main/java/tv/own/owntv/features/sport/SportsModels.kt	volleyball
+1	app/src/main/java/tv/own/owntv/features/sport/SportsParts.kt	#
+1	app/src/main/java/tv/own/owntv/features/sport/SportsParts.kt	EEE
+1	app/src/main/java/tv/own/owntv/features/sport/SportsParts.kt	EEEd
+1	app/src/main/java/tv/own/owntv/features/sport/SportsParts.kt	⚽
+1	app/src/main/java/tv/own/owntv/features/sport/SportsParts.kt	⚾
+1	app/src/main/java/tv/own/owntv/features/sport/SportsParts.kt	⛳
+1	app/src/main/java/tv/own/owntv/features/sport/SportsParts.kt	🎾
+1	app/src/main/java/tv/own/owntv/features/sport/SportsParts.kt	🏀
+1	app/src/main/java/tv/own/owntv/features/sport/SportsParts.kt	🏅
+1	app/src/main/java/tv/own/owntv/features/sport/SportsParts.kt	🏈
+1	app/src/main/java/tv/own/owntv/features/sport/SportsParts.kt	🏉
+1	app/src/main/java/tv/own/owntv/features/sport/SportsParts.kt	🏎
+1	app/src/main/java/tv/own/owntv/features/sport/SportsParts.kt	🏏
+1	app/src/main/java/tv/own/owntv/features/sport/SportsParts.kt	🏐
+1	app/src/main/java/tv/own/owntv/features/sport/SportsParts.kt	🏒
+1	app/src/main/java/tv/own/owntv/features/sport/SportsParts.kt	🥊
+1	app/src/main/java/tv/own/owntv/features/sport/SportsPrefs.kt	auto_rebuild_minutes
+1	app/src/main/java/tv/own/owntv/features/sport/SportsPrefs.kt	channel_playlists
+1	app/src/main/java/tv/own/owntv/features/sport/SportsPrefs.kt	followed_leagues
+1	app/src/main/java/tv/own/owntv/features/sport/SportsPrefs.kt	followed_players
+1	app/src/main/java/tv/own/owntv/features/sport/SportsPrefs.kt	followed_team_names
+1	app/src/main/java/tv/own/owntv/features/sport/SportsPrefs.kt	followed_teams
+1	app/src/main/java/tv/own/owntv/features/sport/SportsPrefs.kt	hidden_languages
+1	app/src/main/java/tv/own/owntv/features/sport/SportsPrefs.kt	hub_visible
+1	app/src/main/java/tv/own/owntv/features/sport/SportsPrefs.kt	language_asked
+1	app/src/main/java/tv/own/owntv/features/sport/SportsPrefs.kt	league_order
+1	app/src/main/java/tv/own/owntv/features/sport/SportsPrefs.kt	live_refresh_seconds
+1	app/src/main/java/tv/own/owntv/features/sport/SportsPrefs.kt	preferred_languages
+1	app/src/main/java/tv/own/owntv/features/sport/SportsPrefs.kt	prefs_version
+1	app/src/main/java/tv/own/owntv/features/sport/SportsPrefs.kt	record_plans
+1	app/src/main/java/tv/own/owntv/features/sport/SportsPrefs.kt	sport
+1	app/src/main/java/tv/own/owntv/features/sport/SportsPrefs.kt	sport_order
+1	app/src/main/java/tv/own/owntv/features/sport/SportsPrefs.kt	sports
+1	app/src/main/java/tv/own/owntv/features/sport/SportsPrefs.kt	strict_channels
+1	app/src/main/java/tv/own/owntv/features/sport/SportsPrefs.kt	|
+1	app/src/main/java/tv/own/owntv/features/sport/SportsRecordPlans.kt	sport-record-plans
+1	app/src/main/java/tv/own/owntv/features/sport/SportsRecordPlans.kt	sport-record-plans-now
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	\0
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	$sport:$league
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	720p
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	available
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	en
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysApi.kt	stream
+4	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	\0
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	"$k":$v
+4	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	,
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	:
+3	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	favorite_sports
+4	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	last_watched_replay_id
+4	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	last_watched_sport
+4	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	recent_searches
+2	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	sport_order
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	sports_replays_prefs
+3	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	watched_sports_count
+2	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	{
+2	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	{}
+2	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	||
+2	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysPrefs.kt	}
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysRefreshWorker.kt	sports-replays-refresh
+8	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	\0
 1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	Cancel
-2	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	Customize Sports Order
-1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	Failed to load replays
-1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	HH:mm
-1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	Loading replays...
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	Customize Sports Order
 1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	MMM d, yyyy
-1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	My Sports
-1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	No replays available
-1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	Refresh
 1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	Reset
 1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	Save
-1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	Select a sport
-1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	Sports Replays
-1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	Updated: ${formatTime(lastFetchTime!!)}
-1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	_
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	\\(.*?\\)
+1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	\\[.*?\\]
 1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	▲
 1	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysScreen.kt	▼
 2	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	\0
@@ -183,13 +1723,646 @@
 5	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	soccer
 4	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	ufc
 4	app/src/main/java/tv/own/owntv/features/sport/SportsReplaysViewModel.kt	wwe
+1	app/src/main/java/tv/own/owntv/features/sport/SportsScreen.kt	EEE d.M.
+1	app/src/main/java/tv/own/owntv/features/sport/SportsScreen.kt	hub
+5	app/src/main/java/tv/own/owntv/features/sport/SportsSettingsScreen.kt	\0
+4	app/src/main/java/tv/own/owntv/features/sport/SportsSettingsScreen.kt	,
+1	app/src/main/java/tv/own/owntv/features/sport/SportsViewModel.kt	$it$TeamKeySep
+1	app/src/main/java/tv/own/owntv/features/sport/SportsViewModel.kt	-
+2	app/src/main/java/tv/own/owntv/features/sport/SportsViewModel.kt	SportsHub
+1	app/src/main/java/tv/own/owntv/features/sport/SportsViewModel.kt	board failed
+1	app/src/main/java/tv/own/owntv/features/sport/SportsViewModel.kt	board ok
+1	app/src/main/java/tv/own/owntv/features/sport/SportsViewModel.kt	fixtures=
+1	app/src/main/java/tv/own/owntv/features/sport/SportsViewModel.kt	player:
+1	app/src/main/java/tv/own/owntv/features/sport/SportsViewModel.kt	team:
+1	app/src/main/java/tv/own/owntv/features/sport/SportsVocab.kt	SportsHub
+1	app/src/main/java/tv/own/owntv/features/sport/SportsVocab.kt	aliases
+1	app/src/main/java/tv/own/owntv/features/sport/SportsVocab.kt	broadcastStopwords
+1	app/src/main/java/tv/own/owntv/features/sport/SportsVocab.kt	sportWords
+1	app/src/main/java/tv/own/owntv/features/sport/SportsVocab.kt	sports_matching.json unavailable; alias and stop-word expansion disabled
+1	app/src/main/java/tv/own/owntv/features/sport/SportsVocab.kt	teamStopwords
+1	app/src/main/java/tv/own/owntv/features/sport/SportsVocab.kt	tournaments
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	\0
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	$homeScore - $awayScore
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	,
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	/channel/
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	/match/
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	/matches/search
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	HH:mm
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	[
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	adjustedScheduled
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	alias
+2	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	away
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	awayCId
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	awayScore
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	canceled
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	cancelled
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	closed
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	complete
+4	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	customId
+2	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	ended
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	firstName
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	halftime
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	heading
+2	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	home
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	homeCId
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	homeScore
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	https://cdnapi.tribesportsapp.com
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	inprogress
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	j
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	lastName
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	lineup
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	lineups
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	live
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	logo
+2	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	name
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	pid
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	players
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	postponed
 1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	round
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	roundName
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	s
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	scheduled
+2	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	season
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	started
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	status
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	teamCId
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	tournamentGroup
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	url
+1	app/src/main/java/tv/own/owntv/features/sport/TribeApi.kt	{
+1	app/src/main/java/tv/own/owntv/features/subtitles/SubtitleSearchViewModel.kt	ai_translated
+1	app/src/main/java/tv/own/owntv/features/subtitles/SubtitleSearchViewModel.kt	attributes
+1	app/src/main/java/tv/own/owntv/features/subtitles/SubtitleSearchViewModel.kt	data
+1	app/src/main/java/tv/own/owntv/features/subtitles/SubtitleSearchViewModel.kt	download_count
+1	app/src/main/java/tv/own/owntv/features/subtitles/SubtitleSearchViewModel.kt	feature_details
+1	app/src/main/java/tv/own/owntv/features/subtitles/SubtitleSearchViewModel.kt	file_id
+1	app/src/main/java/tv/own/owntv/features/subtitles/SubtitleSearchViewModel.kt	files
+1	app/src/main/java/tv/own/owntv/features/subtitles/SubtitleSearchViewModel.kt	from_trusted
+1	app/src/main/java/tv/own/owntv/features/subtitles/SubtitleSearchViewModel.kt	hearing_impaired
+1	app/src/main/java/tv/own/owntv/features/subtitles/SubtitleSearchViewModel.kt	language
+1	app/src/main/java/tv/own/owntv/features/subtitles/SubtitleSearchViewModel.kt	machine_translated
+1	app/src/main/java/tv/own/owntv/features/subtitles/SubtitleSearchViewModel.kt	movie_name
+1	app/src/main/java/tv/own/owntv/features/subtitles/SubtitleSearchViewModel.kt	release
+1	app/src/main/java/tv/own/owntv/features/trakt/TraktSettings.kt	\0
+1	app/src/main/java/tv/own/owntv/features/trakt/TraktSettings.kt	EEEdMMM
+1	app/src/main/java/tv/own/owntv/features/trakt/TraktViewModel.kt	settings
+1	app/src/main/java/tv/own/owntv/features/trakt/TraktViewModel.kt	signed-in
+4	app/src/main/java/tv/own/owntv/features/update/UpdateDialog.kt	\0
+2	app/src/main/java/tv/own/owntv/features/update/UpdateDialog.kt	##
+2	app/src/main/java/tv/own/owntv/features/update/UpdateDialog.kt	###
+2	app/src/main/java/tv/own/owntv/features/update/UpdateDialog.kt	*
+2	app/src/main/java/tv/own/owntv/features/update/UpdateDialog.kt	**
+2	app/src/main/java/tv/own/owntv/features/update/UpdateDialog.kt	-
+2	app/src/main/java/tv/own/owntv/features/update/UpdateDialog.kt	•
+2	app/src/main/java/tv/own/owntv/player/AudioNowPlayingBar.kt	\0
+1	app/src/main/java/tv/own/owntv/player/AudioNowPlayingBar.kt	eq
+1	app/src/main/java/tv/own/owntv/player/AudioNowPlayingBar.kt	eqBar$i
+1	app/src/main/java/tv/own/owntv/player/AudioNowPlayingBar.kt	liveDot
+1	app/src/main/java/tv/own/owntv/player/AudioNowPlayingBar.kt	liveDotAlpha
+1	app/src/main/java/tv/own/owntv/player/AudioNowPlayingBar.kt	tnum
+1	app/src/main/java/tv/own/owntv/player/FrameRateController.kt	AFR apply failed: ${it.message}
+1	app/src/main/java/tv/own/owntv/player/FrameRateController.kt	AFR reset failed: ${it.message}
+1	app/src/main/java/tv/own/owntv/player/FrameRateController.kt	AFR: ${fps}fps -> mode $targetId deferred ${waitMs}ms (cooldown)
+1	app/src/main/java/tv/own/owntv/player/FrameRateController.kt	AFR: display mode released
+1	app/src/main/java/tv/own/owntv/player/FrameRateController.kt	AFR: video ${fps}fps -> display mode ${target.modeId} (${target.physicalWidth}x${target.physicalHeight} ${target.refreshRate}Hz, seamless=${choice.seamless})
+1	app/src/main/java/tv/own/owntv/player/FrameRateController.kt	AFR: video ${fps}fps matches no mode -> display default
+1	app/src/main/java/tv/own/owntv/player/FrameRateController.kt	DEPRECATION
+1	app/src/main/java/tv/own/owntv/player/FrameRateController.kt	FrameRate
+1	app/src/main/java/tv/own/owntv/player/MediaSpecDisplayText.kt	exoplayer
+1	app/src/main/java/tv/own/owntv/player/MediaSpecDisplayText.kt	mpv
+1	app/src/main/java/tv/own/owntv/player/MiniPlayer.kt	\0
+1	app/src/main/java/tv/own/owntv/player/MiniPlayer.kt	miniControls
+1	app/src/main/java/tv/own/owntv/player/PlayerClock.kt	EEEdMMM
+9	app/src/main/java/tv/own/owntv/player/PlayerHud.kt	\0
+1	app/src/main/java/tv/own/owntv/player/PlayerHud.kt	$k: $v
+1	app/src/main/java/tv/own/owntv/player/PlayerHud.kt	/ $it
+1	app/src/main/java/tv/own/owntv/player/PlayerHud.kt	?
+1	app/src/main/java/tv/own/owntv/player/PlayerHud.kt	position: $reportPosition${reportDuration?.let { " / $it" }.orEmpty()}
+3	app/src/main/java/tv/own/owntv/player/PlayerHudChrome.kt	\0
+2	app/src/main/java/tv/own/owntv/player/PlayerHudChrome.kt	?
+1	app/src/main/java/tv/own/owntv/player/PlayerHudChrome.kt	tuneCaret
+1	app/src/main/java/tv/own/owntv/player/PlayerHudChrome.kt	tuneCaretAlpha
+1	app/src/main/java/tv/own/owntv/player/PlayerHudControls.kt	liveDot
+1	app/src/main/java/tv/own/owntv/player/PlayerHudControls.kt	liveDotAlpha
+1	app/src/main/java/tv/own/owntv/player/PlayerHudControls.kt	toolPadding
+1	app/src/main/java/tv/own/owntv/player/PlayerHudDialogs.kt	\0
+1	app/src/main/java/tv/own/owntv/player/RecordingBadge.kt	rec
+1	app/src/main/java/tv/own/owntv/player/RecordingBadge.kt	recPulse
+1	app/src/main/java/tv/own/owntv/ui/components/BackgroundImageChooserDialog.kt	background_${System.currentTimeMillis()}.$ext
+1	app/src/main/java/tv/own/owntv/ui/components/BackgroundImageChooserDialog.kt	png
+1	app/src/main/java/tv/own/owntv/ui/components/BackgroundPicture.kt	BgImage
+1	app/src/main/java/tv/own/owntv/ui/components/BackgroundPicture.kt	background image load failed: ${it.result.throwable.message}
 1	app/src/main/java/tv/own/owntv/ui/components/ColorPicker.kt	#%06X
+1	app/src/main/java/tv/own/owntv/ui/components/FocusableSurface.kt	focusContainer
+1	app/src/main/java/tv/own/owntv/ui/components/FocusableSurface.kt	focusScale
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	+18
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	18+
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	Action
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	Adult
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	Anime
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	Comedy
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	Documentary
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	Drama
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	Entertainment
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	Horror
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	Kids
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	Movies
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	Music
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	News
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	Other
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	Religious
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	Romance
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	Sci-Fi
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	Series
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	Sport
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	abenteuer
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	action
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	adult movies
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	adult swim
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	adult-swim
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	adults
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	adventure
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	afl
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	akcija
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	akcja
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	aksiyon
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	aksja
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	anghami
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	animac
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	animacio
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	animasyon
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	animatie
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	animation
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	animaz
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	animaç
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	anime
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	animi
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	animé
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	anmi
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	art martiaux
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	aventura
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	aventure
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	avventura
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	azione
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	baby
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	bajki
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	bambini
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	barn
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	baseball
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	basket
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	bein sport
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	belic
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	belico
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	biblia
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	biblical
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	biblique
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	bimbi
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	bioscoop
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	bollywood
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	boomerang
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	box office
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	boxing
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	bundesliga
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	børn
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	calcio
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	cartoon
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	cbeebies
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	cdm
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	champions league
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	child
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	christem
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	christen
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	christian
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	ciencia ficcion
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	ciencia ficción
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	cine
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	cinema
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	cinéma
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	cocuk
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	combat
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	comedie
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	comedy
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	commedia
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	comédie
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	concert
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	crianca
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	criança
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	crianças
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	cricket
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	crime
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	crimen
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	crunchyroll
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	cyclisme
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	daily soap
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	dazn
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	dc universe
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	deportes
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	desporto
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	deti
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	dizi
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	docu
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	documentacao
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	documentaire
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	documental
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	documentar
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	documentaries
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	documentario
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	documentary
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	documentação
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	doku
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	dokumentalne
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	dokumentar
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	dokumentarne
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	dokumentarni
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	drama
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	dramat
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	drame
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	dramma
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	drammatico
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	dreamworks
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	dzieci
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	děti
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	elokuva
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	enfant
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	entertainment
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	entretenimento
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	epouvante
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	espn
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	euro sport
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	eurosport
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	f1
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	famili
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	familia
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	familie
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	family
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	fantascienza
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	fantasi
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	fantasia
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	fantastico
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	fantastique
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	fantastyczne
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	fantasy
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	femij
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	fetare
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	fifa
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	fight
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	figli
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	film
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	football
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	for adult
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	formula 1
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	formula1
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	fussball
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	futbol
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	fëmij
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	fútbol
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	game show
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	gangster
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	gangsterskie
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	ghibli
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	golf
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	guerra
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	guerre
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	handball
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	hockey
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	hollywood
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	horor
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	horreur
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	horror
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	horse racing
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	humor
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	humour
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	infantil
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	informacyjne
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	intretenimento
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	islam
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	islamic
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	islamique
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	jeunesse
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	junior
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	kabaret
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	karaoke
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	katastroficzne
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	kid
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	kinder
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	kino
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	komedi
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	komedia
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	komedie
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	koncert
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	kraka
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	krakkar
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	kryminal
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	kryminał
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	kvikmynd
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	la liga
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	lajme
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	laliga
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	lapset
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	ligue 1
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	ligue1
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	liiga
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	mafia
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	manga
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	martial
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	marvel
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	marvel/dc
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	milosc
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	miłość
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	mlb
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	moto gp
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	motogp
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	movie
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	mtv
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	mundial
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	music
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	musica
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	musik
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	musikk
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	musique
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	muslim
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	muzicki
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	muziek
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	muzik
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	muzyczn
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	muzyka
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	música
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	naat
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	nachrichten
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	nascar
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	nasheed
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	nat geo
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	national geo
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	national geographic
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	nba
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	news
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	nfl
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	nhl
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	nick
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	nina
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	nino
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	niña
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	niño
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	noticias
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	novela
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	nrl
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	pelicula
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	peliculas
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	pellicola
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	película
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	películas
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	pixar
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	piłka
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	podcast
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	policier
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	ppv
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	przygod
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	qawwali
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	quran
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	racing
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	rated r
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	rated-r
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	reality
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	religieux
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	religios
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	religious
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	religiös
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	rikstoto
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	romance
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	romans
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	romant
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	romantic
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	romantico
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	romantik
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	romantique
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	rugby
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	sarja
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	scary
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	sci fi
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	sci-fi
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	science fiction
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	science-fiction
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	scifi
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	serial
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	seriale
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	serie
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	serie a
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	serien
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	series
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	serija
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	serije
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	sinema
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	singer
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	sitcom
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	sky sport
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	soap
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	soap opera
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	soccer
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	sorozat
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	spectacle
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	spor
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	sport
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	sportowe
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	sportski
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	sportsnet
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	spotify
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	stand up
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	stand-up
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	standup
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	stingray
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	superhero
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	suspense
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	sztuki walki
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	séries
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	talk show
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	teatr
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	teatro
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	teen
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	tele-realite
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	telenovela
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	tennis
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	terror
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	theatre
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	thriller
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	tsn
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	tv show
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	tv shows
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	tv-show
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	télé-réalité
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	uefa
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	ufc
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	unterhaltung
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	variete
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	varietes
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	variety
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	varietà
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	varieté
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	vermaak
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	vh1
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	voetbal
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	war
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	web serie
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	western
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	wojenne
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	world cup
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	worldcup
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	wrc
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	wrestling
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	wwe
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	xxx
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	zabava
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	zábava
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	çocuk
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	αθλητ
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	δραμα
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	κινηματογρ
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	μουσικ
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	ντοκιμαντ
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	παιδ
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	σειρ
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	σινεμα
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	ταιν
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	أحدث المباريات
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	أخبار
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	أطفال
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	أغاني
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	أفلام
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	أكشن
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	أنمي
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	إسلام
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	إسلامية
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	اخبار
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	اسلام
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	اسلامية
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	اطفال
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	اغانى
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	اغاني
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	افلام
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	اكشن
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	الاخبار
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	القرآن
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	القران
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	الوثائقية
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	انمي
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	انيمي
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	انیمه
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	برامج
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	بچه
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	حرب
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	دراما
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	ديني
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	دينية
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	رعب
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	رومانس
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	رومانسي
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	رياض
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	سلسلة
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	طرب
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	فيلم
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	قرآن
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	كوميدي
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	للكبار
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	مسرحيات
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	مسرحية
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	مسلسلات
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	مسلم
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	مسيحي
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	مسيحية
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	مصارعة
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	منوعات
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	منوعه
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	موسيقى
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	ناشيد
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	ناشيونال
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	وثائق
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	کارتون
+1	app/src/main/java/tv/own/owntv/ui/components/GenreColor.kt	کودک
+1	app/src/main/java/tv/own/owntv/ui/components/NavLadder.kt	navAccentBar
+1	app/src/main/java/tv/own/owntv/ui/components/NavLadder.kt	navLadderBg
+1	app/src/main/java/tv/own/owntv/ui/components/NavLadder.kt	navLadderFg
+1	app/src/main/java/tv/own/owntv/ui/components/NavLadder.kt	navLadderIcon
+1	app/src/main/java/tv/own/owntv/ui/components/NumberInputDialog.kt	\0
+1	app/src/main/java/tv/own/owntv/ui/components/OwnTVAvatar.kt	\0
+1	app/src/main/java/tv/own/owntv/ui/components/OwnTVTextField.kt	\0
+1	app/src/main/java/tv/own/owntv/ui/components/SetTmdbNameDialog.kt	\0
+1	app/src/main/java/tv/own/owntv/ui/components/SetTmdbNameDialog.kt	TMDB
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M11 19 3 12l8-7zM21 19l-8-7 8-7z
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M12 3 2 20h20zM12 10v4M12 17h.01
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.8-1.8 0-1.3-1-1.6-1-2.7 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3zM6.3 11a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM8.8 7a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM13.8 7.5a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M12 3l9 5-9 5-9-5zM3 13l9 5 9-5
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M12 3v12M7 10l5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M13 19l8-7-8-7zM3 19l8-7-8-7z
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M15 18l-6-6 6-6
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M18 5v14M5 5.5v13L15 12z
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M18 8.5a6 6 0 0 0-12 0c0 7-3 8.5-3 8.5h18s-3-1.5-3-8.5M13.7 21a2 2 0 0 1-3.4 0
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4.5V9H15
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM10 8.5l5 3.5-5 3.5z
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM12 16.5v-5M12 8h.01
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM12 7v5l3.5 2
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM12 7v5l3.5 2M12 1.5v2
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M3 12a9 9 0 1 0 2.6-6.4L3 8M3 3v5h5M12 7.5V12l3 2
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M3 17l6-6 4 4 8-8M15 7h6v6
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M3 3l18 18M10.6 5.1A9.8 9.8 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-2.7 3.6M6.6 6.6A16.7 16.7 0 0 0 2.5 12S6 19 12 19a9.4 9.4 0 0 0 4.4-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M3 4.5V11l9.2 9.2a1.5 1.5 0 0 0 2.1 0l5.9-5.9a1.5 1.5 0 0 0 0-2.1L11 3H4.5A1.5 1.5 0 0 0 3 4.5zM6.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M3.4 12a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM10.4 12a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0zM17.4 12a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0z
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M3.5 17v-4a8.5 8.5 0 0 1 17 0v4M5.3 14H6.2A1.8 1.8 0 0 1 8 15.8V19.2A1.8 1.8 0 0 1 6.2 21H5.3A1.8 1.8 0 0 1 3.5 19.2V15.8A1.8 1.8 0 0 1 5.3 14zM17.8 14H18.7A1.8 1.8 0 0 1 20.5 15.8V19.2A1.8 1.8 0 0 1 18.7 21H17.8A1.8 1.8 0 0 1 16 19.2V15.8A1.8 1.8 0 0 1 17.8 14z
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M4 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0zM20.5 20.5l-4.2-4.2
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M4 20v-6M8.5 20V8M13 20v-9M17.5 20V5M21 20v-4
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M14 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM8 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM16 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M4 6h16M7 12h10M10 18h4
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M4.5 12.5l5 5 10-11
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9M4.5 4.5V9H9
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M4.5 4H9.5A1.5 1.5 0 0 1 11 5.5V9.5A1.5 1.5 0 0 1 9.5 11H4.5A1.5 1.5 0 0 1 3 9.5V5.5A1.5 1.5 0 0 1 4.5 4zM14.5 4H19.5A1.5 1.5 0 0 1 21 5.5V9.5A1.5 1.5 0 0 1 19.5 11H14.5A1.5 1.5 0 0 1 13 9.5V5.5A1.5 1.5 0 0 1 14.5 4zM4.5 13H9.5A1.5 1.5 0 0 1 11 14.5V18.5A1.5 1.5 0 0 1 9.5 20H4.5A1.5 1.5 0 0 1 3 18.5V14.5A1.5 1.5 0 0 1 4.5 13zM14.5 13H19.5A1.5 1.5 0 0 1 21 14.5V18.5A1.5 1.5 0 0 1 19.5 20H14.5A1.5 1.5 0 0 1 13 18.5V14.5A1.5 1.5 0 0 1 14.5 13z
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M5.5 3.5H8.5A2 2 0 0 1 10.5 5.5V8.5A2 2 0 0 1 8.5 10.5H5.5A2 2 0 0 1 3.5 8.5V5.5A2 2 0 0 1 5.5 3.5zM15.5 3.5H18.5A2 2 0 0 1 20.5 5.5V8.5A2 2 0 0 1 18.5 10.5H15.5A2 2 0 0 1 13.5 8.5V5.5A2 2 0 0 1 15.5 3.5zM5.5 13.5H8.5A2 2 0 0 1 10.5 15.5V18.5A2 2 0 0 1 8.5 20.5H5.5A2 2 0 0 1 3.5 18.5V15.5A2 2 0 0 1 5.5 13.5zM15.5 13.5H18.5A2 2 0 0 1 20.5 15.5V18.5A2 2 0 0 1 18.5 20.5H15.5A2 2 0 0 1 13.5 18.5V15.5A2 2 0 0 1 15.5 13.5z
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M5.5 6H18.5A3 3 0 0 1 21.5 9V17A3 3 0 0 1 18.5 20H5.5A3 3 0 0 1 2.5 17V9A3 3 0 0 1 5.5 6zM8 2.5l4 3.5 4-3.5
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M6 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M6 15l6-6 6 6
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M6 3H18A3 3 0 0 1 21 6V18A3 3 0 0 1 18 21H6A3 3 0 0 1 3 18V6A3 3 0 0 1 6 3zM3 9h18M3 15h18M9 3v18
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M6 3H18A3 3 0 0 1 21 6V18A3 3 0 0 1 18 21H6A3 3 0 0 1 3 18V6A3 3 0 0 1 6 3zM7.5 3v18M16.5 3v18M3 12h18M3 7.5h4.5M16.5 7.5H21M3 16.5h4.5M16.5 16.5H21
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M6 4.5H18A3 3 0 0 1 21 7.5V18A3 3 0 0 1 18 21H6A3 3 0 0 1 3 18V7.5A3 3 0 0 1 6 4.5zM3 10h18M8 2.5v4M16 2.5v4
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M6 4H18A3 3 0 0 1 21 7V18A3 3 0 0 1 18 21H6A3 3 0 0 1 3 18V7A3 3 0 0 1 6 4zM3 9.5h18M8 2.5v3M16 2.5v3M7 13.5h4M7 17h7M14.5 13.5h2.5
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M6 5H18A3 3 0 0 1 21 8V16A3 3 0 0 1 18 19H6A3 3 0 0 1 3 16V8A3 3 0 0 1 6 5zM7 14h4M13 14h4M7 10.5h10
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M6 5v14M19 5.5v13L9 12z
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M6 6l12 12M18 6 6 18
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M6 8.5H18A3 3 0 0 1 21 11.5V18A3 3 0 0 1 18 21H6A3 3 0 0 1 3 18V11.5A3 3 0 0 1 6 8.5zM5.5 5.2h13M8 2.2h8
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M6 9l6 6 6-6
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M7 4.5v15l12.5-7.5z
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M8 5v14M16 5v14
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M8 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0zM4 21a8 8 0 0 1 16 0
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M9 18l6-6-6-6
+1	app/src/main/java/tv/own/owntv/ui/components/StageGlyphs.kt	M9.5 2.5H14.5A2.5 2.5 0 0 1 17 5V19A2.5 2.5 0 0 1 14.5 21.5H9.5A2.5 2.5 0 0 1 7 19V5A2.5 2.5 0 0 1 9.5 2.5zM11 18.5h2
+1	app/src/main/java/tv/own/owntv/ui/components/StorageBrowser.kt	\0
 1	app/src/main/java/tv/own/owntv/ui/components/TextInputDialog.kt	\0
+1	app/src/main/java/tv/own/owntv/ui/components/TimeWheel.kt	▲
+1	app/src/main/java/tv/own/owntv/ui/components/TimeWheel.kt	▼
+1	app/src/main/java/tv/own/owntv/ui/components/TrackOptionText.kt	und
+1	app/src/main/java/tv/own/owntv/ui/components/TrailerPlayerScreen.kt	TrailerPlayer
+1	app/src/main/java/tv/own/owntv/ui/components/TrailerPlayerScreen.kt	https://www.youtube.com/watch?v=$videoKey
+1	app/src/main/java/tv/own/owntv/ui/components/TrailerPlayerScreen.kt	tnum
+1	app/src/main/java/tv/own/owntv/ui/components/TrailerPlayerScreen.kt	trailer error key=${keys[keyIndex]} error=$error
+1	app/src/main/java/tv/own/owntv/ui/components/TrailerPlayerScreen.kt	trailerHud
+1	app/src/main/java/tv/own/owntv/ui/components/TrailerPlayerScreen.kt	vnd.youtube:$videoKey
+1	app/src/main/java/tv/own/owntv/ui/components/TrailerPlayerScreen.kt	◀ ▶
 1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	$trigger visible=${next.visible} source=${next.source} displayH=$displayHeight
 1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	OwnTV-IME
 1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	attach
 1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	dismissed
+1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	frame=$rect imeBottom=$imeBottom
 1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	hidden
 1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	insets
 1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	keyboardTop=${next.keyboardTopPx} obscured=${next.obscuredBottomPx}
@@ -198,3 +2371,19 @@
 1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	owntv_ime_calibration
 1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	poll
 1	app/src/main/java/tv/own/owntv/ui/components/TvImeMetrics.kt	requested
+1	app/src/main/java/tv/own/owntv/ui/format/TimeFormat.kt	Hm
+1	app/src/main/java/tv/own/owntv/ui/format/TimeFormat.kt	hHkKjJCmsabB
+1	app/src/main/java/tv/own/owntv/ui/format/TimeFormat.kt	hm
+1	app/src/main/java/tv/own/owntv/ui/format/TimeFormat.kt	yMMMd
+1	app/src/main/java/tv/own/owntv/ui/stage/PlaylistMark.kt	\0
+1	app/src/main/java/tv/own/owntv/ui/stage/PlaylistMark.kt	IPTV
+1	app/src/main/java/tv/own/owntv/ui/stage/PlaylistMark.kt	TV
+1	app/src/main/java/tv/own/owntv/ui/stage/PlaylistMark.kt	[^\\p{L}\\p{N}]+
+1	app/src/main/java/tv/own/owntv/ui/stage/StageComponents.kt	+
+1	app/src/main/java/tv/own/owntv/ui/stage/StageComponents.kt	stageLift
+1	app/src/main/java/tv/own/owntv/ui/stage/StageComponents.kt	−
+1	app/src/main/java/tv/own/owntv/ui/stage/StagePopup.kt	$value ›
+1	app/src/main/java/tv/own/owntv/ui/theme/Glass.kt	chromeCondense
+1	app/src/main/java/tv/own/owntv/ui/theme/Glass.kt	glassPosition
+2	app/src/main/java/tv/own/owntv/ui/theme/OwnTVColors.kt	\0
+2	app/src/main/java/tv/own/owntv/ui/theme/Theme.kt	\0
