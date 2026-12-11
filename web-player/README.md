@@ -1,11 +1,11 @@
 # DPTV Web
 
-Part of [DPTV-Player](../README.md): released with it, as a Docker image.
+Part of [DPTVPlayer](../README.md): released with it, as a Docker image.
 
 Watch **Live TV**, browse the **TV guide** and **record** (through DPTV-Recorder) in a browser, signed in to **DPTV-Server** with an XC login,
 the same login the TVs use. Runs as one small Docker container (Unraid template included).
 
-Laid out like DPTV-Player's Live TV on Android (v2): the video and what's on at the top, day chips, then
+Laid out like DPTVPlayer's Live TV on Android (v2): the video and what's on at the top, day chips, then
 the categories panel and the guide (the CHANNEL column with logo tiles and "CH n", programmes on a timeline,
 the now-line, LIVE / RECORDING / CATCH-UP tags), in the app's green look (Barlow Condensed, IBM Plex Mono).
 
@@ -38,7 +38,7 @@ there. HEVC (most 4K) still needs a browser that decodes it (see Settings → Pl
 
 ## Recording (DVR)
 
-Recordings are made by [DPTV-Recorder](https://github.com/dpacecca/dptv-recorder), the same server DPTV-Player
+Recordings are made by [DPTV-Recorder](https://github.com/dpacecca/dptv-recorder), the same server DPTVPlayer
 on the TV records to, so they happen whether the page is open or not. In DPTV-Recorder make an API key
 (**Settings → Account → API keys**), then either:
 
@@ -86,7 +86,7 @@ login they all use.
 
 ## Install on Unraid
 
-The template's icon is `web-player/icon.png` (source `icon.svg`): DPTV-Player's green play tile with a
+The template's icon is `web-player/icon.png` (source `icon.svg`): DPTVPlayer's green play tile with a
 browser badge.
 
 1. Copy `unraid-template.xml` to the flash drive as
@@ -123,12 +123,12 @@ See `docker-compose.yml`.
 | `GUIDE_CACHE_MINUTES` | `30` | How long the guide is kept before fetching it again. |
 | `CHANNELS_CACHE_MINUTES` | `5` | How long the channel list is kept. |
 
-## Publishing (with each DPTV-Player release)
+## Publishing (with each DPTVPlayer release)
 
-DPTV Web lives in the DPTV-Player repository (`web-player/`). Every DPTV-Player release (the Android CI
+DPTV Web lives in the DPTVPlayer repository (`web-player/`). Every DPTVPlayer release (the Android CI
 workflow's release button, or a `v*` tag) also tests and builds this image for `linux/amd64` +
 `linux/arm64` and pushes `<DOCKERHUB_USERNAME>/dptv-player:latest` and `:<version>` (e.g. `:2.9.5`) to
-Docker Hub. It needs two repository secrets on DPTV-Player (Settings → Secrets and variables → Actions):
+Docker Hub. It needs two repository secrets on DPTVPlayer (Settings → Secrets and variables → Actions):
 `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` (a Docker Hub access token with Read & Write) - the same two
 DPTV-Recorder uses. Without them the release still happens and the image step is skipped with a
 warning. Pull requests that touch `web-player/` run its tests (Web player workflow).

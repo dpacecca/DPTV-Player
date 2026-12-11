@@ -27,7 +27,7 @@
         tools:ignore="ScopedStorage" />
 
     <!-- Settings › App › Auto start. From Android 10 an app may open itself from the background only
-         with "Display over other apps"; DPTV-Player asks for it when an auto-start option is turned on and
+         with "Display over other apps"; DPTVPlayer asks for it when an auto-start option is turned on and
          draws nothing over other apps. RECEIVE_BOOT_COMPLETED merges in from :core. The wake listener
          is a specialUse foreground service: no other type describes waiting for the screen to come on. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
@@ -80,7 +80,7 @@
                 tools:node="remove" />
         </provider>
 
-        <!-- Single launcher activity: DPTV-Player ships one mark, one banner and one launch theme.
+        <!-- Single launcher activity: DPTVPlayer ships one mark, one banner and one launch theme.
              LEANBACK_LAUNCHER shows it on TV launchers; LAUNCHER on phone/tablet/box home screens.
              configChanges: a remote waking up (keyboard/navigation), an HDR or frame-rate mode switch
              (uiMode/colorMode/screen*) or a density change must not rebuild the Activity mid-film — that

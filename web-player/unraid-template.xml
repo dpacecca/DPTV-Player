@@ -7,13 +7,13 @@
   <MyIP/>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
-  <Support>https://github.com/dpacecca/DPTV-Player</Support>
-  <Project>https://github.com/dpacecca/DPTV-Player</Project>
+  <Support>https://github.com/dpacecca/DPTVPlayer</Support>
+  <Project>https://github.com/dpacecca/DPTVPlayer</Project>
   <Overview>DPTV Web - watch Live TV, browse the TV guide and record (with DPTV-Recorder) in a browser, signed in to DPTV-Server with an XC login. Streams are relayed as MPEG-TS and played with mpegts.js (Chrome, Edge, Firefox).</Overview>
   <Category>MediaApp:Video</Category>
   <WebUI>http://[IP]:[PORT:3000]/</WebUI>
   <TemplateURL/>
-  <Icon>https://raw.githubusercontent.com/dpacecca/DPTV-Player/master/web-player/icon.png</Icon>
+  <Icon>https://raw.githubusercontent.com/dpacecca/DPTVPlayer/master/web-player/icon.png</Icon>
   <ExtraParams/>
   <PostArgs/>
   <Config Name="WebUI Port" Target="3000" Default="3040" Mode="tcp" Description="Port the web player is served on" Type="Port" Display="always" Required="true" Mask="false">3040</Config>
@@ -31,5 +31,5 @@
   <Config Name="SSO button label" Target="OIDC_BUTTON_LABEL" Default="Sign in with Authentik" Mode="" Description="The single sign-on button's text." Type="Variable" Display="advanced" Required="false" Mask="false">Sign in with Authentik</Config>
   <Config Name="Shared DPTV-Server user (SSO)" Target="SSO_XC_USERNAME" Default="" Mode="" Description="Optional: an XC login every single-sign-on user uses until they link their own. Leave empty to ask each person for theirs once." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Shared DPTV-Server password (SSO)" Target="SSO_XC_PASSWORD" Default="" Mode="" Description="That login's password." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
-  <Config Name="User-Agent" Target="USER_AGENT" Default="VLC/3.0.20 LibVLC/3.0.20" Mode="" Description="Sent to DPTV-Server and the provider, as DPTV-Player does by default." Type="Variable" Display="advanced" Required="false" Mask="false">VLC/3.0.20 LibVLC/3.0.20</Config>
+  <Config Name="User-Agent" Target="USER_AGENT" Default="VLC/3.0.20 LibVLC/3.0.20" Mode="" Description="Sent to DPTV-Server and the provider, as DPTVPlayer does by default." Type="Variable" Display="advanced" Required="false" Mask="false">VLC/3.0.20 LibVLC/3.0.20</Config>
 </Container>

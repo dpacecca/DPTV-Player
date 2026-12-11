@@ -1,6 +1,6 @@
 # Sports Hub
 
-> **DPTV-Player's second headline feature.** It answers one question: *"I know which game is on — which of
+> **DPTVPlayer's second headline feature.** It answers one question: *"I know which game is on — which of
 > my channels is showing it?"* It lists sports fixtures for 16 leagues, then matches each fixture
 > against the user's **own** live channels (by name and by the guide), so one tap starts playback.
 
@@ -11,7 +11,7 @@ Site API** — there is no account, no key, no backend of ours.
 
 ## 1. Where the code lives
 
-**App (`DPTV-Player`)** — `app/src/main/java/tv/own/owntv/features/sport/`
+**App (`DPTVPlayer`)** — `app/src/main/java/tv/own/owntv/features/sport/`
 
 | File | Responsibility |
 |---|---|

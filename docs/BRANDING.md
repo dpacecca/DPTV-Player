@@ -1,4 +1,4 @@
-# docs/BRANDING.md — DPTV-Player aussen, OwnTV innen (Stand: 2026-10-16)
+# docs/BRANDING.md — DPTVPlayer aussen, OwnTV innen (Stand: 2026-10-16)
 
 > Zweck: definiert, was umbenannt ist und was per Freeze technisch OwnTV bleibt.
 
@@ -7,8 +7,8 @@
 - `applicationId = "tv.d## Umbenannt (user-sichtbar, erledigt)
 
 - `applicationId = "tv.dptv.player"` (`app/build.gradle.kts`) — eigene App, eigene Daten.
-- `app_name = DPTV-Player` (`res/values/donottranslate.xml`); `sport_*`-Strings in `values/` + `values-de/`.
-- Deep-Links `dptv://` (Manifest), `CoreBuildInfo.releaseRepo = "dpacecca/DPTV-Player"` (`OwnTVApp.kt`).
+- `app_name = DPTVPlayer` (`res/values/donottranslate.xml`); `sport_*`-Strings in `values/` + `values-de/`.
+- Deep-Links `dptv://` (Manifest), `CoreBuildInfo.releaseRepo = "dpacecca/DPTVPlayer"` (`OwnTVApp.kt`).
 - Palette: Core `DptvPalette` (Grün #4FEE94 / #0E6B41, Dark-Page #060B07), `AccentColor.DPTV`,
   `AppIcon.DPTV`.
 - Brand-Assets (`dptv_mark*`, `dptv_notification`, `dptv_wordmark*`, `dptv_banner`, README-Logos)

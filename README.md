@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="docs/brand/dptv-logo-light.png">
-    <img src="docs/brand/dptv-logo.png" alt="DPTV-Player" width="360">
+    <img src="docs/brand/dptv-logo.png" alt="DPTVPlayer" width="360">
   </picture>
 </p>
 
@@ -22,13 +22,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/dpacecca/DPTV-Player/actions/workflows/android.yml">
-    <img alt="Android CI" src="https://github.com/dpacecca/DPTV-Player/actions/workflows/android.yml/badge.svg">
+  <a href="https://github.com/dpacecca/DPTVPlayer/actions/workflows/android.yml">
+    <img alt="Android CI" src="https://github.com/dpacecca/DPTVPlayer/actions/workflows/android.yml/badge.svg">
   </a>
 </p>
 
 ---
-DPTV-Player is a native **Android TV** app for **live TV and sports**, built with Kotlin and Jetpack
+DPTVPlayer is a native **Android TV** app for **live TV and sports**, built with Kotlin and Jetpack
 Compose for TV. Its **Sports Hub** shows ESPN fixtures, scores, standings and tables for 106 leagues (including Rugby Union and Rugby League)
 and matches every fixture against **your own live channels** — names and guide text, both teams
 required — so one tap starts playback. It runs **two playback engines** — libmpv (FFmpeg) for the
@@ -36,7 +36,7 @@ widest compatibility, ExoPlayer (Media3) for near-instant Live TV — and it is 
 bring your own **Xtream** login, **M3U** playlist (URL or a local file) or **Stalker/Ministra**
 portal.
 
-> ⚠️ DPTV-Player ships **no** channels, playlists, subscriptions or streams. You are responsible for the
+> ⚠️ DPTVPlayer ships **no** channels, playlists, subscriptions or streams. You are responsible for the
 > sources you add.
 
 Open source, GPLv3. Forked from [OwnTV](https://github.com/ahXN00/OwnTV) — thanks for the shoulders.
@@ -63,7 +63,7 @@ Open source, GPLv3. Forked from [OwnTV](https://github.com/ahXN00/OwnTV) — tha
 - An **error log you can export** for any stream that misbehaves
 
 ### 🎨 Look & robustness
-- DPTV-Player green theme, app icon and wordmark; **Dark and Light themes** across app and player
+- DPTVPlayer green theme, app icon and wordmark; **Dark and Light themes** across app and player
 - Interface and popup font sizing, glass effect, your own accent colour
 - **25 interface languages**, RTL-aware, chosen on the fresh-install welcome screen
 - **Backup & Restore** to a single `.own` file, optionally encrypted, locally or over Wi-Fi
@@ -96,7 +96,7 @@ library in [`core-lib/`](core-lib/) (`tv.own.owntv:core` / `:player-core`), buil
 app as a Gradle composite build.
 
 ```
-DPTV-Player/  (this repo)
+DPTVPlayer/  (this repo)
 ├── app/         the Android TV app
 ├── core-lib/    core + player-core libraries
 app/src/main/java/tv/own/owntv/
@@ -108,11 +108,11 @@ app/src/main/java/tv/own/owntv/
 
 ## 📥 Installing (Fire TV / Android TV)
 
-Grab the signed APK from the [**latest release**](https://github.com/dpacecca/DPTV-Player/releases/latest)
-and sideload it with *Send files to TV*, a USB drive, or `adb install DPTV-Player-vX.Y.Z.apk`.
+Grab the signed APK from the [**latest release**](https://github.com/dpacecca/DPTVPlayer/releases/latest)
+and sideload it with *Send files to TV*, a USB drive, or `adb install DPTVPlayer-vX.Y.Z.apk`.
 
 > Install only from this repository's Releases. Each release ships one APK, named with its version:
-> `DPTV-Player-vX.Y.Z.apk` (arm — every real TV box).
+> `DPTVPlayer-vX.Y.Z.apk` (arm — every real TV box).
 
 ## 🛠️ Building & running
 
@@ -121,7 +121,7 @@ and sideload it with *Send files to TV*, a USB drive, or `adb install DPTV-Playe
 The core library builds from `core-lib/` alongside the app; only the mpv engine is downloaded, from
 upstream OwnTV's public Maven repository — **no account or token needed**.
 
-1. **Get the code** — `git clone https://github.com/dpacecca/DPTV-Player.git` (or download the ZIP).
+1. **Get the code** — `git clone https://github.com/dpacecca/DPTVPlayer.git` (or download the ZIP).
 2. **Open it** in [Android Studio](https://developer.android.com/studio) and let Gradle sync.
 3. **Pick the build variant** — `standard` for real devices and arm emulators, `x86_64` for x86_64
    emulators. This matters: the native player only loads on a matching ABI.
@@ -146,7 +146,7 @@ If your language is already available, contribute interface translations across 
 
 <img src="extras/partner-logos/Weblate_logo.svg" alt="Weblate" width="200">
 
-DPTV-Player speaks 25 languages through translations made on
+DPTVPlayer speaks 25 languages through translations made on
 [**Weblate**](https://weblate.org/), which hosts the project free of charge for libre software.
 Thank you to Weblate and to every translator. (Strings live upstream — translation happens on the
 OwnTV project and merges down.)
@@ -174,7 +174,7 @@ and the design system come from there.
 
 ## ⚖️ Legal
 
-DPTV-Player is a media **player** only. It ships with no channels, playlists, subscriptions, or content, and
+DPTVPlayer is a media **player** only. It ships with no channels, playlists, subscriptions, or content, and
 does not endorse or facilitate access to unauthorized streams. Users are solely responsible for the
 sources they add and for complying with the laws and rights that apply to them.
 
@@ -185,4 +185,4 @@ GPLv3 code by the OwnTV authors.
 
 ---
 
-<sub>DPTV-Player — live TV and sports for Android TV. Built with the help of AI.</sub>
+<sub>DPTVPlayer — live TV and sports for Android TV. Built with the help of AI.</sub>

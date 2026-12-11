@@ -99,13 +99,13 @@ class OwnTVApp : Application(), SingletonImageLoader.Factory, androidx.work.Conf
         // this value, so the line changes nothing today — it is here so the television names its own
         // repository instead of relying on core to guess it, the same as the phone app does. A
         // default that happens to be right for one app is a trap for every other one.
-        // DPTV-Player's own releases: the in-app updater asks this repo (never upstream, whose APK could
+        // DPTVPlayer's own releases: the in-app updater asks this repo (never upstream, whose APK could
         // not install over this package id anyway). Core's updateCheckOnStart default is on, so the
         // app checks shortly after launch; the Settings toggle can still turn it off.
         // The source repository is private, and GitHub answers a private repo's release API and APK
         // downloads with 404 to an app that has no login. CI therefore also publishes every release
         // APK to this public repository, which holds nothing but those releases (docs/RELEASE.md).
-        tv.own.owntv.core.CoreBuildInfo.releaseRepo = "dpacecca/DPTV-Player-releases"
+        tv.own.owntv.core.CoreBuildInfo.releaseRepo = "dpacecca/DPTVPlayer-releases"
         // Fixed for this process before any player exists: the setting applies only after a restart.
         tv.own.owntv.core.player.FfmpegAudioSetting.load(this)
         // First thing after the context exists: a crash from here on leaves a trace on disk that the

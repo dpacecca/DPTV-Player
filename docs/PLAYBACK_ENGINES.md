@@ -1,6 +1,6 @@
 # Playback engines (mpv & ExoPlayer)
 
-> DPTV-Player runs **two playback engines** behind one interface, picks one per tune, and hands over when
+> DPTVPlayer runs **two playback engines** behind one interface, picks one per tune, and hands over when
 > the first cannot play the stream. This document is the engine layer — for the user-facing journey see
 > [LIVE_TV.md](LIVE_TV.md).
 

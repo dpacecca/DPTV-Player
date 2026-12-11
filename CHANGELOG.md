@@ -8,7 +8,7 @@
 > what, why, files and verification — belongs in the commit message, never here.
 
 <!-- Upstream OwnTV (ahXN00/OwnTV) unreleased notes, carried over verbatim by the fork squash.
-     These are NOT DPTV-Player releases — DPTV-Player versions are the "## v1.0.x" sections below. The
+     These are NOT DPTVPlayer releases — DPTVPlayer versions are the "## v1.0.x" sections below. The
      block itself is kept identical to upstream on purpose (fewer conflicts when the fork is
      resynced / when upstream PRs are opened). The release workflows extract notes per tag
      (`^## <tag>`), so these lines never reach a release body or the in-app update dialog. -->
@@ -61,8 +61,8 @@
 - **⏯️ The remote's Play/Pause key pauses and resumes again**
 - **🔎 Search finds "Spider-Man" from "Spider-M" and lists every match, not the first 40**
 
-<!-- DPTV-Player release history, newest first. "## v5.1.0" downwards is the inherited OwnTV
-     upstream history, not DPTV-Player releases. -->
+<!-- DPTVPlayer release history, newest first. "## v5.1.0" downwards is the inherited OwnTV
+     upstream history, not DPTVPlayer releases. -->
 
 ## v2.9.5
 
@@ -367,7 +367,7 @@
 ### ✨ New features
 - **🎨 Guide in the DPTV Recorder style: day chips, bordered programme cells, LIVE tags, channel numbers**
 - **🏷️ LIVE, Recording and Catch-up tags in the programme description**
-- **▶️ New DPTV-Player logo and app icon, matching DPTV Recorder in green**
+- **▶️ New DPTVPlayer logo and app icon, matching DPTV Recorder in green**
 - **◀️ Left opens the categories beside the guide, Left again the menu; Right goes back**
 - **🔄 Playlists and guides refresh when the app starts**
 - **⚽ Sport: the preview starts on OK, OK again is full screen**
@@ -376,7 +376,7 @@
 - **⚡ Faster switching between full screen and the guide**
 - **📍 The guide keeps its channel and preview when the playlist or guide refreshes**
 - **🎯 Opening Live TV from the menu lands on a channel, not the day filter**
-- **✏️ "Play catch-up in" names the player DPTV-Player**
+- **✏️ "Play catch-up in" names the player DPTVPlayer**
 
 ## v2.0.2
 
@@ -417,7 +417,7 @@
 - **🏉 Rugby Union in the Sports Hub — 25 competitions**
 - **🏉 Rugby League in the Sports Hub — NRL**
 - **🗂️ League picker grouped by sport (TV and phone)**
-- **📺 DPTV-Player name, icon, TV banner and wordmark**
+- **📺 DPTVPlayer name, icon, TV banner and wordmark**
 - **📦 Core library built in-tree from core-lib/**
 
 ## v5.1.0 — 2026-10-04

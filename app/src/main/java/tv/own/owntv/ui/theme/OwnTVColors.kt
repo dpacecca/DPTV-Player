@@ -7,7 +7,7 @@ import tv.own.owntv.core.theme.AccentColor
 import tv.own.owntv.core.theme.DptvPalette
 
 /**
- * DPTV-Player's resolved Material 3 color roles for the current theme. Read as `OwnTVTheme.colors`.
+ * DPTVPlayer's resolved Material 3 color roles for the current theme. Read as `OwnTVTheme.colors`.
  *
  * Exposes the full M3 surface-container tiers and primary/secondary/tertiary roles the MD3 UI needs.
  * A few legacy aliases (`panel`/`card`/`rail`/`textPrimary`/`textSecondary`/`accent`) map onto M3
@@ -50,7 +50,7 @@ data class OwnTVColors(
     /**
      * The accent as it must look on the player's chrome, which is always dark scrim over video no
      * matter which theme the app is in. [primary] can't be used there: on the light theme it is the
-     * deep tone M3 picks for a light surface (DPTV-Player deep green #0E6B41), which all but disappears
+     * deep tone M3 picks for a light surface (DPTVPlayer deep green #0E6B41), which all but disappears
      * against a dark HUD. This is the same accent resolved for dark surfaces, so the seek bar and the
      * active buttons stay readable — and on the dark theme it is simply [primary].
      */
@@ -78,7 +78,7 @@ fun parseAccentHex(hex: String): Color? =
 /**
  * Build the resolved M3 tokens for a theme (dark/light).
  *
- * DPTV-Player ships one fixed brand colour: the signature green from [DptvPalette]. [accent],
+ * DPTVPlayer ships one fixed brand colour: the signature green from [DptvPalette]. [accent],
  * [customAccent] and [focusHighlight] are accepted for call-site compatibility (stored values
  * from before the rebrand, clock helpers) but no longer change the theme — the settings UI
  * offers no colour choice anymore. The focus ring is the floodlight green in dark ([Beam]) and

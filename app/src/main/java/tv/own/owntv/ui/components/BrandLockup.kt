@@ -24,8 +24,8 @@ import tv.own.owntv.core.brand.AppIconSwitcher
 import tv.own.owntv.ui.theme.OwnTVTheme
 
 /**
- * The icon colour the launcher shows right now. DPTV-Player ships a single mark, so this always
- * resolves to the DPTV-Player icon — kept so logo and home-screen icon still change together if the
+ * The icon colour the launcher shows right now. DPTVPlayer ships a single mark, so this always
+ * resolves to the DPTVPlayer icon — kept so logo and home-screen icon still change together if the
  * launcher entry ever changes again.
  */
 @Composable
@@ -35,7 +35,7 @@ fun rememberAppliedIcon(): AppIcon {
 }
 
 /**
- * The DPTV-Player pitch tile (no shadow); at 32 dp and below the simpler small drawing. The mark is
+ * The DPTVPlayer pitch tile (no shadow); at 32 dp and below the simpler small drawing. The mark is
  * part of the brand and no longer follows any accent — [followAccent] is accepted for call-site
  * compatibility only.
  */
@@ -50,7 +50,7 @@ fun BrandMark(icon: AppIcon, size: Dp, modifier: Modifier = Modifier, followAcce
 }
 
 /**
- * The DPTV-Player logo (v2.1.0, DPTV Recorder's in green): a glowing play glyph, then "DPTV" and "PLAYER"
+ * The DPTVPlayer logo (v2.1.0, DPTV Recorder's in green): a glowing play glyph, then "DPTV" and "PLAYER"
  * in the accent, drawn from the vectors — dark variant on dark surfaces, light variant on light ones. Its
  * height follows the drawing's own proportions. The [tv]/[own] tint parameters are accepted for call-site
  * compatibility only; the vectors ship their brand colours.
