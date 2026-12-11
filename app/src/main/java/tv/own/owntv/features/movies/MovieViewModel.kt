@@ -247,7 +247,7 @@ class MovieViewModel(
     private val custResolved: StateFlow<CustState> = combine(custom, hiddenCategoryIds) { c, h -> CustState(c, h) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), CustState(SectionCustomizations(), emptySet()))
 
-    // (DPTV v2.9.31) DPTV-Server's movie categories (Trending, New releases, genres, decades), shown as
+    // (DPTV v2.9.31) DPTVServer's movie categories (Trending, New releases, genres, decades), shown as
     // carousels when Movies opens. None on a kids profile; hidden titles and categories stay hidden.
     private val smartRepo: tv.own.owntv.core.repository.SmartCategoriesRepository by inject()
     private val _smartRefresh = MutableStateFlow(0)
@@ -279,7 +279,7 @@ class MovieViewModel(
             }
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    /** Ask DPTV-Server again (after a sync, or from the screen's refresh). */
+    /** Ask DPTVServer again (after a sync, or from the screen's refresh). */
     fun refreshSmartCategories() { _smartRefresh.value++ }
 
     /** List ordering for this section (Provider order vs A–Z), persisted in DataStore. */

@@ -158,7 +158,7 @@ class RecordingsViewModel(
         viewModelScope.launch { syncOnce() }
     }
 
-    // --- Recording server (DPTV-Recorder) settings ---------------------------------------------
+    // --- Recording server (DPTVRecorder) settings ---------------------------------------------
 
     val recorderServerUrl: StateFlow<String> = settings.recorderServerUrl
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), "")

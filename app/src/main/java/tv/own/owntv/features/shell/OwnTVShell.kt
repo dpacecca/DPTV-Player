@@ -2117,7 +2117,7 @@ fun OwnTVShell(
                     // The channel's other versions, read when the button is pressed; a pick is an
                     // ordinary tune, the same as picking it in the channel list.
                     sources = previewChannel?.takeIf { isTunedLive }?.let { ch ->
-                        // (DPTV v2.9.18) The playlist's own versions, then DPTV-Server's of a server channel
+                        // (DPTV v2.9.18) The playlist's own versions, then DPTVServer's of a server channel
                         // (its backup playlists, with the server's last check of each).
                         val main = serverVersions.mainChannel(ch)
                         tv.own.owntv.player.HudSources(

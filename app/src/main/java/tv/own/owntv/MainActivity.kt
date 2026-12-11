@@ -144,7 +144,7 @@ open class MainActivity : ComponentActivity() {
         // television is off frees them too.
         if (!isChangingConfigurations) visibility.activityStopped()
         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        // (v2.8.0) Leaving this TV: hand its history, progress and last channel to DPTV-Server for the others.
+        // (v2.8.0) Leaving this TV: hand its history, progress and last channel to DPTVServer for the others.
         if (!isChangingConfigurations) tv.own.owntv.core.sync.profile.ServerProfileSync.enqueue(applicationContext, "background")
         // (v2.9.1) Trakt: what was watched goes up when the app goes to the background (no-op unless signed in).
         if (!isChangingConfigurations) tv.own.owntv.core.trakt.TraktSync.enqueue(applicationContext, "background")

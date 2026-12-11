@@ -558,7 +558,7 @@ internal fun LiveCategories(
         }
     }
     // Where the fixed entries end and the provider groups begin (the "GROUPS · DE" heading).
-    // (DPTV v2.9.31) DPTV-Server's movie categories sit above the provider heading, not under it.
+    // (DPTV v2.9.31) DPTVServer's movie categories sit above the provider heading, not under it.
     val firstGroup = entries.indexOfFirst {
         (it.item.key is tv.own.owntv.core.live.LiveKey.Folder || it.item.key is tv.own.owntv.core.live.LiveKey.Custom) &&
             !it.item.key.isSmart()

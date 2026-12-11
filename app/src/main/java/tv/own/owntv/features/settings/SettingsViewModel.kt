@@ -1106,7 +1106,7 @@ class SettingsViewModel(
         )
 
     /** Stores one kind's times and re-arms its alarm at once. */
-    /** (v2.8.0) Share this TV's profile through DPTV-Server; and where that sync stands. */
+    /** (v2.8.0) Share this TV's profile through DPTVServer; and where that sync stands. */
     val profileServerSync: StateFlow<Boolean> = settings.profileServerSync
         .stateIn(viewModelScope, SharingStarted.Eagerly, true)
     val profileSyncState: StateFlow<tv.own.owntv.core.sync.profile.ProfileSyncState?> = settings.profileSyncState

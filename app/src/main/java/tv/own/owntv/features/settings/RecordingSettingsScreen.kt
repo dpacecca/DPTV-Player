@@ -136,7 +136,7 @@ internal fun RecordingSettingsRows(
         modifier = Modifier.focusRequester(postRollFocus),
     )
 
-    // A DPTV-Recorder server records instead of this device, so a recording happens with the TV off.
+    // A DPTVRecorder server records instead of this device, so a recording happens with the TV off.
     Row2(
         icon = OwnTVIcon.NETWORK,
         title = stringResource(R.string.settings_recorder_server),

@@ -93,7 +93,7 @@
     <string name="sport_dvr_game_no_channel">No channel found</string>
     <string name="sport_record_overlap_title">Recordings overlap</string>
     <string name="sport_record_overlap_message">“%1$s” overlaps “%2$s” on %3$s. Both will be recorded. While they overlap they use two streams from your provider at once, so check your connection limit.</string>
-    <string name="sport_record_overlap_no_stream">“%1$s” overlaps “%2$s” on %3$s. This playlist has no free stream for a second recording, so “%1$s” won\'t start while that one is recording. To record both, raise the playlist\'s connection limit (on DPTV-Server, the user\'s Max connections) if your provider allows it, or turn off Keep one stream free for watching.</string>
+    <string name="sport_record_overlap_no_stream">“%1$s” overlaps “%2$s” on %3$s. This playlist has no free stream for a second recording, so “%1$s” won\'t start while that one is recording. To record both, raise the playlist\'s connection limit (on DPTVServer, the user\'s Max connections) if your provider allows it, or turn off Keep one stream free for watching.</string>
     <string name="sport_dvr_hint">Press OK on a recording for Play and Delete</string>
     <string name="sport_dvr_delete_server_message">Deletes the recording and its file from the recording server. This can\'t be undone.</string>
     <string name="sport_dvr_delete_failed_title">Couldn\'t delete the recording</string>
@@ -180,9 +180,9 @@
     <string name="sport_playback_log_empty_body">Change channel in Live TV and the timings show up here.</string>
     <!-- v2.5.3: fixed sync times and the change check -->
     <string name="sport_sync_times">Sync times</string>
-    <!-- v2.8.0: the profile shared through DPTV-Server. -->
+    <!-- v2.8.0: the profile shared through DPTVServer. -->
     <string name="sport_profile_sync">Share watch history with other TVs</string>
-    <string name="sport_profile_sync_waiting">On · waits for a DPTV-Server playlist</string>
+    <string name="sport_profile_sync_waiting">On · waits for a DPTVServer playlist</string>
     <string name="sport_profile_sync_at">On · synced %1$s</string>
     <string name="sport_sync_times_hint">Playlists, the guide and Movies &amp; TV Shows update by themselves at these times every day, in this device\'s time. Changes on your server are also picked up within about 15 minutes.</string>
     <string name="sport_sync_times_summary">Live %1$s · Guide %2$s · Films &amp; shows %3$s</string>
@@ -198,7 +198,7 @@
     <string name="sport_check_running">Change check: checking…</string>
     <string name="sport_check_never">none seen yet</string>
     <string name="sport_check_line_pending">Change check: not run yet</string>
-    <string name="sport_check_line_dptv">Change check: DPTV-Server ✓ · last refresh %1$s</string>
+    <string name="sport_check_line_dptv">Change check: DPTVServer ✓ · last refresh %1$s</string>
     <string name="sport_check_line_etag">Change check: ETag ✓ · last change %1$s</string>
     <string name="sport_check_line_last_modified">Change check: Last-Modified ✓ · last change %1$s</string>
     <string name="sport_check_line_hash">Change check: content compare (server sends no change headers) · last change %1$s</string>

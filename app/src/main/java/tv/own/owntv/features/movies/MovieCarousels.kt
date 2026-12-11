@@ -63,7 +63,7 @@ import tv.own.owntv.ui.theme.mpx
 import tv.own.owntv.ui.theme.stageText
 
 /**
- * (DPTV v2.9.31) How a movie category's grid is ordered. [POPULAR] is "Featured": DPTV-Server's own order
+ * (DPTV v2.9.31) How a movie category's grid is ordered. [POPULAR] is "Featured": DPTVServer's own order
  * (Trending by rank, New releases newest first, a genre by popularity, a decade newest first), the default.
  */
 internal enum class SmartSort { POPULAR, ALPHA, RATING, RELEASE }
@@ -95,7 +95,7 @@ internal class MovieTileActions(
 )
 
 /**
- * (DPTV v2.9.31) One carousel per DPTV-Server movie category: the category's own tile first (OK opens
+ * (DPTV v2.9.31) One carousel per DPTVServer movie category: the category's own tile first (OK opens
  * the whole category), then its first [CarouselFilms] films, then View more (the whole category again). The focused film fills the
  * hero above, as browsing a category does. Across a row the focused poster stays in the middle; down
  * the rows, the focused row comes to the top.

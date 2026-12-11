@@ -93,7 +93,7 @@
     <string name="sport_dvr_game_no_channel">Kein Sender gefunden</string>
     <string name="sport_record_overlap_title">Aufnahmen überschneiden sich</string>
     <string name="sport_record_overlap_message">„%1$s“ überschneidet sich mit „%2$s“ auf %3$s. Beide werden aufgenommen. Während der Überschneidung nutzen sie zwei Streams deines Anbieters gleichzeitig – prüfe dein Verbindungslimit.</string>
-    <string name="sport_record_overlap_no_stream">„%1$s“ überschneidet sich mit „%2$s“ auf %3$s. Diese Playlist hat keinen freien Stream für eine zweite Aufnahme, daher startet „%1$s“ nicht, solange die andere läuft. Um beide aufzunehmen, erhöhe das Verbindungslimit der Playlist (auf DPTV-Server die maximalen Verbindungen des Nutzers), falls dein Anbieter es erlaubt, oder schalte „Einen Stream zum Ansehen frei halten“ aus.</string>
+    <string name="sport_record_overlap_no_stream">„%1$s“ überschneidet sich mit „%2$s“ auf %3$s. Diese Playlist hat keinen freien Stream für eine zweite Aufnahme, daher startet „%1$s“ nicht, solange die andere läuft. Um beide aufzunehmen, erhöhe das Verbindungslimit der Playlist (auf DPTVServer die maximalen Verbindungen des Nutzers), falls dein Anbieter es erlaubt, oder schalte „Einen Stream zum Ansehen frei halten“ aus.</string>
     <string name="sport_dvr_hint">OK auf einer Aufnahme drücken für Abspielen und Löschen</string>
     <string name="sport_dvr_delete_server_message">Löscht die Aufnahme und ihre Datei vom Aufnahmeserver. Das kann nicht rückgängig gemacht werden.</string>
     <string name="sport_dvr_delete_failed_title">Aufnahme konnte nicht gelöscht werden</string>
@@ -180,9 +180,9 @@
     <string name="sport_playback_log_empty_body">Im Live-TV den Sender wechseln, dann erscheinen die Zeiten hier.</string>
     <!-- v2.5.3: feste Sync-Zeiten und die Änderungsprüfung -->
     <string name="sport_sync_times">Sync-Zeiten</string>
-    <!-- v2.8.0: the profile shared through DPTV-Server. -->
+    <!-- v2.8.0: the profile shared through DPTVServer. -->
     <string name="sport_profile_sync">Verlauf mit anderen TVs teilen</string>
-    <string name="sport_profile_sync_waiting">An · wartet auf eine DPTV-Server-Playlist</string>
+    <string name="sport_profile_sync_waiting">An · wartet auf eine DPTVServer-Playlist</string>
     <string name="sport_profile_sync_at">An · synchronisiert %1$s</string>
     <string name="sport_sync_times_hint">Playlists, der TV-Guide sowie Filme &amp; Serien aktualisieren sich jeden Tag zu diesen Zeiten von selbst, in der Zeit dieses Geräts. Änderungen auf deinem Server werden außerdem innerhalb von etwa 15 Minuten übernommen.</string>
     <string name="sport_sync_times_summary">Live %1$s · Guide %2$s · Filme &amp; Serien %3$s</string>
@@ -198,7 +198,7 @@
     <string name="sport_check_running">Änderungsprüfung: wird geprüft…</string>
     <string name="sport_check_never">noch keine gesehen</string>
     <string name="sport_check_line_pending">Änderungsprüfung: noch nicht gelaufen</string>
-    <string name="sport_check_line_dptv">Änderungsprüfung: DPTV-Server ✓ · letzte Aktualisierung %1$s</string>
+    <string name="sport_check_line_dptv">Änderungsprüfung: DPTVServer ✓ · letzte Aktualisierung %1$s</string>
     <string name="sport_check_line_etag">Änderungsprüfung: ETag ✓ · letzte Änderung %1$s</string>
     <string name="sport_check_line_last_modified">Änderungsprüfung: Last-Modified ✓ · letzte Änderung %1$s</string>
     <string name="sport_check_line_hash">Änderungsprüfung: Inhaltsvergleich (Server sendet keine Änderungs-Header) · letzte Änderung %1$s</string>

@@ -108,7 +108,7 @@
 ## v2.8.0
 
 ### ✨ New features
-- **🔄 Watch history, progress, favourites, last channel and Customize shared between the TVs on one DPTV-Server login**
+- **🔄 Watch history, progress, favourites, last channel and Customize shared between the TVs on one DPTVServer login**
 
 ## v2.7.1
 
@@ -175,7 +175,7 @@
 - **🕒 Playlists and guide update at set times instead of on every start**
 - **🎬 Movies and TV Shows update once a day at 3:00**
 - **📡 Playlists and guide update soon after your server refreshes them**
-- **🖥️ Works with DPTV-Server 1.0.4's refresh signal**
+- **🖥️ Works with DPTVServer 1.0.4's refresh signal**
 - **🎧 Audio delay for each output: HDMI, soundbar, Bluetooth, speakers, headphones**
 - **🎚️ FFmpeg audio for ExoPlayer, as a switch (off by default)**
 - **🌗 Prefer SDR when a stream offers both (replaces the HDR switch)**

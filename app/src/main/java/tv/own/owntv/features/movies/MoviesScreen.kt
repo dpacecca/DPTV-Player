@@ -195,7 +195,7 @@ fun MoviesScreen(
     var creatingCategory by remember { mutableStateOf(false) }
     // Fullscreen TMDB details window (§11.1); null = closed.
     var detailsMovie by remember { mutableStateOf<MovieEntity?>(null) }
-    // (DPTV v2.10.1) A film of DPTV-Server's categories opened with OK: its details page with actions.
+    // (DPTV v2.10.1) A film of DPTVServer's categories opened with OK: its details page with actions.
     var filmPage by remember { mutableStateOf<tv.own.owntv.core.repository.SmartCategoriesRepository.Film?>(null) }
     var choosingSource by remember { mutableStateOf(false) }
     var filmRestoreId by remember { mutableStateOf<Long?>(null) }
@@ -256,7 +256,7 @@ fun MoviesScreen(
     val vodLayout by settingsVm.vodLayout.collectAsStateWithLifecycle()
     // Cinematic is the browse section's; More → Favourites / History pin the plain Separate list.
     val cinematic = vodLayout == SettingsRepository.VodLayout.CINEMATIC && lockedKey == null
-    // (DPTV v2.9.31) DPTV-Server's movie categories head the menu, above the provider's (Cinematic only):
+    // (DPTV v2.9.31) DPTVServer's movie categories head the menu, above the provider's (Cinematic only):
     // Discover, Trending this week, New releases, Movies by Genre and Movies by Decade.
     val discoverTitle = stringResource(R.string.movies_discover)
     val byGenreTitle = stringResource(R.string.movies_by_genre)
@@ -318,7 +318,7 @@ fun MoviesScreen(
     val playlistMarks by vm.playlistMarks.collectAsStateWithLifecycle()
     // Separate keeps the categories on screen; Cinematic opens them as a sheet (◀, or the Categories tool).
     var categoriesOpen by remember { mutableStateOf(false) }
-    // (DPTV v2.9.31) DPTV-Server's movie categories as carousels when Movies opens (Discover); View more
+    // (DPTV v2.9.31) DPTVServer's movie categories as carousels when Movies opens (Discover); View more
     // opens one of them as a grid. Picking a category from the sheet leaves Discover; Back returns to it.
     var smartSort by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(SmartSort.POPULAR) }
     var sheetHadFocus by remember { mutableStateOf(false) }
@@ -716,7 +716,7 @@ fun MoviesScreen(
                         )
                     } else {
                         MovieCarousels(
-                            // Every carousel in DPTV-Server's own order (Featured), the order its grid opens in.
+                            // Every carousel in DPTVServer's own order (Featured), the order its grid opens in.
                             categories = smartRows,
                             start = fx(84), end = fx(64), firstFocus = firstItemFocus,
                             actions = tileActions,
@@ -1186,7 +1186,7 @@ fun MoviesScreen(
         }
     }
 
-    // (DPTV v2.10.1) A film's details page from DPTV-Server's categories: Play (which source, when the
+    // (DPTV v2.10.1) A film's details page from DPTVServer's categories: Play (which source, when the
     // film has several), Play trailer, Add to favourites, Mark as watched, Download, Remove from history,
     // Update details and Set TMDB name. Back closes it, back onto the film's tile.
     LaunchedEffect(filmPage) {

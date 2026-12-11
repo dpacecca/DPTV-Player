@@ -114,7 +114,7 @@ object RecordPlanRules {
  * fetches the game afresh (kick-off times move), asks [SportsMatcher] for its channel with the user's
  * Sport channel settings, prefers a channel the guide itself names the game on, and schedules the
  * guide programme (paddings included) or, without one, kick-off to the sport's usual length. The
- * recording goes to the DPTV-Recorder server when there is one, as every recording does.
+ * recording goes to the DPTVRecorder server when there is one, as every recording does.
  */
 class SportRecordingPlanner(
     private val prefs: SportsPrefs,

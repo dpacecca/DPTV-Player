@@ -71,7 +71,7 @@ class PlaybackLogLinesTest {
 
     @Test
     fun theSyncCheckFilterKeepsOnlyChangeCheckLines() {
-        val check = "10-25 16:31:00.000 sync-check: playlist #3 DPTV-Server 1.0.4 changed=live → sync live"
+        val check = "10-25 16:31:00.000 sync-check: playlist #3 DPTVServer 1.0.4 changed=live → sync live"
         val raw = listOf(zap, check, noise)
         assertTrue(PlaybackLogLines.isSyncCheck(check))
         assertFalse(PlaybackLogLines.isSyncCheck(zap))

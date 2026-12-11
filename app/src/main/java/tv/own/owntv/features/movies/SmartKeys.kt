@@ -3,7 +3,7 @@ package tv.own.owntv.features.movies
 import tv.own.owntv.core.live.LiveKey
 
 /**
- * (DPTV v2.9.31) DPTV-Server's movie categories in the Movies menu. They ride [LiveKey.Custom] with ids
+ * (DPTV v2.9.31) DPTVServer's movie categories in the Movies menu. They ride [LiveKey.Custom] with ids
  * no custom category can have ("dptv:smart:…"), so the menu, the selection and "remember last category"
  * carry them as they are; Movies draws them itself instead of asking the database for their titles.
  */
