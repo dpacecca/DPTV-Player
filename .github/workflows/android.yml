@@ -286,13 +286,13 @@ jobs:
             echo "ARM_SRC=$SRC" >> "$GITHUB_ENV"
           fi
 
-      - name: Name the APK (DPTV-Player-v<version>)
+      - name: Name the APK (DPTVPlayer-v<version>)
         run: |
           mkdir -p dist
           if [ "$IS_TAG" = "true" ]; then
-            OUT="DPTV-Player-v${{ steps.ver.outputs.name }}.apk"
+            OUT="DPTVPlayer-v${{ steps.ver.outputs.name }}.apk"
           else
-            OUT="DPTV-Player-dev-${GITHUB_SHA::7}.apk"
+            OUT="DPTVPlayer-dev-${GITHUB_SHA::7}.apk"
           fi
           cp "$ARM_SRC" "dist/$OUT"
           echo "APK_OUT=$OUT" >> "$GITHUB_ENV"
@@ -352,7 +352,7 @@ jobs:
           # For the release button the tag does not exist yet: the release creates it on this commit.
           tag_name: ${{ env.RELEASE_TAG }}
           target_commitish: ${{ github.sha }}
-          name: DPTV-Player ${{ env.RELEASE_TAG }}
+          name: DPTVPlayer ${{ env.RELEASE_TAG }}
           files: |
             dist/${{ env.APK_OUT }}
           body_path: dist/RELEASE_NOTES.md

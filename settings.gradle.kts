@@ -45,7 +45,7 @@ dependencyResolutionManagement {
 // core-lib publishes under the same group and artifact ids — no external Maven repository needed.
 includeBuild("core-lib")
 
-rootProject.name = "DPTV-Player"
+rootProject.name = "DPTVPlayer"
 include(":app")
 // Baseline-profile generator (audit ST1). Test-only module: it ships nothing to users, it records
 // the cold-start journey on a device and writes the profile :app packages.

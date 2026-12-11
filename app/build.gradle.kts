@@ -56,7 +56,7 @@ android {
     }
 
     defaultConfig {
-        // Fork identity: DPTV-Player installs next to upstream OwnTV (tv.own.owntv) as its own app —
+        // Fork identity: DPTVPlayer installs next to upstream OwnTV (tv.own.owntv) as its own app —
         // own data, own providers, own launcher entry. Code packages/namespaces stay tv.own.owntv
         // (internal only); only the applicationId makes two installs distinct to Android.
         applicationId = "tv.dptv.player"
