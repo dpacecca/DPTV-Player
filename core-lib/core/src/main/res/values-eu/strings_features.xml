@@ -160,8 +160,8 @@
     <string name="update_not_enough_space">Ez dago biltegiratze libre nahikorik eguneraketarako. Askatu gutxi gorabehera <xliff:g id="size">%1$s</xliff:g> eta saiatu berriro.</string>
     <string name="update_damaged_download">Eguneraketa ez da guztiz deskargatu. Egiaztatu konexioa eta saiatu berriro.</string>
     <string name="update_install_rejected">Sistemaren instalatzaileak eguneraketa baztertu du: <xliff:g id="reason">%1$s</xliff:g></string>
-    <string name="update_ready">DPTV-Player v<xliff:g id="available">%1$s</xliff:g> prest dago (v<xliff:g id="current">%2$s</xliff:g> duzu).</string>
-    <string name="recovery_title">DPTV-Playerk ezin izan du bere datu-basea ireki</string>
+    <string name="update_ready">DPTVPlayer v<xliff:g id="available">%1$s</xliff:g> prest dago (v<xliff:g id="current">%2$s</xliff:g> duzu).</string>
+    <string name="recovery_title">DPTVPlayerk ezin izan du bere datu-basea ireki</string>
     <string name="recovery_data_safe_full">Zure profilak, erreprodukzio-zerrendak, gogokoak eta historia EZ dira ezabatu — datu-baseen bertsio-berritzeak huts egin du, eta datuak gailu honetan daude oraindik.\n\nInformatu hau konpon dadin, eta sartu beheko mezua.</string>
     <string name="recovery_retry">Saiatu berriro</string>
     <string name="recovery_backup_hint">Babeskopia-fitxategi bat baduzu, aplikazioa berrezarri eta gero leheneratu dezakezu. Berrezartzeak gailu honetan gordetako guztia ezabatzen du.</string>
@@ -169,7 +169,7 @@
     <string name="recovery_reset">Berrezarri aplikazioaren datuak (azken aukera)</string>
     <string name="recording_notification_title">Grabatzen</string>
     <string name="auto_start_notification_channel">Abiarazi automatikoki esnatzean</string>
-    <string name="auto_start_notification_text">DPTV-Player irekiko da telebista esnatzen denean</string>
+    <string name="auto_start_notification_text">DPTVPlayer irekiko da telebista esnatzen denean</string>
     <string name="recording_failed_no_space">Gelditu da: ez dago lekurik</string>
     <string name="recording_failed_no_connection">Zure hornitzaileak ez du konexio librerik</string>
     <string name="recording_failed_clash">Beste grabazio batek konexioa erabiltzen zuen</string>
@@ -203,13 +203,13 @@
     <string name="settings_recording_pre_roll_description">Hasi zerrendatutako hasiera-ordua baino hainbeste lehenago, apur bat goiz doan gida batek hasiera ere harrapa dezan.</string>
     <string name="settings_recording_post_roll">Jarraitu amaiera ondoren</string>
     <string name="settings_recording_post_roll_description">Jarraitu zerrendatutako amaiera-ordua baino hainbeste geroago, luzatzen den programa bat moztu ez dadin.</string>
-    <string name="settings_recording_timers_inexact">Gailu honek ez dio DPTV-Playerri alarma zehatzak ezartzen uzten, beraz baliteke grabazio bat minutu batzuk berandu hastea. Grabazioak lehenago hasten dira hori konpentsatzeko.</string>
+    <string name="settings_recording_timers_inexact">Gailu honek ez dio DPTVPlayerri alarma zehatzak ezartzen uzten, beraz baliteke grabazio bat minutu batzuk berandu hastea. Grabazioak lehenago hasten dira hori konpentsatzeko.</string>
     <plurals name="recording_minutes">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> minutu</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> minutu</item>
     </plurals>
     <string name="recording_failed_encrypted">Kanal hau kodetuta dago eta ezin da grabatu</string>
-    <string name="recording_failed_drm">Kanal hau DRM bidez babestuta dago, beraz ikusi daiteke baina ezin da grabatu. Babesa zure hornitzailearengandik dator, ez DPTV-Playertik.</string>
+    <string name="recording_failed_drm">Kanal hau DRM bidez babestuta dago, beraz ikusi daiteke baina ezin da grabatu. Babesa zure hornitzailearengandik dator, ez DPTVPlayertik.</string>
     <string name="recording_failed_metered">Ez da grabatu datu mugikorrekin</string>
     <string name="settings_recording_mobile_data">Grabatu datu mugikorrekin</string>
     <string name="settings_recording_mobile_data_description">Desaktibatuta badago, Wi-Fi sarearen kanpoan egin beharreko grabazioa saltatu egiten da itxaron arazi beharrean — zuzeneko programa ez da berriro etortzen.</string>

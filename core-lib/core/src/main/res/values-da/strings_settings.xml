@@ -36,7 +36,7 @@
     <string name="settings_dynamic">Dynamisk</string>
     <string name="settings_http_proxy">HTTP-proxy</string>
     <string name="settings_use_proxy">Brug proxy</string>
-    <string name="settings_proxy_description">Send al trafik og afspilning fra DPTV-Player gennem en HTTP-proxy.</string>
+    <string name="settings_proxy_description">Send al trafik og afspilning fra DPTVPlayer gennem en HTTP-proxy.</string>
     <string name="settings_host">Vært</string>
     <string name="settings_proxy_host_hint">proxy.example.com</string>
     <string name="settings_port">Port</string>
@@ -128,15 +128,15 @@
         <item quantity="other"><xliff:g id="remaining">%1$d</xliff:g> / <xliff:g id="limit">%2$d</xliff:g> tilbage</item>
     </plurals>
     <string name="settings_metadata_active_source">Aktiv kilde</string>
-    <string name="settings_metadata_shared_worker_description">DPTV-Player Worker · ingen opsætning</string>
+    <string name="settings_metadata_shared_worker_description">DPTVPlayer Worker · ingen opsætning</string>
     <string name="settings_metadata_connection">Forbindelse</string>
     <string name="settings_metadata_remote_advanced">Hent avancerede TMDB-oplysninger</string>
     <string name="settings_metadata_remote_advanced_description">Brug din egen TMDB-API-nøgle eller en selvhostet Worker i stedet for den delte standard.</string>
     <string name="settings_metadata_key_label">Nøgle</string>
     <string name="settings_metadata_server_label">Server</string>
     <string name="settings_metadata_clear_advanced_title">Vil du holde op med at bruge din egen nøgle?</string>
-    <string name="settings_metadata_clear_advanced_message">Din TMDB API-nøgle og adressen på din egen server slettes fra denne enhed, og DPTV-Player vender tilbage til den indbyggede fælles tjeneste med dens daglige andel.</string>
-    <string name="settings_metadata_fair_share">Den indbyggede metadatatjeneste deles af alle, der bruger DPTV-Player, så hver enhed får sin egen andel hver dag. Hvis du bruger din andel op, sættes plakater og beskrivelser på pause, indtil den fyldes op igen — oplysningerne fra din egen playliste fungerer som normalt. At tilføje din egen TMDB API-nøgle eller server fjerner grænsen: det er gratis, og en personlig nøgle har praktisk talt ingen grænse.</string>
+    <string name="settings_metadata_clear_advanced_message">Din TMDB API-nøgle og adressen på din egen server slettes fra denne enhed, og DPTVPlayer vender tilbage til den indbyggede fælles tjeneste med dens daglige andel.</string>
+    <string name="settings_metadata_fair_share">Den indbyggede metadatatjeneste deles af alle, der bruger DPTVPlayer, så hver enhed får sin egen andel hver dag. Hvis du bruger din andel op, sættes plakater og beskrivelser på pause, indtil den fyldes op igen — oplysningerne fra din egen playliste fungerer som normalt. At tilføje din egen TMDB API-nøgle eller server fjerner grænsen: det er gratis, og en personlig nøgle har praktisk talt ingen grænse.</string>
     <string name="settings_metadata_limit_reached">Din daglige metadataandel er brugt op — tilføj din egen TMDB-nøgle under Indstillinger → Metadata for at fjerne denne grænse.</string>
     <string name="settings_metadata_language">Metadatasprog</string>
     <string name="settings_metadata_language_description">Sprog for handling, genrer og titler fra TMDB. Felter, som TMDB ikke har oversat, forbliver på engelsk. Detaljer caches pr. sprog, så det er øjeblikkeligt at skifte tilbage.</string>
@@ -250,9 +250,9 @@
     <string name="settings_audio_passthrough_description">Til: Dolby og DTS sendes uafkodet til tv\'et, soundbaren eller receiveren, når den oplyser, at den kan afspille dem (ExoPlayer). Fra: appen afkoder dem, stadig som surround, hvor Surroundsound tillader det. mpv afkoder altid. Bruges ikke, mens Nattilstand eller Lydudjævning er slået til.</string>
     <string name="settings_audio_passthrough_description_mobile">Til: Dolby og DTS sendes uafkodet til et tilsluttet tv eller en receiver, når den oplyser, at den kan afspille dem (ExoPlayer). Fra: appen afkoder dem, stadig som surround, hvor Surroundsound tillader det. mpv afkoder altid. Bruges ikke, mens Nattilstand eller Lydudjævning er slået til.</string>
     <string name="settings_ffmpeg_audio">FFmpeg-lyd til ExoPlayer</string>
-    <string name="settings_ffmpeg_audio_description">Til: ExoPlayer kan også afkode lyd, som enheden ikke har en dekoder til, f.eks. DTS, TrueHD eller MP2. Enhedens egne dekodere kommer stadig først. Fra: ExoPlayer bruger kun enhedens dekodere. mpv afkoder altid med FFmpeg. En ændring genstarter DPTV-Player.</string>
+    <string name="settings_ffmpeg_audio_description">Til: ExoPlayer kan også afkode lyd, som enheden ikke har en dekoder til, f.eks. DTS, TrueHD eller MP2. Enhedens egne dekodere kommer stadig først. Fra: ExoPlayer bruger kun enhedens dekodere. mpv afkoder altid med FFmpeg. En ændring genstarter DPTVPlayer.</string>
     <string name="settings_line_ffmpeg_audio">Til lyd, som enheden ikke kan afkode</string>
-    <string name="settings_ffmpeg_audio_restart_message">Lyddekoderen skifter, når DPTV-Player er genstartet.</string>
+    <string name="settings_ffmpeg_audio_restart_message">Lyddekoderen skifter, når DPTVPlayer er genstartet.</string>
     <string name="settings_night_mode">Nattilstand</string>
     <string name="settings_night_mode_description">Skruer ned for høje scener og op for stille dialog, så du kan se med lav lydstyrke.</string>
     <string name="settings_volume_leveling">Lydudjævning</string>
@@ -283,15 +283,15 @@
     <string name="settings_network_group">Netværk</string>
     <string name="settings_app_group">App</string>
     <string name="settings_app_startup">Start af app</string>
-    <string name="settings_app_startup_description">Hvad DPTV-Player åbner ved start</string>
+    <string name="settings_app_startup_description">Hvad DPTVPlayer åbner ved start</string>
     <string name="settings_check_updates">Søg efter opdateringer</string>
     <string name="settings_check_updates_description">Hent den nyeste version fra GitHub Releases</string>
     <string name="settings_update_startup">Søg efter opdateringer ved start</string>
     <string name="settings_update_startup_description">Søg efter en ny version, når appen åbnes</string>
     <string name="settings_auto_start_boot">Start automatisk ved tænding</string>
-    <string name="settings_auto_start_boot_description">Åbn DPTV-Player, når tv’et tændes</string>
+    <string name="settings_auto_start_boot_description">Åbn DPTVPlayer, når tv’et tændes</string>
     <string name="settings_auto_start_wake">Start automatisk ved opvågning</string>
-    <string name="settings_auto_start_wake_description">Åbn DPTV-Player, når tv’et vågner fra dvale</string>
+    <string name="settings_auto_start_wake_description">Åbn DPTVPlayer, når tv’et vågner fra dvale</string>
     <string name="settings_auto_start_needs_overlay">Kræver “Vis oven på andre apps”</string>
     <string name="settings_about">Om</string>
     <string name="settings_about_description">Version, licens og projektoplysninger</string>
@@ -318,7 +318,7 @@
     <string name="settings_use_color">Brug denne farve</string>
     <string name="settings_about_version">Version <xliff:g id="version">%1$s</xliff:g></string>
     <string name="settings_about_description_full_mobile">Din egen IPTV-afspiller til Android — en gratis app med åben kildekode, der udelukkende fungerer som afspiller. Den leverer ingen kanaler eller indhold; du bruger dine egne kilder, som du har lovlig adgang til.</string>
-    <string name="settings_about_license">© 2026 DPTV-Player · GPLv3-licens</string>
+    <string name="settings_about_license">© 2026 DPTVPlayer · GPLv3-licens</string>
     <string name="settings_join_telegram">Deltag i vores gruppe på Telegram</string>
     <string name="settings_telegram_qr">QR-kode til Telegram-gruppen</string>
     <string name="settings_telegram_scan">Scan QR-koden for at deltage fra din telefon, eller åbn linket ovenfor.</string>
@@ -556,7 +556,7 @@
     <string name="settings_open_subtitles_api_key">OpenSubtitles applikations-API-nøgle</string>
     <string name="settings_worker_server_url">Worker-/server-URL</string>
     <string name="settings_shared">Delt</string>
-    <string name="settings_open_subtitles_access_priority">Lad begge felter være tomme for at bruge DPTV-Player’s delte Worker. En egen Worker-URL har forrang for en direkte API-nøgle. Kontosessioner er fortsat profilspecifikke.</string>
+    <string name="settings_open_subtitles_access_priority">Lad begge felter være tomme for at bruge DPTVPlayer’s delte Worker. En egen Worker-URL har forrang for en direkte API-nøgle. Kontosessioner er fortsat profilspecifikke.</string>
     <string name="settings_remove_custom_access">Fjern tilpasset adgang</string>
     <string name="settings_preferred_audio_language">Foretrukket lydsprog</string>
     <string name="settings_audio_sync">Lydsynkronisering</string>
@@ -643,7 +643,7 @@
     <string name="settings_guide_synced">Tv-guiden er synkroniseret</string>
     <string name="settings_guide_sync_failed">Synkronisering af tv-guiden mislykkedes</string>
     <string name="settings_restore_remote_title">Gendan fra en anden enhed</string>
-    <string name="settings_restore_remote_description">På en vilkårlig enhed med browser på samme wi-fi – telefon, computer eller et andet tv – scan QR-koden (eller åbn URL’en), indtast denne PIN-kode, vælg din DPTV-Player-sikkerhedskopi, og send den. Du vælger derefter her, hvad der skal gendannes.</string>
+    <string name="settings_restore_remote_description">På en vilkårlig enhed med browser på samme wi-fi – telefon, computer eller et andet tv – scan QR-koden (eller åbn URL’en), indtast denne PIN-kode, vælg din DPTVPlayer-sikkerhedskopi, og send den. Du vælger derefter her, hvad der skal gendannes.</string>
     <string name="settings_try_again">Prøv igen</string>
     <string name="settings_new_pin">Start igen med en ny PIN</string>
     <string name="settings_download_remote_title">Download på en anden enhed</string>
@@ -665,7 +665,7 @@
     <string name="settings_catchup_timezone_automatic">Automatisk</string>
     <string name="settings_catchup_timezone_device">Enhed</string>
     <string name="settings_catchup_player_ask">Spørg altid</string>
-    <string name="settings_catchup_player_internal">DPTV-Player</string>
+    <string name="settings_catchup_player_internal">DPTVPlayer</string>
     <string name="settings_catchup_player_external">Ekstern afspiller</string>
     <string name="settings_download_folder_title">Vælg downloadmappen</string>
     <string name="settings_pick_background_title">Vælg et baggrundsbillede</string>
@@ -806,9 +806,9 @@
     <string name="settings_sources_ignore_limit">Ignorer forbindelsesgrænse</string>
     <string name="settings_sources_ignore_limit_on">Forbindelsesgrænsen ignoreres: Multivisning og optagelser kan åbne flere streams, end denne playliste angiver. En stream, som udbyderen afviser, siger det stadig.</string>
     <string name="settings_sources_probe_title">Vil du teste denne playliste?</string>
-    <string name="settings_sources_probe_warning">Mange udbydere oplyser aldrig, hvor mange kanaler du må se samtidig, så DPTV-Player finder ud af det ved at åbne nogle stykker og se, hvilke der overlever. Alt, der afspilles nu, stopper, og det kan tage op til to minutter.</string>
+    <string name="settings_sources_probe_warning">Mange udbydere oplyser aldrig, hvor mange kanaler du må se samtidig, så DPTVPlayer finder ud af det ved at åbne nogle stykker og se, hvilke der overlever. Alt, der afspilles nu, stopper, og det kan tage op til to minutter.</string>
     <string name="settings_sources_probe_running">Kontrollerer, hvor mange kanaler denne udbyder tillader… (<xliff:g id="current">%1$d</xliff:g> af <xliff:g id="total">%2$d</xliff:g>)</string>
-    <string name="settings_sources_probe_unknown">DPTV-Player kunne ikke finde ud af, hvor mange kanaler denne udbyder tillader.</string>
+    <string name="settings_sources_probe_unknown">DPTVPlayer kunne ikke finde ud af, hvor mange kanaler denne udbyder tillader.</string>
     <string name="settings_sources_probe_skip">Spring over</string>
     <string name="settings_sources_auto_refresh">⟳ <xliff:g id="mode">%1$s</xliff:g></string>
     <string name="settings_sources_default">STANDARD</string>
@@ -1052,7 +1052,7 @@
     <string name="settings_move_category_action">Flyt</string>
     <string name="settings_dns_description">Brug en brugerdefineret DNS-server til domæneopslag</string>
     <string name="settings_dns_custom">Brugerdefineret DNS</string>
-    <string name="settings_dns_toggle_description">Foretag alle DPTV-Player-domæneopslag via en brugerdefineret DNS-server.</string>
+    <string name="settings_dns_toggle_description">Foretag alle DPTVPlayer-domæneopslag via en brugerdefineret DNS-server.</string>
     <string name="settings_dns_use_custom">Brug brugerdefineret DNS</string>
     <string name="settings_dns_server_missing">Brugerdefineret DNS er aktiveret, men der er ikke konfigureret nogen server. Indtast en serveradresse, og vælg Gem, eller slå funktionen fra.</string>
     <string name="settings_dns_server">DNS-server</string>
@@ -1098,7 +1098,7 @@
     <string name="settings_live_preroll">Forudbuffer live-streams</string>
     <string name="settings_live_preroll_description">Saml så meget video op, før en live-kanal begynder at afspille, og igen efter et hak i afspilningen. Det er en mængde video, ikke en nedtælling. Fra giver den hurtigst mulige start.</string>
     <string name="settings_live_tune_timeout">Opgiv en kanal efter</string>
-    <string name="settings_live_tune_timeout_description">Hvis en live-kanal ikke har vist billede inden for denne tid, holder DPTV-Player op med at prøve og siger det til dig i stedet for at efterlade en sort skærm, mens den arbejder sig gennem alle sine afspillere. “Aldrig” bliver ved med at prøve, hvilket kan tage langt over et minut på en kanal, din udbyder har fjernet. Ventetid, som udbyderen selv beder om, tælles ikke med.</string>
+    <string name="settings_live_tune_timeout_description">Hvis en live-kanal ikke har vist billede inden for denne tid, holder DPTVPlayer op med at prøve og siger det til dig i stedet for at efterlade en sort skærm, mens den arbejder sig gennem alle sine afspillere. “Aldrig” bliver ved med at prøve, hvilket kan tage langt over et minut på en kanal, din udbyder har fjernet. Ventetid, som udbyderen selv beder om, tælles ikke med.</string>
     <string name="settings_live_preroll_per_playlist">Forudbuffer pr. playliste</string>
     <string name="settings_live_preroll_per_playlist_description">Overstyr indstillingen ovenfor for én playliste, så dine andre playlister forbliver hurtige.</string>
     <!-- Translators: Title of the per-playlist Live TV engine override row. -->
@@ -1124,7 +1124,7 @@
     <string name="settings_surround_auto_description_mobile">Auto – prøv Dolby/DTS-surround, og skift automatisk tilbage til stereo, hvis højttaleren, hovedtelefonerne eller den tilsluttede receiver ikke kan afspille det. Anbefalet.</string>
     <string name="settings_surround_stereo_description">Kun stereo – afkod altid i appen og send almindelig 2.0-lyd. Brug dette på tv-højttalere eller en stereo-soundbar, eller hvis lyden halter efter billedet.</string>
     <string name="settings_surround_stereo_description_mobile">Kun stereo – afkod altid i appen og send almindelig 2.0-lyd. Brug dette til den indbyggede højttaler, hovedtelefoner eller en stereo-soundbar, eller hvis lyden halter efter billedet.</string>
-    <string name="settings_surround_forced_description">Surround – send Dolby/DTS til en ægte 5.1/7.1-modtager. Hvis lyden forsvinder eller hakker, falder DPTV-Player stadig tilbage til stereo og fortæller dig det.</string>
+    <string name="settings_surround_forced_description">Surround – send Dolby/DTS til en ægte 5.1/7.1-modtager. Hvis lyden forsvinder eller hakker, falder DPTVPlayer stadig tilbage til stereo og fortæller dig det.</string>
     <string name="settings_panel_width">Panelbreddejustering</string>
     <string name="settings_panel_width_description">Ændr størrelsen på kategori-, liste- og forhåndsvisningspanelerne i live-tv, film og serier.</string>
     <string name="settings_vod_layout">Layout for Film og Serier</string>
@@ -1165,9 +1165,9 @@
     <string name="settings_panel_width_preview_panel"><xliff:g id="label">%1$s</xliff:g>-panel</string>
     <string name="settings_panel_width_total">Samlet størrelse</string>
     <string name="settings_panel_width_invalid_total">Den samlede størrelse er <xliff:g id="total">%1$d</xliff:g>%%. Den skal være 100 %% – justér den venligst.</string>
-    <string name="settings_language_help_translate">Hjælp med at oversætte DPTV-Player til dit sprog</string>
-    <string name="settings_language_contribution_description">Scan QR-koden, eller åbn linket for at vælge et hvilket som helst tilgængeligt sprog og bidrage på tværs af alle seks DPTV-Player-oversættelseskomponenter.</string>
-    <string name="settings_language_contribution_qr_description">QR-kode til DPTV-Player-oversættelsesprojektets oversigt</string>
+    <string name="settings_language_help_translate">Hjælp med at oversætte DPTVPlayer til dit sprog</string>
+    <string name="settings_language_contribution_description">Scan QR-koden, eller åbn linket for at vælge et hvilket som helst tilgængeligt sprog og bidrage på tværs af alle seks DPTVPlayer-oversættelseskomponenter.</string>
+    <string name="settings_language_contribution_qr_description">QR-kode til DPTVPlayer-oversættelsesprojektets oversigt</string>
     <string name="settings_language_contribution_qr_failed">QR-koden kunne ikke genereres. Brug i stedet linket nedenfor.</string>
     <string name="settings_language_contribution_copy">Kopier link</string>
     <string name="settings_language_contribution_copied">Link kopieret</string>
@@ -1176,8 +1176,8 @@
     <string name="settings_auto_frame_rate_warning_suffix">Ikke anbefalet på dette TV: under Android 12 kan billedhastigheden ikke ændres problemfrit.</string>
     <string name="settings_auto_frame_rate_warning_title">Ikke anbefalet på dette TV</string>
     <string name="settings_auto_frame_rate_warning_title_mobile">Ikke anbefalet på denne enhed</string>
-    <string name="settings_auto_frame_rate_warning_description">Denne enhed kører Android <xliff:g id="android_version">%1$s</xliff:g>. Under Android 12 kan TV\'et ikke fortælle DPTV-Player, hvilke opdateringshastigheder det kan skifte problemfrit imellem, så en ændring af hastigheden kan få skærmen til at blive sort i et sekund eller to — sommetider mere end én gang under et program.\n\nVi anbefaler at lade Auto-billedhastighed være slået fra her. Hvis dit TV skifter problemfrit, kan du slå det til og se: du kan altid skifte tilbage.</string>
-    <string name="settings_auto_frame_rate_warning_description_mobile">Denne enhed kører Android <xliff:g id="android_version">%1$s</xliff:g>. Under Android 12 kan enheden ikke fortælle DPTV-Player, hvilke opdateringshastigheder den kan skifte problemfrit imellem, så en ændring af hastigheden kan få skærmen til at blive sort i et sekund eller to — sommetider mere end én gang under et program.\n\nVi anbefaler at lade Auto-billedhastighed være slået fra her. Hvis din skærm skifter problemfrit, kan du slå det til og se: du kan altid skifte tilbage.</string>
+    <string name="settings_auto_frame_rate_warning_description">Denne enhed kører Android <xliff:g id="android_version">%1$s</xliff:g>. Under Android 12 kan TV\'et ikke fortælle DPTVPlayer, hvilke opdateringshastigheder det kan skifte problemfrit imellem, så en ændring af hastigheden kan få skærmen til at blive sort i et sekund eller to — sommetider mere end én gang under et program.\n\nVi anbefaler at lade Auto-billedhastighed være slået fra her. Hvis dit TV skifter problemfrit, kan du slå det til og se: du kan altid skifte tilbage.</string>
+    <string name="settings_auto_frame_rate_warning_description_mobile">Denne enhed kører Android <xliff:g id="android_version">%1$s</xliff:g>. Under Android 12 kan enheden ikke fortælle DPTVPlayer, hvilke opdateringshastigheder den kan skifte problemfrit imellem, så en ændring af hastigheden kan få skærmen til at blive sort i et sekund eller to — sommetider mere end én gang under et program.\n\nVi anbefaler at lade Auto-billedhastighed være slået fra her. Hvis din skærm skifter problemfrit, kan du slå det til og se: du kan altid skifte tilbage.</string>
     <string name="settings_auto_frame_rate_keep_off">Hold slået fra</string>
     <string name="settings_auto_frame_rate_turn_on_anyway">Slå til alligevel</string>
     <string name="settings_language_request_workflow">Vil du tilføje et sprog, der ikke er på listen? Åbn først en sprogforespørgsel. En vedligeholder registrerer det og forbereder de grundlæggende oversættelsesfiler; når det dukker op på Hosted Weblate, kan du begynde at bidrage.</string>
@@ -1360,7 +1360,7 @@
     <string name="local_sync_received_items">Modtagne emner: <xliff:g id="count">%1$d</xliff:g></string>
     <string name="local_sync_sent">Dine data blev sendt</string>
     <string name="local_sync_failed">Synkroniseringen mislykkedes</string>
-    <string name="local_sync_error_unreachable">Enheden kunne ikke nås. Åbn DPTV-Player → Mere → Lokal synkronisering på den, og slå Synkroniseringstilstand til. Begge enheder skal være på samme Wi-Fi.</string>
+    <string name="local_sync_error_unreachable">Enheden kunne ikke nås. Åbn DPTVPlayer → Mere → Lokal synkronisering på den, og slå Synkroniseringstilstand til. Begge enheder skal være på samme Wi-Fi.</string>
     <string name="local_sync_error_unauthorized">Den anden enhed afviste. PIN-koden kan være forkert, eller den kan have glemt denne enhed.</string>
     <string name="local_sync_error_bad_payload">Det modtagne kunne ikke læses. Hvis du brugte en adgangskode, så tjek, at den er ens på begge enheder.</string>
     <string name="local_sync_error_unknown">Noget gik galt. Prøv igen.</string>
@@ -1450,8 +1450,8 @@
     <string name="settings_multiview_keep_two">Behold 2</string>
     <string name="settings_multiview_use_anyway">Brug alligevel</string>
     <string name="settings_app_icon">Appikon</string>
-    <string name="settings_app_icon_summary">Farve på DPTV-Player-ikonet og -logoet</string>
-    <string name="settings_app_icon_sheet_mobile">Sådan vises DPTV-Player på din startskærm. Appen genstarter én gang.</string>
+    <string name="settings_app_icon_summary">Farve på DPTVPlayer-ikonet og -logoet</string>
+    <string name="settings_app_icon_sheet_mobile">Sådan vises DPTVPlayer på din startskærm. Appen genstarter én gang.</string>
     <string name="settings_brand_accent">Logo i accentfarve</string>
     <string name="app_icon_petrol">Petrol</string>
     <string name="app_icon_sunflower">Solsikke</string>
@@ -1462,8 +1462,8 @@
     <string name="app_icon_olive">Oliven</string>
     <string name="app_icon_olive_cream">Oliven på creme</string>
     <string name="app_icon_pixel">Pixel</string>
-    <string name="app_icon_restart_title">Genstart DPTV-Player?</string>
-    <string name="app_icon_restart_message">Du har valgt et nyt ikon og logo. De træder i kraft, når DPTV-Player genstartes.</string>
+    <string name="app_icon_restart_title">Genstart DPTVPlayer?</string>
+    <string name="app_icon_restart_message">Du har valgt et nyt ikon og logo. De træder i kraft, når DPTVPlayer genstartes.</string>
     <string name="app_icon_restart_now">Genstart nu</string>
     <string name="settings_navigation">Navigation</string>
     <string name="settings_navigation_description">Hvordan menuen til venstre opfører sig</string>
@@ -1626,10 +1626,10 @@
     <string name="settings_help_epg_sources">Tilføj en XMLTV-guidekilde via dens link, opdater den, eller fjern den. Kilderne fylder tv-guiden og programlinjerne i Live-tv.</string>
     <string name="settings_help_guide_days">Hvor mange dages programmer guiden gemmer frem. Færre dage giver hurtigere opdatering og en mindre database.</string>
     <string name="settings_help_catchup_timezone">Catch-up afspiller udsendelser fra udbyderens arkiv. Automatisk bruger den tidszone, udbyderen oplyser, eller tv’ets eget ur, hvis den ikke oplyser nogen; vælg en fast UTC-forskydning, hvis catch-up stadig starter på det forkerte tidspunkt. Her vælger du også, hvilken afspiller catch-up bruger.</string>
-    <string name="settings_help_theme">DPTV-Player er designet til mørk. System følger tv’ets egen indstilling, hvis den findes; lys passer til et lyst rum.</string>
+    <string name="settings_help_theme">DPTVPlayer er designet til mørk. System følger tv’ets egen indstilling, hvis den findes; lys passer til et lyst rum.</string>
     <string name="settings_help_accent">Farver knapper, fokusskæret, statuslinjer og fremhævninger overalt. Vælg en forudindstilling, eller tryk på OK for paletten og en vilkårlig hex-kode.</string>
     <string name="settings_help_focus">Ringen om det, der har fokus. Vælg farve og tykkelse, så den er nem at følge fra sofaen.</string>
-    <string name="settings_help_fonts">Skrifttypen i hele DPTV-Player og tekstens størrelse. Pop op-vinduer bruger samme skrifttype.</string>
+    <string name="settings_help_fonts">Skrifttypen i hele DPTVPlayer og tekstens størrelse. Pop op-vinduer bruger samme skrifttype.</string>
     <string name="settings_help_popup_size">Gør pop op-vinduer, menuer og dialoger større eller mindre som helhed. Brug det, når de føles trange eller dækker for meget af skærmen.</string>
     <string name="settings_help_zoom">Skalerer alt på skærmen. Større er nemmere at læse på afstand; mindre får mere med. Under 85 %% kan tv-bokse med lidt hukommelse løbe tør.</string>
     <string name="settings_help_animations">Når den er slået til, bevæger ark, menuer og fokus sig blødt. Fra gør hver ændring øjeblikkelig.</string>
@@ -1639,13 +1639,13 @@
     <string name="settings_help_vod_layout">Filmisk viser den valgte titels billede bag et gitter af plakater. Separat viser kategorier, titler og detaljer side om side.</string>
     <string name="settings_help_home">Vælg, hvilke rækker Hjem viser og i hvilken rækkefølge, og hvordan rækken Populært nu ser ud.</string>
     <string name="settings_help_customize">Skjul kategorier og elementer, du aldrig ser, giv kategorier dine egne navne, og sæt dem i din rækkefølge. Skjulte ting kommer tilbage her, de går aldrig tabt.</string>
-    <string name="settings_help_app_icon">DPTV-Player-ikonet på tv’ets startskærm. Det kan tage et øjeblik, før startskærmen viser ændringen.</string>
-    <string name="settings_help_brand_accent">DPTV-Player-logoet i menuen, Om og opsætningen viser afspilningstrekanten i din accentfarve. Ikonet på startskærmen beholder sine egne farver.</string>
-    <string name="settings_help_startup">Hvad DPTV-Player viser ved start: Hjem, den kanal, du så sidst, dine favoritter eller en kanal, du vælger.</string>
-    <string name="settings_help_check_updates">Søger nu på GitHub efter en nyere DPTV-Player og tilbyder at installere den. Dine playlister, favoritter og indstillinger forbliver, som de er.</string>
-    <string name="settings_help_update_startup">Søger efter en ny version, hver gang DPTV-Player starter, og fortæller dig, når der er en. Intet installeres uden at spørge.</string>
-    <string name="settings_help_auto_start_boot">Åbner DPTV-Player af sig selv, når tv’et er startet, på den skærm, der er valgt i Start af app. Android lader kun en app åbne af sig selv, hvis den må vises oven på andre apps, så når du slår dette til, åbnes skærmen for den tilladelse. Nogle tv’er tilbyder den ikke, og der kan automatisk start ikke virke.</string>
-    <string name="settings_help_auto_start_wake">Åbner DPTV-Player, hver gang tv’et vågner fra dvale, også når du vækkede det til en anden app. Hvis Start af app åbner en kanal, starter hver opvågning den stream. Så længe dette er slået til, holder DPTV-Player en lille baggrundstjeneste kørende med en lydløs notifikation. Ligesom automatisk start ved tænding kræver den tilladelse til at blive vist oven på andre apps.</string>
+    <string name="settings_help_app_icon">DPTVPlayer-ikonet på tv’ets startskærm. Det kan tage et øjeblik, før startskærmen viser ændringen.</string>
+    <string name="settings_help_brand_accent">DPTVPlayer-logoet i menuen, Om og opsætningen viser afspilningstrekanten i din accentfarve. Ikonet på startskærmen beholder sine egne farver.</string>
+    <string name="settings_help_startup">Hvad DPTVPlayer viser ved start: Hjem, den kanal, du så sidst, dine favoritter eller en kanal, du vælger.</string>
+    <string name="settings_help_check_updates">Søger nu på GitHub efter en nyere DPTVPlayer og tilbyder at installere den. Dine playlister, favoritter og indstillinger forbliver, som de er.</string>
+    <string name="settings_help_update_startup">Søger efter en ny version, hver gang DPTVPlayer starter, og fortæller dig, når der er en. Intet installeres uden at spørge.</string>
+    <string name="settings_help_auto_start_boot">Åbner DPTVPlayer af sig selv, når tv’et er startet, på den skærm, der er valgt i Start af app. Android lader kun en app åbne af sig selv, hvis den må vises oven på andre apps, så når du slår dette til, åbnes skærmen for den tilladelse. Nogle tv’er tilbyder den ikke, og der kan automatisk start ikke virke.</string>
+    <string name="settings_help_auto_start_wake">Åbner DPTVPlayer, hver gang tv’et vågner fra dvale, også når du vækkede det til en anden app. Hvis Start af app åbner en kanal, starter hver opvågning den stream. Så længe dette er slået til, holder DPTVPlayer en lille baggrundstjeneste kørende med en lydløs notifikation. Ligesom automatisk start ved tænding kræver den tilladelse til at blive vist oven på andre apps.</string>
     <string name="settings_help_dns">Slår udbyderens adresser op med en DNS-server efter eget valg i stedet for netværkets egen — nyttigt, når dit netværk blokerer eller omdirigerer dem.</string>
     <string name="settings_help_live_engine">ExoPlayer åbner kanaler meget hurtigere og er den eneste med live-undertekster. mpv afspiller kanaler, ExoPlayer ikke kan, også noget usædvanlig lyd. De kombinerede valg prøver den anden afspiller, når den første fejler.</string>
     <string name="settings_help_hw">Bruger tv’ets hardwaredekoder: jævn 4K og mindre varme. Slå den kun fra, hvis nogle streams hakker eller viser blokke; så klarer softwaredekoderen arbejdet.</string>
@@ -1670,8 +1670,8 @@
     <string name="settings_profile_add">Tilføj en profil</string>
     <string name="settings_profile_add_line">En seer med egne favoritter, historik og indstillinger</string>
     <plurals name="settings_help_language">
-        <item quantity="one">Sproget i alle menuer og beskeder i DPTV-Player. <xliff:g id="count">%1$d</xliff:g> sprog; følger tv’ets eget sprog, indtil du vælger et.</item>
-        <item quantity="other">Sproget i alle menuer og beskeder i DPTV-Player. <xliff:g id="count">%1$d</xliff:g> sprog; følger tv’ets eget sprog, indtil du vælger et.</item>
+        <item quantity="one">Sproget i alle menuer og beskeder i DPTVPlayer. <xliff:g id="count">%1$d</xliff:g> sprog; følger tv’ets eget sprog, indtil du vælger et.</item>
+        <item quantity="other">Sproget i alle menuer og beskeder i DPTVPlayer. <xliff:g id="count">%1$d</xliff:g> sprog; følger tv’ets eget sprog, indtil du vælger et.</item>
     </plurals>
     <plurals name="settings_profile_count">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> profil</item>
@@ -1708,8 +1708,8 @@
     <string name="settings_home_show_row">Vis denne række</string>
     <string name="settings_home_move_row">Flyt (▲ ▼, derefter OK)</string>
     <string name="settings_line_remote_shortcuts_on">Fra beholder dine tildelinger</string>
-    <string name="settings_language_system_help">DPTV-Player følger tv’ets sprog (nu <xliff:g id="language">%1$s</xliff:g>). Vælg et nedenfor for kun at bruge det i DPTV-Player.</string>
-    <string name="settings_language_pick_help">Brug <xliff:g id="language">%1$s</xliff:g> i DPTV-Player, uanset tv’ets sprog.</string>
+    <string name="settings_language_system_help">DPTVPlayer følger tv’ets sprog (nu <xliff:g id="language">%1$s</xliff:g>). Vælg et nedenfor for kun at bruge det i DPTVPlayer.</string>
+    <string name="settings_language_pick_help">Brug <xliff:g id="language">%1$s</xliff:g> i DPTVPlayer, uanset tv’ets sprog.</string>
     <string name="settings_key_use">Brug</string>
     <string name="settings_line_metadata_source">Hvor detaljer om film og serier kommer fra</string>
     <string name="settings_line_metadata_language">Handlinger, genrer og titler fra TMDB</string>
@@ -1760,7 +1760,7 @@
     <string name="settings_line_glass_bg">Baggrund, billedudseende, glas</string>
     <string name="settings_bg_background">Baggrund</string>
     <string name="settings_line_bg_background">Det, der ligger bag hver skærm</string>
-    <string name="settings_help_bg_background">Stage viser DPTV-Players egne bløde farver. Billede viser dit eget billede bag hver skærm. Ensfarvet er en flad mørk flade.</string>
+    <string name="settings_help_bg_background">Stage viser DPTVPlayers egne bløde farver. Billede viser dit eget billede bag hver skærm. Ensfarvet er en flad mørk flade.</string>
     <string name="settings_bg_stage">Stage</string>
     <string name="settings_bg_picture">Billede</string>
     <string name="settings_bg_plain">Ensfarvet</string>

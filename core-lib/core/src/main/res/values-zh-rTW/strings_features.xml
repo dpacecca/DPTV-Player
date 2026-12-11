@@ -124,8 +124,8 @@
     <string name="update_not_enough_space">儲存空間不足，無法更新。請釋出約 <xliff:g id="size">%1$s</xliff:g> 後再試一次。</string>
     <string name="update_damaged_download">更新未完整下載。請檢查網路連線後再試一次。</string>
     <string name="update_install_rejected">系統安裝程式拒絕了此更新：<xliff:g id="reason">%1$s</xliff:g></string>
-    <string name="update_ready">DPTV-Player v<xliff:g id="available">%1$s</xliff:g> 已準備就緒（目前為 v<xliff:g id="current">%2$s</xliff:g>）。</string>
-    <string name="recovery_title">DPTV-Player 無法開啟其資料庫</string>
+    <string name="update_ready">DPTVPlayer v<xliff:g id="available">%1$s</xliff:g> 已準備就緒（目前為 v<xliff:g id="current">%2$s</xliff:g>）。</string>
+    <string name="recovery_title">DPTVPlayer 無法開啟其資料庫</string>
     <string name="recovery_data_safe_full">您的使用者檔案、播放清單、我的最愛和觀看記錄並未遭到刪除——這是資料庫升級失敗，資料仍保存在此裝置上。\n\n請回報此問題以便修正，並附上以下訊息。</string>
     <string name="recovery_retry">再試一次</string>
     <string name="recovery_backup_hint">如果您有備份檔案，可以重設應用程式，之後再進行還原。重設會刪除此裝置上儲存的所有內容。</string>
@@ -187,7 +187,7 @@
     <string name="home_trending_unavailable">此版本已無法使用</string>
     <string name="recording_notification_title">錄製中</string>
     <string name="auto_start_notification_channel">喚醒時自動啟動</string>
-    <string name="auto_start_notification_text">電視喚醒時將開啟 DPTV-Player</string>
+    <string name="auto_start_notification_text">電視喚醒時將開啟 DPTVPlayer</string>
     <string name="recording_failed_no_space">已停止：儲存空間不足</string>
     <string name="recording_failed_no_connection">供應商沒有可用的連線</string>
     <string name="recording_failed_clash">另一項錄製正在使用連線</string>
@@ -227,12 +227,12 @@
     <string name="settings_recording_pre_roll_description">在指定開始時間之前這麼久開始，這樣即使指南略微提前也不會錯過開頭。</string>
     <string name="settings_recording_post_roll">結束後繼續</string>
     <string name="settings_recording_post_roll_description">在指定結束時間之後繼續這麼久，這樣超時的節目不會被截斷。</string>
-    <string name="settings_recording_timers_inexact">本裝置不允許 DPTV-Player 設定精確鬧鐘，因此錄影可能會晚幾分鐘開始。錄影會提早啟動以作彌補。</string>
+    <string name="settings_recording_timers_inexact">本裝置不允許 DPTVPlayer 設定精確鬧鐘，因此錄影可能會晚幾分鐘開始。錄影會提早啟動以作彌補。</string>
     <plurals name="recording_minutes">
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> 分鐘</item>
     </plurals>
     <string name="recording_failed_encrypted">該頻道已加密，無法錄製</string>
-    <string name="recording_failed_drm">此頻道受 DRM 保護，可以觀看但無法錄製。此保護來自你的服務供應商，而非 DPTV-Player。</string>
+    <string name="recording_failed_drm">此頻道受 DRM 保護，可以觀看但無法錄製。此保護來自你的服務供應商，而非 DPTVPlayer。</string>
     <string name="recording_failed_metered">未透過行動數據錄影</string>
     <string name="recording_card_empty_title">尚無錄影</string>
     <string name="recording_card_body">在電視節目表中選擇節目並選擇錄影，或長按頻道並預約時間。即使你在看其他內容，錄影也會出現在這裡。</string>

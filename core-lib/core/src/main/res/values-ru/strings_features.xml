@@ -142,8 +142,8 @@
     <string name="update_not_enough_space">Недостаточно свободного места для обновления. Освободите около <xliff:g id="size">%1$s</xliff:g> и повторите попытку.</string>
     <string name="update_damaged_download">Обновление скачалось не полностью. Проверьте подключение и повторите попытку.</string>
     <string name="update_install_rejected">Системный установщик отклонил обновление: <xliff:g id="reason">%1$s</xliff:g></string>
-    <string name="update_ready">DPTV-Player v<xliff:g id="available">%1$s</xliff:g> готова к установке (у вас v<xliff:g id="current">%2$s</xliff:g>).</string>
-    <string name="recovery_title">DPTV-Player не удалось открыть базу данных</string>
+    <string name="update_ready">DPTVPlayer v<xliff:g id="available">%1$s</xliff:g> готова к установке (у вас v<xliff:g id="current">%2$s</xliff:g>).</string>
+    <string name="recovery_title">DPTVPlayer не удалось открыть базу данных</string>
     <string name="recovery_data_safe_full">Ваши профили, плейлисты, избранное и история НЕ удалены — произошёл сбой обновления базы данных, а данные всё ещё находятся на этом устройстве.\n\nПожалуйста, сообщите об этом, чтобы проблему можно было устранить, и приложите сообщение ниже.</string>
     <string name="recovery_retry">Попробовать ещё раз</string>
     <string name="recovery_backup_hint">Если у вас есть файл резервной копии, можно сбросить данные приложения, а затем восстановить их. При сбросе удаляется всё, что хранится на этом устройстве.</string>
@@ -217,7 +217,7 @@
     <string name="home_trending_unavailable">Эта версия больше недоступна</string>
     <string name="recording_notification_title">Идёт запись</string>
     <string name="auto_start_notification_channel">Автозапуск при пробуждении</string>
-    <string name="auto_start_notification_text">DPTV-Player откроется, когда телевизор проснётся</string>
+    <string name="auto_start_notification_text">DPTVPlayer откроется, когда телевизор проснётся</string>
     <string name="recording_failed_no_space">Остановлено: нет свободного места</string>
     <string name="recording_failed_no_connection">У провайдера нет свободных подключений</string>
     <string name="recording_failed_clash">Подключение занимала другая запись</string>
@@ -257,7 +257,7 @@
     <string name="settings_recording_pre_roll_description">Начинать за столько до указанного времени начала, чтобы спешащий телегид не потерял начало передачи.</string>
     <string name="settings_recording_post_roll">Продолжать после конца</string>
     <string name="settings_recording_post_roll_description">Продолжать столько после указанного времени окончания, чтобы затянувшаяся передача не обрывалась.</string>
-    <string name="settings_recording_timers_inexact">Это устройство не разрешает DPTV-Player ставить точные будильники, поэтому запись может начаться на несколько минут позже. Записи стартуют раньше, чтобы это компенсировать.</string>
+    <string name="settings_recording_timers_inexact">Это устройство не разрешает DPTVPlayer ставить точные будильники, поэтому запись может начаться на несколько минут позже. Записи стартуют раньше, чтобы это компенсировать.</string>
     <plurals name="recording_minutes">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> минута</item>
         <item quantity="few"><xliff:g id="count">%1$d</xliff:g> минуты</item>
@@ -265,7 +265,7 @@
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> минут</item>
     </plurals>
     <string name="recording_failed_encrypted">Этот канал зашифрован, запись невозможна</string>
-    <string name="recording_failed_drm">Этот канал защищён технологией DRM, поэтому его можно смотреть, но нельзя записывать. Защиту устанавливает ваш провайдер, а не DPTV-Player.</string>
+    <string name="recording_failed_drm">Этот канал защищён технологией DRM, поэтому его можно смотреть, но нельзя записывать. Защиту устанавливает ваш провайдер, а не DPTVPlayer.</string>
     <string name="recording_failed_metered">Не записано через мобильный интернет</string>
     <string name="recording_card_empty_title">Записей пока нет</string>
     <string name="recording_card_body">Выберите передачу в телегиде и нажмите «Записать» или удерживайте канал и запланируйте время. Запись появится здесь, даже пока вы смотрите что-то другое.</string>

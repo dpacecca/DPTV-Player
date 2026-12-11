@@ -317,10 +317,10 @@
     <!-- Translators: Error when the system installer refuses the update. "reason" is the installer's own message, which is usually in English. -->
     <string name="update_install_rejected">The system installer refused the update: <xliff:g id="reason">%1$s</xliff:g></string>
     <!-- Translators: Status text when an update has been downloaded and is ready to install. "available" is the new version, "current" is the installed version. -->
-    <string name="update_ready">DPTV-Player v<xliff:g id="available">%1$s</xliff:g> is ready (you have v<xliff:g id="current">%2$s</xliff:g>).</string>
+    <string name="update_ready">DPTVPlayer v<xliff:g id="available">%1$s</xliff:g> is ready (you have v<xliff:g id="current">%2$s</xliff:g>).</string>
 
-    <!-- Translators: Dialog title for the database recovery screen. "DPTV-Player" is a brand name. -->
-    <string name="recovery_title">DPTV-Player could not open its database</string>
+    <!-- Translators: Dialog title for the database recovery screen. "DPTVPlayer" is a brand name. -->
+    <string name="recovery_title">DPTVPlayer could not open its database</string>
     <!-- Translators: Body text on the recovery screen explaining that data is safe and requesting a bug report. -->
     <string name="recovery_data_safe_full">Your profiles, playlists, favorites and history have NOT been deleted \u2014 this is a database upgrade failure, and the data is still on this device.\n\nPlease report this so it can be fixed, and include the message below.</string>
     <!-- Translators: Button on the recovery screen to retry opening the database. -->
@@ -337,7 +337,7 @@
     <!-- Translators: Name of the notification channel for the silent notification kept while the app waits for the TV to wake up (Settings: Auto start on wake-up). -->
     <string name="auto_start_notification_channel">Auto start on wake-up</string>
     <!-- Translators: Text of the silent ongoing notification kept while the app waits for the TV to wake up. OwnTV is a brand name. -->
-    <string name="auto_start_notification_text">DPTV-Player opens when the TV wakes up</string>
+    <string name="auto_start_notification_text">DPTVPlayer opens when the TV wakes up</string>
     <!-- Translators: Shown on a recording that stopped because the storage volume was nearly full. Whatever was captured is kept and is still playable. -->
     <string name="recording_failed_no_space">Stopped: no space left</string>
     <!-- Translators: Shown on a recording that never started because the TV provider allows no more simultaneous streams. -->
@@ -435,7 +435,7 @@
     <string name="settings_recorder_err_bad_response">Not a DPTV Recorder</string>
     <string name="recording_on_server">On DPTV Recorder</string>
     <!-- Translators: Warning on the recording settings screen when Android will not let the app set exact alarms, so recordings may begin late. -->
-    <string name="settings_recording_timers_inexact">This device does not allow DPTV-Player to set exact alarms, so a recording may begin a few minutes late. Recordings start earlier to make up for it.</string>
+    <string name="settings_recording_timers_inexact">This device does not allow DPTVPlayer to set exact alarms, so a recording may begin a few minutes late. Recordings start earlier to make up for it.</string>
     <!-- Translators: A number of minutes, used as the value of the "start early" and "keep going after the end" settings. -->
     <plurals name="recording_minutes">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> minute</item>
@@ -444,7 +444,7 @@
     <!-- Translators: Shown on a recording that was refused because the channel is delivered as encrypted HLS, which the recorder cannot turn into a playable file. -->
     <string name="recording_failed_encrypted">This channel is scrambled and cannot be recorded</string>
     <!-- Translators: Shown on a recording that was refused because the channel declares DRM (Widevine/ClearKey). The second sentence exists so the user understands this is the provider's protection rather than a fault in the app, and does not report it as a bug. Keep both sentences. -->
-    <string name="recording_failed_drm">This channel is DRM-protected, so it can be watched but not recorded. The protection comes from your provider, not from DPTV-Player.</string>
+    <string name="recording_failed_drm">This channel is DRM-protected, so it can be watched but not recorded. The protection comes from your provider, not from DPTVPlayer.</string>
     <!-- Translators: Shown on a recording that was skipped because the device was on a metered (mobile data) connection and the user has turned off recording over mobile data. -->
     <string name="recording_failed_metered">Not recorded on mobile data</string>
     <!-- Translators: Downloads screen, Recordings card: nothing has been recorded so far. -->

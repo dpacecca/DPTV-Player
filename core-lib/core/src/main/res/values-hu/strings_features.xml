@@ -130,8 +130,8 @@
     <string name="update_not_enough_space">Nincs elég szabad hely a frissítéshez. Szabadíts fel körülbelül <xliff:g id="size">%1$s</xliff:g> helyet, és próbáld újra.</string>
     <string name="update_damaged_download">A frissítés nem töltődött le teljesen. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
     <string name="update_install_rejected">A rendszer telepítője elutasította a frissítést: <xliff:g id="reason">%1$s</xliff:g></string>
-    <string name="update_ready">Az DPTV-Player v<xliff:g id="available">%1$s</xliff:g> készen áll (jelenleg a v<xliff:g id="current">%2$s</xliff:g> fut).</string>
-    <string name="recovery_title">Az DPTV-Player nem tudta megnyitni az adatbázisát</string>
+    <string name="update_ready">Az DPTVPlayer v<xliff:g id="available">%1$s</xliff:g> készen áll (jelenleg a v<xliff:g id="current">%2$s</xliff:g> fut).</string>
+    <string name="recovery_title">Az DPTVPlayer nem tudta megnyitni az adatbázisát</string>
     <string name="recovery_data_safe_full">A profiljaid, lejátszási listáid, kedvenceid és előzményeid NEM törlődtek — az adatbázis frissítése hiúsult meg, az adatok továbbra is ezen az eszközön vannak.\n\nKérjük, jelentsd ezt, hogy javíthassuk a hibát, és csatold az alábbi üzenetet.</string>
     <string name="recovery_retry">Újra</string>
     <string name="recovery_backup_hint">Ha van biztonsági mentésed, visszaállíthatod az alkalmazást alaphelyzetbe, majd visszatöltheted a mentést. A visszaállítás minden, ezen az eszközön tárolt adatot töröl.</string>
@@ -197,7 +197,7 @@
     <string name="home_trending_unavailable">Ez a változat már nem érhető el</string>
     <string name="recording_notification_title">Felvétel</string>
     <string name="auto_start_notification_channel">Automatikus indítás ébredéskor</string>
-    <string name="auto_start_notification_text">Az DPTV-Player megnyílik, amikor a tévé felébred</string>
+    <string name="auto_start_notification_text">Az DPTVPlayer megnyílik, amikor a tévé felébred</string>
     <string name="recording_failed_no_space">Leállt: nincs több hely</string>
     <string name="recording_failed_no_connection">A szolgáltatónál nincs szabad kapcsolat</string>
     <string name="recording_failed_clash">A kapcsolatot egy másik felvétel használta</string>
@@ -237,13 +237,13 @@
     <string name="settings_recording_pre_roll_description">Ennyivel a megadott kezdés előtt induljon, hogy egy kissé siető műsorújság se vágja le az elejét.</string>
     <string name="settings_recording_post_roll">Folytatás a vége után</string>
     <string name="settings_recording_post_roll_description">Ennyivel a megadott befejezés után folytassa, hogy egy elhúzódó műsor ne szakadjon félbe.</string>
-    <string name="settings_recording_timers_inexact">Ez az eszköz nem engedi az DPTV-Player-nek a pontos ébresztők beállítását, ezért egy felvétel néhány perccel később indulhat. A felvételek emiatt korábban kezdődnek.</string>
+    <string name="settings_recording_timers_inexact">Ez az eszköz nem engedi az DPTVPlayer-nek a pontos ébresztők beállítását, ezért egy felvétel néhány perccel később indulhat. A felvételek emiatt korábban kezdődnek.</string>
     <plurals name="recording_minutes">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> perc</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> perc</item>
     </plurals>
     <string name="recording_failed_encrypted">Ez a csatorna titkosított, nem rögzíthető</string>
-    <string name="recording_failed_drm">Ez a csatorna DRM-védett, ezért megnézhető, de nem rögzíthető. A védelmet a szolgáltatója alkalmazza, nem az DPTV-Player.</string>
+    <string name="recording_failed_drm">Ez a csatorna DRM-védett, ezért megnézhető, de nem rögzíthető. A védelmet a szolgáltatója alkalmazza, nem az DPTVPlayer.</string>
     <string name="recording_failed_metered">Nem készült felvétel mobiladaton</string>
     <string name="recording_card_empty_title">Még nincs felvétel</string>
     <string name="recording_card_body">Válassz egy műsort a műsorújságban, és válaszd a Felvételt, vagy tartsd nyomva egy csatornát, és ütemezz egy időpontot. Ide kerül, akkor is, ha közben mást nézel.</string>

@@ -130,8 +130,8 @@
     <string name="update_not_enough_space">अपडेट के लिए पर्याप्त स्टोरेज नहीं है। लगभग <xliff:g id="size">%1$s</xliff:g> खाली करें और फिर से कोशिश करें।</string>
     <string name="update_damaged_download">अपडेट पूरी तरह डाउनलोड नहीं हुआ। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
     <string name="update_install_rejected">सिस्टम इंस्टॉलर ने अपडेट अस्वीकार कर दिया: <xliff:g id="reason">%1$s</xliff:g></string>
-    <string name="update_ready">DPTV-Player v<xliff:g id="available">%1$s</xliff:g> तैयार है (आपके पास v<xliff:g id="current">%2$s</xliff:g> है)।</string>
-    <string name="recovery_title">DPTV-Player अपना डेटाबेस नहीं खोल सका</string>
+    <string name="update_ready">DPTVPlayer v<xliff:g id="available">%1$s</xliff:g> तैयार है (आपके पास v<xliff:g id="current">%2$s</xliff:g> है)।</string>
+    <string name="recovery_title">DPTVPlayer अपना डेटाबेस नहीं खोल सका</string>
     <string name="recovery_data_safe_full">आपकी प्रोफ़ाइलें, प्लेलिस्ट, पसंदीदा और इतिहास हटाए नहीं गए हैं — यह डेटाबेस अपग्रेड की विफलता है और डेटा अभी भी इस डिवाइस पर मौजूद है।\n\nकृपया इसकी रिपोर्ट करें ताकि इसे ठीक किया जा सके और नीचे दिया गया संदेश भी शामिल करें।</string>
     <string name="recovery_retry">फिर से कोशिश करें</string>
     <string name="recovery_backup_hint">अगर आपके पास बैकअप फ़ाइल है, तो आप ऐप को रीसेट करके बाद में उसे रीस्टोर कर सकते हैं। रीसेट करने से इस डिवाइस पर सेव की गई हर चीज़ मिट जाती है।</string>
@@ -197,7 +197,7 @@
     <string name="home_trending_unavailable">यह संस्करण अब उपलब्ध नहीं है</string>
     <string name="recording_notification_title">रिकॉर्ड हो रहा है</string>
     <string name="auto_start_notification_channel">जागने पर अपने-आप शुरू करें</string>
-    <string name="auto_start_notification_text">टीवी जागने पर DPTV-Player खुल जाता है</string>
+    <string name="auto_start_notification_text">टीवी जागने पर DPTVPlayer खुल जाता है</string>
     <string name="recording_failed_no_space">रुक गया: जगह नहीं बची</string>
     <string name="recording_failed_no_connection">आपके प्रदाता के पास कोई खाली कनेक्शन नहीं है</string>
     <string name="recording_failed_clash">कनेक्शन दूसरी रिकॉर्डिंग इस्तेमाल कर रही थी</string>
@@ -237,13 +237,13 @@
     <string name="settings_recording_pre_roll_description">बताए गए शुरुआती समय से इतना पहले शुरू करें, ताकि थोड़ा आगे चलने वाली गाइड से शुरुआत न छूटे।</string>
     <string name="settings_recording_post_roll">अंत के बाद भी जारी रखें</string>
     <string name="settings_recording_post_roll_description">बताए गए समाप्ति समय के बाद इतनी देर तक जारी रखें, ताकि लंबा खिंचने वाला कार्यक्रम कटे नहीं।</string>
-    <string name="settings_recording_timers_inexact">यह डिवाइस DPTV-Player को सटीक अलार्म सेट करने नहीं देता, इसलिए रिकॉर्डिंग कुछ मिनट देर से शुरू हो सकती है। इसकी भरपाई के लिए रिकॉर्डिंग जल्दी शुरू होती है।</string>
+    <string name="settings_recording_timers_inexact">यह डिवाइस DPTVPlayer को सटीक अलार्म सेट करने नहीं देता, इसलिए रिकॉर्डिंग कुछ मिनट देर से शुरू हो सकती है। इसकी भरपाई के लिए रिकॉर्डिंग जल्दी शुरू होती है।</string>
     <plurals name="recording_minutes">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> मिनट</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> मिनट</item>
     </plurals>
     <string name="recording_failed_encrypted">यह चैनल एन्क्रिप्टेड है और इसे रिकॉर्ड नहीं किया जा सकता</string>
-    <string name="recording_failed_drm">यह चैनल DRM-सुरक्षित है, इसलिए इसे देखा जा सकता है लेकिन रिकॉर्ड नहीं किया जा सकता। यह सुरक्षा आपके प्रोवाइडर की ओर से है, DPTV-Player की ओर से नहीं।</string>
+    <string name="recording_failed_drm">यह चैनल DRM-सुरक्षित है, इसलिए इसे देखा जा सकता है लेकिन रिकॉर्ड नहीं किया जा सकता। यह सुरक्षा आपके प्रोवाइडर की ओर से है, DPTVPlayer की ओर से नहीं।</string>
     <string name="recording_failed_metered">मोबाइल डेटा पर रिकॉर्ड नहीं हुआ</string>
     <string name="recording_card_empty_title">अभी तक कुछ रिकॉर्ड नहीं हुआ</string>
     <string name="recording_card_body">टीवी गाइड में कोई कार्यक्रम चुनें और रिकॉर्ड करें चुनें, या किसी चैनल को देर तक दबाकर समय शेड्यूल करें। आप कुछ और देख रहे हों तब भी यह यहाँ आ जाता है।</string>

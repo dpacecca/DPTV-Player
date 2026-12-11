@@ -130,8 +130,8 @@
     <string name="update_not_enough_space">আপডেটের জন্য যথেষ্ট স্টোরেজ নেই। প্রায় <xliff:g id="size">%1$s</xliff:g> খালি করে আবার চেষ্টা করুন।</string>
     <string name="update_damaged_download">আপডেটটি সম্পূর্ণ ডাউনলোড হয়নি। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
     <string name="update_install_rejected">সিস্টেম ইনস্টলার আপডেটটি প্রত্যাখ্যান করেছে: <xliff:g id="reason">%1$s</xliff:g></string>
-    <string name="update_ready">DPTV-Player v<xliff:g id="available">%1$s</xliff:g> প্রস্তুত (আপনার কাছে v<xliff:g id="current">%2$s</xliff:g> আছে)।</string>
-    <string name="recovery_title">DPTV-Player এর ডেটাবেস খুলতে পারেনি</string>
+    <string name="update_ready">DPTVPlayer v<xliff:g id="available">%1$s</xliff:g> প্রস্তুত (আপনার কাছে v<xliff:g id="current">%2$s</xliff:g> আছে)।</string>
+    <string name="recovery_title">DPTVPlayer এর ডেটাবেস খুলতে পারেনি</string>
     <string name="recovery_data_safe_full">আপনার প্রোফাইলগুলো, প্লেলিস্টগুলো, পছন্দেরগুলো ও ইতিহাস মোটেও মোছা হয়নি — এটি ডেটাবেস আপগ্রেড ব্যর্থ হওয়ার ঘটনা, এবং ডেটা এখনও এই ডিভাইসেই রয়েছে।\n\nঅনুগ্রহ করে সমস্যাটি জানান, যাতে এটি ঠিক করা যায়, এবং নিচের বার্তাটি সঙ্গে দিন।</string>
     <string name="recovery_retry">আবার চেষ্টা করুন</string>
     <string name="recovery_backup_hint">আপনার কাছে ব্যাকআপ ফাইল থাকলে অ্যাপটি রিসেট করে পরে সেটি পুনরুদ্ধার করতে পারেন। রিসেট করলে এই ডিভাইসে সংরক্ষিত সবকিছু মুছে যাবে।</string>
@@ -197,7 +197,7 @@
     <string name="home_trending_unavailable">এই সংস্করণটি আর পাওয়া যাচ্ছে না</string>
     <string name="recording_notification_title">রেকর্ড করা হচ্ছে</string>
     <string name="auto_start_notification_channel">জেগে উঠলে নিজে থেকে খুলুন</string>
-    <string name="auto_start_notification_text">টিভি জেগে উঠলে DPTV-Player খুলবে</string>
+    <string name="auto_start_notification_text">টিভি জেগে উঠলে DPTVPlayer খুলবে</string>
     <string name="recording_failed_no_space">থেমে গেছে: জায়গা বাকি নেই</string>
     <string name="recording_failed_no_connection">আপনার সরবরাহকারীর কোনও খালি সংযোগ নেই</string>
     <string name="recording_failed_clash">সংযোগটি অন্য একটি রেকর্ডিং ব্যবহার করছিল</string>
@@ -237,13 +237,13 @@
     <string name="settings_recording_pre_roll_description">উল্লিখিত শুরুর সময়ের এত আগে শুরু করুন, যাতে সামান্য এগিয়ে থাকা গাইডেও শুরুটা বাদ না পড়ে।</string>
     <string name="settings_recording_post_roll">শেষের পরেও চালিয়ে যান</string>
     <string name="settings_recording_post_roll_description">উল্লিখিত শেষ সময়ের পরে এত সময় চালিয়ে যান, যাতে দীর্ঘ হয়ে যাওয়া অনুষ্ঠান কেটে না যায়।</string>
-    <string name="settings_recording_timers_inexact">এই ডিভাইস DPTV-Player-কে নির্ভুল অ্যালার্ম সেট করতে দেয় না, তাই রেকর্ডিং কয়েক মিনিট দেরিতে শুরু হতে পারে। তা পুষিয়ে নিতে রেকর্ডিং আগেই শুরু হয়।</string>
+    <string name="settings_recording_timers_inexact">এই ডিভাইস DPTVPlayer-কে নির্ভুল অ্যালার্ম সেট করতে দেয় না, তাই রেকর্ডিং কয়েক মিনিট দেরিতে শুরু হতে পারে। তা পুষিয়ে নিতে রেকর্ডিং আগেই শুরু হয়।</string>
     <plurals name="recording_minutes">
         <item quantity="one"><xliff:g id="count">%1$d</xliff:g> মিনিট</item>
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> মিনিট</item>
     </plurals>
     <string name="recording_failed_encrypted">এই চ্যানেলটি এনক্রিপ্ট করা, তাই রেকর্ড করা যাবে না</string>
-    <string name="recording_failed_drm">এই চ্যানেলটি DRM দ্বারা সুরক্ষিত, তাই এটি দেখা যায় কিন্তু রেকর্ড করা যায় না। এই সুরক্ষা আপনার প্রোভাইডারের দেওয়া, DPTV-Player-র নয়।</string>
+    <string name="recording_failed_drm">এই চ্যানেলটি DRM দ্বারা সুরক্ষিত, তাই এটি দেখা যায় কিন্তু রেকর্ড করা যায় না। এই সুরক্ষা আপনার প্রোভাইডারের দেওয়া, DPTVPlayer-র নয়।</string>
     <string name="recording_failed_metered">মোবাইল ডেটায় রেকর্ড করা হয়নি</string>
     <string name="recording_card_empty_title">এখনও কিছু রেকর্ড করা হয়নি</string>
     <string name="recording_card_body">টিভি গাইডে একটি অনুষ্ঠান বেছে রেকর্ড চাপুন, অথবা কোনো চ্যানেলে দীর্ঘক্ষণ চেপে সময় নির্ধারণ করুন। আপনি অন্য কিছু দেখার সময়ও এটি এখানে চলে আসে।</string>
